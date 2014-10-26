@@ -5,7 +5,7 @@
 
 ### Installing Autolab
 
-* Installing Development Environment on Ubuntu
+* [Installing Development Environment on Ubuntu] (https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu)
 * Installing Development Environment on RedHat (Coming soon)
 * Installing Development Environment on Mac (Coming soon)
 

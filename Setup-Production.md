@@ -1,10 +1,10 @@
-1. Make sure Apache is installed.
-2. Setup Autolab VirtualHost at port 443:
+1. Install Apache.
+2. Setup Autolab VirtualHost at port 443. Here's what our VirtualHost config file look like:
 ```
 <VirtualHost _default_:443>
 
-	DocumentRoot /path/to/autolab/public
-	<Directory /path/to/autolab/public>
+	DocumentRoot /path/to/Autolab/public
+	<Directory /path/to/Autolab/public>
 		Allow from all
 		Options -MultiViews
 		AllowOverride all
@@ -29,3 +29,4 @@
 
 </VirtualHost>
 ```
+3. Setup Autolab

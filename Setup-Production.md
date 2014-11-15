@@ -1,0 +1,29 @@
+1. Make sure Apache is installed.
+2. Setup Autolab VirtualHost at port 443:
+```
+<VirtualHost _default_:443>
+
+	DocumentRoot /path/to/autolab/public
+	<Directory /path/to/autolab/public>
+		Allow from all
+		Options -MultiViews
+		AllowOverride all
+	</Directory>
+
+	ErrorLog /opt/autolab3/log/milkshark-ssl-error_log
+	CustomLog /opt/autolab3/log/milkshark-ssl-access_log combined
+
+	#   SSL Engine Switch:
+	#   Enable/Disable SSL for this virtual host.
+	SSLEngine on
+
+	#   A self-signed (snakeoil) certificate can be created by installing
+	#   the ssl-cert package. See
+	#   /usr/share/doc/apache2.2-common/README.Debian.gz for more info.
+	#   If both key and certificate are stored in the same file, only the
+	#   SSLCertificateFile directive is needed.
+	SSLCertificateFile    /path/to/certificate.pem
+	SSLCertificateKeyFile /path/to/certificate.key
+
+</VirtualHost>
+```

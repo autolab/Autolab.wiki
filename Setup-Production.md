@@ -1,4 +1,4 @@
-1. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). 
+1. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
  *  Log in as Apache user.
  * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu).
  * [Install ruby build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead. 
@@ -6,8 +6,8 @@
 2. Install Apache.
 
 3. Setup Autolab VirtualHost at port 443. Here's what our VirtualHost config file look like:
-```
-<VirtualHost _default_:443>
+ ```
+ <VirtualHost _default_:443>
 
 	DocumentRoot /path/to/Autolab/public
 	<Directory /path/to/Autolab/public>
@@ -33,7 +33,7 @@
 	SSLCertificateFile    /path/to/certificate.pem
 	SSLCertificateKeyFile /path/to/certificate.key
 
-</VirtualHost>
-```
+ </VirtualHost>
+ ```
 
 4. Install passenger for Autolab: `gem install passenger`. Then execute `passenger-install-apache2-module` to install passenger Apache module. Follow the on-screen instructions to load passenger in Apache.

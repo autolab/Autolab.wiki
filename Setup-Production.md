@@ -35,3 +35,5 @@
 
 </VirtualHost>
 ```
+
+4. Install passenger for Autolab: `gem install passenger`. Then execute `passenger-install-apache2-module` to install passenger Apache module. Follow the on-screen instructions to load passenger in Apache.

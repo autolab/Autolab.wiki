@@ -10,8 +10,10 @@
 		AllowOverride all
 	</Directory>
 
-	ErrorLog /opt/autolab3/log/milkshark-ssl-error_log
-	CustomLog /opt/autolab3/log/milkshark-ssl-access_log combined
+	#   Uncomment these two lines if you want to 
+	#   customize log path
+	#ErrorLog /path/to/error_log
+	#CustomLog /path/to/access_log combined
 
 	#   SSL Engine Switch:
 	#   Enable/Disable SSL for this virtual host.

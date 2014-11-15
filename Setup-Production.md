@@ -1,9 +1,9 @@
 1. Install Apache.
 
 2. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
- * You need to install rbenv and ruby-build as Apache user.
+ * Login as Apache user before installing rbenv and ruby-build.
  * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu).
- * [Install ruby build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead.
+ * [Install ruby-build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead.
  * Follow the [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu) guide to install Ruby and Rails. Make sure development runs before going to the next step.
 
 3. Setup Autolab VirtualHost at port 443. Here's what our VirtualHost config file look like:

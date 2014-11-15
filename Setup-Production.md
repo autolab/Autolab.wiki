@@ -12,8 +12,8 @@
 	DocumentRoot /path/to/Autolab/public
 	<Directory /path/to/Autolab/public>
 		Allow from all
-		Options -MultiViews
 		AllowOverride all
+		Options -MultiViews
 	</Directory>
 
 	#   Uncomment these two lines if you want to 

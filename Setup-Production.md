@@ -1,9 +1,10 @@
-1. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
- *  Log in as Apache user.
- * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu).
- * [Install ruby build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead. 
+1. Install Apache.
 
-2. Install Apache.
+2. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
+ * You need to install rbenv and ruby-build as Apache user.
+ * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu).
+ * [Install ruby build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead.
+ * Follow the [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu) guide to install Ruby and Rails. Make sure development runs before going to the next step.
 
 3. Setup Autolab VirtualHost at port 443. Here's what our VirtualHost config file look like:
  ```
@@ -16,7 +17,7 @@
 		Options -MultiViews
 	</Directory>
 
-	#   Uncomment these two lines if you want to 
+ 	#   Uncomment these two lines if you want to 
 	#   customize log path
 	#ErrorLog /path/to/error_log
 	#CustomLog /path/to/access_log combined
@@ -37,3 +38,5 @@
  ```
 
 4. Install passenger for Autolab: `gem install passenger`. Then execute `passenger-install-apache2-module` to install passenger Apache module. Follow the on-screen instructions to load passenger in Apache.
+
+5. At this time you should be able to see Autolab running on the HTTPS port. (run `RAILS_ENV=production rake assets:precompile) if you can't see images on the website.

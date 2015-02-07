@@ -12,6 +12,14 @@
 * Installing Production Environment on Ubuntu (Coming soon)
 * Installing Production Environment on RedHat (Coming soon)
 
+### Production Issues
+
+* [Adding email support] (https://github.com/autolab/Autolab/wiki/Add-email-support)
+* Permissions, owners, and groups for the Autolab directory tree
+* Configuring Apache
+* Adding Shibboleth support
+* Adding SSL support
+
 ## Road Map
 
 

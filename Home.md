@@ -3,22 +3,19 @@
 
 ## Content
 
-### Installing Autolab
+### Setting up Autolab
 
-* [Installing Development Environment on Ubuntu] (https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu)
-* Installing Development Environment on RedHat (Coming soon)
-* Installing Development Environment on Mac (Coming soon)
+* [Setting up Development Environment on Ubuntu] (https://github.com/autolab/Autolab/wiki/Setting-up-Development-Environment-on-Ubuntu)
+* Setting up Development Environment on RedHat (Coming soon)
+* Setting up Development Environment on Mac (Coming soon)
 
-* Installing Production Environment on Ubuntu (Coming soon)
-* Installing Production Environment on RedHat (Coming soon)
+* [Setting up Production Environment on Ubuntu] (https://github.com/autolab/Autolab/wiki/Setting-up-Production-Environment-on-Ubuntu)
+* Setting up Production Environment on RedHat (Coming soon)
 
 ### Production Issues
 
-* [Adding email support] (https://github.com/autolab/Autolab/wiki/Add-email-support)
-* Permissions, owners, and groups for the Autolab directory tree
-* Configuring Apache
-* Adding Shibboleth support
-* Adding SSL support
+* [Adding email support] (https://github.com/autolab/Autolab/wiki/Adding-Email-Support)
+* [Adding Shibboleth support] (https://github.com/autolab/Autolab/wiki/Adding-Shibboleth-Support)
 
 ## Road Map
 

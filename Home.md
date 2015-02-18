@@ -23,12 +23,18 @@
 ## Core Developers
 
 * [Ilter Canberk](https://github.com/icanberk/)
-* [Tom Abraham](https://github.com/tomabuct)
 * [Daniel Bucci](https://github.com/dlbucci)
 * [Mihir Pandya](https://github.com/mihirpandya)
 * [An Wu](https://github.com/andrewwuan)
 * [Jimmy Zong](https://github.com/ymzong)
 * [Yashas Kumar](https://github.com/yrkumar)
+* [Jake Zimmerman](https://github.com/jez)
+* [Sinan Cepel](https://github.com/sinancepel)
+
+### Former Developers
+
+* [Tom Abraham](https://github.com/tomabuct)
+
 
 ## Help
 

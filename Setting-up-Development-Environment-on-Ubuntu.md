@@ -1,6 +1,5 @@
 1. Install rbenv (Basic GitHub Checkout method): [Github rbenv](https://github.com/sstephenson/rbenv)
 
-
 2. Install ruby-build (as an rbenv plugin): [Github ruby-build](https://github.com/sstephenson/ruby-build)
 	```sh
 	git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
@@ -21,45 +20,57 @@
   ~/.rbenv/shims/rake
   ```
 
-5. Install `bundler`:
+4. Install `bundler`:
 
   ```
   gem install bundler
   rbenv rehash
   ```
 
-5. `cd` into `autolab-src` and install the required gems:
+5. Install MySQL (if it's not already installed). It should come pre-installed
+   with Ubuntu 12.04 and up, but you can install it manually with
+
+  ```sh
+  sudo apt-get install mysql-server
+  ```
+
+  or verify that it's in the list of installed packages with
+
+  ```sh
+  dpkg --get-selections | grep mysql
+  ```
+
+6. `cd` into `Autolab/` and install the required gems:
 
   ```sh
   bundle install
   ```
-  You need to have MySQL installed before hand.
+  You need to have MySQL installed before installing these gems.
 
 
-5.  Configure your database next. You need to fill the `username` and `password` fields on 		`config/database.yml.template` and rename it to `config/database.yml.template`.
+7. Configure your database next. You need to fill the `username` and `password` fields on 		`config/database.yml.template` and rename it to `config/database.yml.template`. Depending on how you installed MySQL, you may also have to change the `socket` field.
 
-6. Create and initialize the database tables:
+8. Create and initialize the database tables:
 
-	```sh
-	bundle exec rake db:create
-	bundle exec rake db:migrate
-	```
-   Do not forget to use `bundle exec` in fron of every rake/rails command.
+  ```sh
+  bundle exec rake db:create
+  bundle exec rake db:migrate
+  ```
+  Do not forget to use `bundle exec` in fron of every rake/rails command.
 
+9. (Optional) Populate dummy data for development purposes:
 
-7. (Optional) Populate dummy data for development purposes:
-
-	```sh
-	rake autolab:populate
-	```
+  ```sh
+  rake autolab:populate
+  ```
 
 	(#TODO: make it so that setup.sh initiates the directories)
 
 
 8. Start rails server:
 
-	```sh
-	bundle exec rails s -p 3000
-	```
+  ```sh
+  bundle exec rails s -p 3000
+  ```
 
-9. Go to <yoururl>:3000 to see if the application is running. You can use the `Developer Login` option with the email "admin@foo.bar".
+9. Go to <yoururl>:3000 to see if the application is running. You can use the `Developer Login` option with the email "admin@foo.bar" (assuming you autopopulated some testing data).

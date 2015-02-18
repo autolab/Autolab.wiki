@@ -5,11 +5,11 @@
 	```sh
 	git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 	```
-	
+
 	_(You might need to restart your shell at this point in order to start using your newly installed rbenv)_
 3. Install the version of ruby in the text file `.ruby-version`:
 	```sh
-	rbenv install 2.1.2
+	rbenv install $(cat .ruby-version)
 	```
  At this point, confirm that `rbenv` is working (depending on your shell, you might need to logout and log back in):
 
@@ -29,23 +29,23 @@
   ```
 
 5. `cd` into `autolab-src` and install the required gems:
-	
+
   ```sh
   bundle install
   ```
   You need to have MySQL installed before hand.
- 
+
 
 5.  Configure your database next. You need to fill the `username` and `password` fields on 		`config/database.yml.template` and rename it to `config/database.yml.template`.
 
 6. Create and initialize the database tables:
 
 	```sh
-	bundle exec rake db:create	
+	bundle exec rake db:create
 	bundle exec rake db:migrate
 	```
    Do not forget to use `bundle exec` in fron of every rake/rails command.
-   
+
 
 7. (Optional) Populate dummy data for development purposes:
 

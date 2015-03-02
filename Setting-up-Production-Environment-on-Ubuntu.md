@@ -2,12 +2,12 @@
 
 1. Install Apache. Let Apache run as someone not root (we use `www-data` for both user and group).
 
-2. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
- * Login as Apache user before installing rbenv and ruby-build.
- * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu).
+2. [Setup Autolab](https://github.com/autolab/Autolab/wiki/Setting-up-Development-Environment-on-Ubuntu). Some modifications for the first few steps:
+ * Login as `apache` or `www-data` user before installing rbenv and ruby-build.
+ * [Install rbenv](https://github.com/sstephenson/rbenv). If you are getting a `Permission denied` error when you restart the shell, add `export RBENV_ROOT="$HOME/rbenv"` before `rbenv init -` in .bash_profile (or .bashrc if you use Ubuntu). If not, you can skip the next step.
  * [Install ruby-build](https://github.com/sstephenson/ruby-build#readme). If you set `RBENV_ROOT` in the last step, clone the ruby-build plugin to `$HOME/rbenv/plugins` instead.
- * Follow the [Setup Autolab](https://github.com/autolab/Autolab/wiki/Installing-Development-Environment-on-Ubuntu) guide to install Ruby and Rails. Make sure development version runs before going to the next step.
- * Make the Apache user/group set in step 1 the user/group of Autolab directory. There's no need to modify permissions.
+ * Follow the [Setup Autolab](https://github.com/autolab/Autolab/wiki/Setting-up-Development-Environment-on-Ubuntu) guide to install Ruby and Rails. Make sure development version runs (`rails server`) before going to the next step.
+ * Make the `apache`/`www-data` user/group set in step 1 the user/group of Autolab directory. There's no need to modify permissions.
 
 3. Setup Autolab VirtualHost at port 443 (HTTPS). Here's what our VirtualHost config file look like:
  ```

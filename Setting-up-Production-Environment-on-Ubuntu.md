@@ -45,3 +45,18 @@
 4. Install passenger for Autolab: `gem install passenger`. Then execute `passenger-install-apache2-module` to install passenger Apache module. Follow the on-screen instructions to load passenger in Apache.
 
 5. At this time you should be able to see Autolab running on the HTTPS port. Run `RAILS_ENV=production rake assets:precompile` if you can't see images on the website.
+
+##Optional: Setup Administrator##
+
+1. Sign up on the Autolab website just set up.
+
+2. Run `RAILS_ENV=production rails console` under Autolab directory.
+
+3. In the console, run the following command:
+ ```
+ u = User.where(email: "[your email here]").first
+ u.administrator = true
+ u.save!
+ ```
+
+4. Next time you sign in to Autolab, you should be able to create courses.

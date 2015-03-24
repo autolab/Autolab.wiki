@@ -4,8 +4,8 @@ Welcome to the Autolab wiki!
 
 Autolab is a course management service at CMU that enables instructors to offer
 programming labs to their students over the Internet. The two key ideas in
-Autolab are autograding, that is, programs evaluating other programs, and
-scoreboards.
+Autolab are __autograding__, that is, programs evaluating other programs, and
+__scoreboards__.
 
 Autolab also provides other services that instructors expect in a course
 management system, including gradebooks, rosters, handins/handouts, lab

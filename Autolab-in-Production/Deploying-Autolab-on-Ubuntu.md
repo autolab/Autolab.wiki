@@ -1,6 +1,6 @@
 ## Hey There!
 
-These are the instructions for setting up Autolab for production usage.  It's
+These are the instructions for __setting up Autolab for production usage__.  It's
 the closest to the way we run Autolab for our CMU Autolab instance, but it's
 certainly not the fastest way to get up and running with a version of Autolab
 that you can play around with. Be sure to check out "Getting Started" in the

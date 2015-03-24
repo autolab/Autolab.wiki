@@ -1,7 +1,7 @@
 ## Hey There!
 
-These are the instructions for setting up Autolab for development and trial
-purposes. It's the fastest way to get up and running with a version of Autolab
+These are the instructions for setting up Autolab for __development and trial
+purposes__. It's the fastest way to get up and running with a version of Autolab
 that you can play around with, but because of that, we leave out some deployment
 nicities (like setting up Apache, among other things). Be sure to check out
 "Autolab in Production" in the sidebar when you decide to set up Autolab for

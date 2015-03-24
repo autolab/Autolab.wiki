@@ -1,12 +1,13 @@
 ### Table of Contents
 - - -
 
+- [[Home]]
+
 #### Getting Started
 
-- [[Home]]
-- [[Tango and Autolab]]
 - [[Installing Autolab on Ubuntu]]
 - Installing Autolab on Mac OS X
+- [[Tango and Autolab]]
 - [[FAQ]]
 
 

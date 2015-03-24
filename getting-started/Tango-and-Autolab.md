@@ -5,8 +5,8 @@ more. Then there's also a service called Tango that manages everything having to
 do with autograding.
 
 The Tango service is actually a standalone, RESTful application written in
-Python. It lives [on GitHub][tango] as well. Tango deployed alongside Autolab so
-that student submissions can be autograded.
+Python. It lives [on GitHub][tango] as well. Tango needs to be deployed alongside
+Autolab so that student submissions can be autograded.
 
 Because we like to move quickly, Tango is always changing. For the most
 up-to-date installation instructions and documentation, jump on over to the

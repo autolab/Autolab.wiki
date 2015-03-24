@@ -30,13 +30,14 @@ instructions. This article covers how to install Autolab for _development_, so
 you should make the following notes when running through them and adjust your
 actions accordingly:
 
-- Login as Apache user before installing `rbenv` and `ruby-build`.
+- Login as `apache` or `www-data` user before installing `rbenv` and
+  `ruby-build`.
 - When installing `rbenv`, if you get a `Permission denied` error when you
   restart the shell, add
   ```
   export RBENV_ROOT="$HOME/rbenv"
   ```
-  before `rbenv init -` in your `~/.bashrc`.
+  before `rbenv init -` in your `~/.bashrc`. Otherwise, skip the next remark.
 - When installing `ruby-build`, if you set `RBENV_ROOT` in the step above, make
   sure to clone the ruby-build plugin to `$HOME/rbenv/plugins`.
 - Make the Apache user & group you set in Step 1 the user & group of the Autolab
@@ -105,3 +106,17 @@ passenger in Apache.
 At this time you should be able to see Autolab running on the HTTPS port. Run
 `RAILS_ENV=production rake assets:precompile` if you can't see images on the
 website.
+
+
+## Optional: Setup Administrator
+
+1. Sign up on the Autolab website just set up.
+2. Run `RAILS_ENV=production rails console` under Autolab directory.
+3. In the console, run the following command:
+   ```
+   u = User.where(email: "[your email here]").first
+   u.administrator = true
+   u.save!
+   ```
+4. Next time you sign in to Autolab, you should be able to create courses.
+

@@ -39,3 +39,7 @@
 - [[Adding email support]]
 - [[Adding Shibboleth Support]]
 
+
+#### Developing Autolab
+
+- [[Feature Ideas]]

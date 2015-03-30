@@ -119,7 +119,17 @@ Make sure you fill in
     socket for Ubuntu, though, so you shouldn't have to change anything.
 
 
-### 7. Create and initialize the database tables
+### 7. Configure Devise for safe Authentication ###
+
+Next up, we need to create the initializer for Devise auth system with a unique key.
+
+```console
+$ cp config/initializers/devise.rb.template config/initializers/devise.rb
+```
+
+Make sure you fill in `<YOUR_WEBSITE>` and insert a new `secret_key`.
+
+### 8. Create and initialize the database tables
 
 Now that we've told Rails how to handle the database, the rest is a cinch:
 
@@ -132,7 +142,7 @@ You'll have to use `bundle exec` in front of every `rake` and `rails` command,
 though [there is a way around this][ruby-virtualenvs].
 
 
-### 8. [OPTIONAL] Populate dummy data
+### 9. [OPTIONAL] Populate dummy data
 
 If you want to contribute to Autolab or you're just taking it out for a spin,
 you might want to populate some dummy data so that you don't have to go through
@@ -143,7 +153,7 @@ $ rake autolab:populate
 ```
 
 
-### 9. Fire it up!
+### 10. Fire it up!
 
 The moment of truth; to start the Rails server, run:
 
@@ -157,7 +167,7 @@ autopopulated some dummy data, you should be able to log in by clicking
 only works when we set up Autolab in development mode, like we have here).
 
 
-### 10. That's all folks!
+### 11. That's all folks!
 
 Actually, there's a _ton_ more things that Autolab can do. If you're looking to
 get started as an instructor of TA, you'll probably want to look into "Course

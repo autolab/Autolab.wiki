@@ -78,6 +78,7 @@ If you don't see anything, you can install MySQL manually:
 
 ```console
 sudo apt-get install mysql-server
+sudo apt-get install libmysqlclient-dev 
 ```
 
 

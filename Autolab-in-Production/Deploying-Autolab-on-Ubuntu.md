@@ -113,6 +113,7 @@ website.
 1. Sign up on the Autolab website just set up.
 2. Run `RAILS_ENV=production rails console` under Autolab directory.
 3. In the console, run the following command:
+
    ```
    u = User.where(email: "[your email here]").first
    u.administrator = true

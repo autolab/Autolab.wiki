@@ -476,6 +476,10 @@ they want.
 This includes the documentation in this file as well as other Autolab pages that
 reference Devise.
 
+We should also figure out a way to remove "Sign in with you CMU account" from
+the sign in page. This is relevant for the CMU installation of Autolab, but not
+for anyone else.
+
 ### Create a .dockerignore file
 
 We should create a `.dockerignore` file that ignores the files unnecessary to

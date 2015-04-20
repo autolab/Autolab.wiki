@@ -37,6 +37,7 @@
 #### Autolab in Production
 
 - [[Deploying Autolab on Ubuntu]]
+- [[Deploying Autolab with Docker]]
 - [[Adding email support]]
 - [[Adding Shibboleth Support]]
 

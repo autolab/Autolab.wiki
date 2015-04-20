@@ -3,10 +3,10 @@ Docker__.  It's the recommended way to deploy an instance of Autolab for
 real-world usage.
 
 It _is_ a bit opinionated, though. If you're more interested in the essential
-setup instructions for deploying in production, see [[Deploying Autolab on
-Ubuntu]]. If you want to help contribute to Autolab, it's easier to just set up
-a development environment. See [[Installing Autolab on Ubuntu]] for these
-instructions.
+setup instructions for deploying in production, see
+[[Deploying Autolab on Ubuntu]]. If you want to help contribute to Autolab, it's
+easier to just set up a development environment. See
+[[Installing Autolab on Ubuntu]] for these instructions.
 
 
 ## 0. Overview

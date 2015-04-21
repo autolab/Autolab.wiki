@@ -419,8 +419,9 @@ From time to time, Autolab releases updates. When release updates, you should be
 able to follow these steps to redeploy an updated version of the app:
 
 ```bash
-# stop the containers
-$ docker-compose stop && docker-compose rm
+# stop the containers, remove them, and delete associated volumes
+# (this doesn't delete the data in your host volumes)
+$ docker-compose stop && docker-compose rm -v
 
 # get the updated source
 $ cd Autolab

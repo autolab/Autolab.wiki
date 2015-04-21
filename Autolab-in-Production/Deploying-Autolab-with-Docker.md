@@ -496,7 +496,7 @@ know about it so that we can help fix it.
 
 
 
-[digitalocean]: https://www.digitalocean.com/
+[digital-ocean]: https://www.digitalocean.com/
 [do-refer]: https://www.digitalocean.com/?refcode=79a9a15d963c
 [5-min]: http://plusbryan.com/my-first-5-minutes-on-a-server-or-essential-security-for-linux-servers
 

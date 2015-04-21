@@ -397,17 +397,12 @@ verification email. Follow the verification link back to the deployed app and
 sign in with your newly verified account. You should see a page telling you that
 you are not registered for any courses.
 
-Once you have successfully created an account, run the following commands to
-promote yourself to an administrator:
+Once you have successfully created an account, you can use the
+`admin:promote_user` rake task to promote yourself to the admin level (inserting
+your email where appropriate):
 
 ```console
-$ docker-compose run --rm -e RAILS_ENV="production" web rails console
-
-# once the irb interpretter comes up, enter these commands
-irb> u = User.where(email: "[YOUR EMAIL HERE]").first
-irb> u.administrator = true
-irb> u.save!
-# you can now press Ctrl-D to exit
+$ docker-compose run --rm -e RAILS_ENV="production" web rake 'admin:promote_user[YOUR_EMAIL@EXAMPLE.COM]'
 ```
 
 You are now an administrator of your very own Autolab deployment!

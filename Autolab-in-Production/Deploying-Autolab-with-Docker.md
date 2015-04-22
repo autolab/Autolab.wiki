@@ -4,9 +4,9 @@ real-world usage.
 
 It _is_ a bit opinionated, though. If you're more interested in the essential
 setup instructions for deploying in production, see
-[[Deploying Autolab on Ubuntu]]. If you want to help contribute to Autolab, it's
-easier to just set up a development environment. See
-[[Installing Autolab on Ubuntu]] for these instructions.
+[[Deploying Autolab on Ubuntu]]. Alternatively, if you're interested in
+contributing to Autolab, it's easier to just set up a development environment.
+See [[Installing Autolab on Ubuntu]] for these instructions.
 
 
 ## 0. Overview
@@ -14,17 +14,27 @@ easier to just set up a development environment. See
 Here's a list of some of the technologies that are going to be involved in this
 installation, as well as quick overview of the game plan going forwards:
 
-- Phusion Passenger for serving the core Rails app
-- Nginx for serving the static files and playing host to Passenger
-- MySQL as required by the Rails app
-- Mandrill for sending transactional emails
-- Docker for lightweight containerization and reproducible builds
-- Docker Compose to orchestrate the whole deal
+- __Phusion Passenger__ for serving the core Rails app
+- __Nginx__ for serving the static files and playing host to Passenger
+- __MySQL__ as required by the Rails app
+- __Mandrill__ for sending transactional emails
+- __Docker__ for lightweight containerization and reproducible builds
+- __Docker Compose__ to orchestrate the whole deal
 
 We'll cover installing Docker, move a few config files into place, and finally
-use Docker Compose to build and run the application. We'll be starting all the
-way from the beginning with a bare bones server; if you already have a box that
-you know you'll be running the installation on, feel free to skip to Step 3.
+use Docker Compose to build and run the application.
+
+This guide starts all the way from the beginning with a bare bones server; if
+you already have a box that you know you'll be running the installation on, feel
+free to skip to Step 3.
+
+Unfortunately, we don't have documentation on how to get a domain name
+registered. You'll need a custom domain or subdomain to set up Autolab. If
+you're doing this for your school, there's a chance you can ask them to give you
+access to a subdomain. Otherwise, you can look into DNS registrars like
+[Namecheap][nc] or [Gandi][gandi] to acquire your own domain name. You might be
+able to get away with using `localhost` or a hard-coded IP address, but this
+hasn't been tested.
 
 
 ## 1. Provision a Server
@@ -36,31 +46,33 @@ most popular VPS provider right now (and if you sign up with [this referral
 link][do-refer], you can get enough credit to set up and try out Autolab for
 for a month for free).
 
-I'll be assuming a standard Ubuntu droplet, but apart from installing Docker
-there should be no reason why any of the setup instructions are too different.
+I'll be assuming you're on a standard Ubuntu droplet, but apart from installing
+Docker there should be no reason why any of the setup instructions are too
+different.
 
 Once you have a box that you can SSH into, you'll want to do a few simple
 maintenance tasks to lock it down and prevent spammers from harassing you. These
 tasks only take 5 minutes, and are all documented in Bryan Kennedy's [My First 5
 Minutes on a Server][5-min].
 
+Now would be a good idea to set up some DNS records that you can use to SSH into
+your server.
+
 __Summary__:
 - Get a [digital ocean droplet][do-refer]
 - Run through [My First 5 Minutes on a Server][5-min]
-
-I won't be covering how to get a custom domain and set up DNS records with your
-DNS provider, but doing that now for your new host would be a good idea because
-DNS settings take a bit to propagate.
+- Set up some DNS records for easy SSH access
 
 
 ## 2. Prep the Development Environment
 
-We're going to need Git installed eventually, so let's make sure it's installed
-now:
+We're going to need Git installed eventually, so let's just do it now (again,
+I'm assuming this is an Ubuntu server):
 
-```console
+```bash
 $ sudo apt-get install git
 
+# Configure Git so that it knows who you are
 $ git config --global user.name "Your Name"
 $ git config --global user.email "your.email@example.com"
 $ git config --global color.ui true
@@ -76,7 +88,7 @@ $ sudo apt-get install python-pip
 ```
 
 (Installing `pip` is not strictly required; refer to the Docker Compose
-documentation for more information).
+documentation for alternative installation instructions).
 
 
 ## 3. Install Docker & Docker Compose
@@ -127,8 +139,8 @@ Using submodules requires us to make an additional change to the
 creating twice the amount of work for us. To make things go smoother, we've
 opted not to use submodules here.
 
-More information on how to update your app as releases are made will be given
-later on.
+More information on how to update your app as releases are made can be found
+below in the section called [Updating](#Updating).
 
 
 ## 5. Configure Devise Authentication
@@ -177,7 +189,7 @@ Google logins. This needs to be documented).
 ## 6. Configure the Production Rails Environment
 
 Next up we need to configure the production Rails environment; i.e., the
-settings Rails uses when `RAILS_ENV=production`.
+settings Rails uses when we have `RAILS_ENV=production`.
 
 The first step is to copy the template into place:
 
@@ -185,14 +197,16 @@ The first step is to copy the template into place:
 $ cp Autolab/config/environments/production{.template,}.rb
 ```
 
+This is a pretty long step, so we've broken it up into a couple sub-steps.
+
 ### 6.1. Configure Email with Mandrill
 
 Next up, let's configure email. The Rails app uses email for various features,
 include sending out user confirmation emails and instructor-to-student bulk
 emails. We recommend that you use [Mandrill][mandrill]. They have a very lenient
 free tier (12,000 emails/month) and a solid service including analytics. You are
-free to use any mail provider, but we can only provide limited assistance
-otherwise.
+free to use any mail provider (including rolling your own mail server), but we
+can only provide limited assistance otherwise.
 
 - Create an account at <https://mandrill.com/signup/>
 
@@ -256,7 +270,7 @@ below.
 ```
 
 - `email_prefix` and `sender_address` can be anything, their values will only
-  affect the way things are displayed
+  affect the way things are displayed for the recipient.
 - `exception_recipients` should be the email where you'd like to receive
   exception notifications.
 
@@ -268,8 +282,8 @@ incompatibility, but rather something for which a solution hasn't been found
 yet. Feel free to investigate this further on your own, or check back later for
 updated instructions.
 
-To disable HTTPS, comment out the line below in your `production.rb` file (some
-context given to help you locate it):
+To disable HTTPS, comment out the `Rack::SslEnforcer` line in your
+`production.rb` file (some context given to help you locate it):
 
 ```ruby
 ...
@@ -371,8 +385,8 @@ $ docker-compose run --rm -e RAILS_ENV=production web rake db:create
 ```
 
 This creates a temporary container based of `web` as specified in the
-`docker-compose.yml` file, and uses it to run the `rake db:create` command. It
-cleans up after itself when it's done (`--rm`).
+`docker-compose.yml` file, and uses it to run the `rake db:create` command, and
+it cleans up after itself when it's done (`--rm`).
 
 Similarly, we'll need to migrate the database:
 
@@ -380,10 +394,10 @@ Similarly, we'll need to migrate the database:
 $ docker-compose run --rm -e RAILS_ENV=production web rake db:migrate
 ```
 
-Because we mounted `db-data/` as a data volume into the `mysql` container,
-you'll never have to run `db:create` again, and you'll only have to run
-`db:migrate` if the Autolab developers release an update that they mention
-requires a migration.
+Because the `docker-compose.yml` file mounted `db-data/` as a data volume into
+the `mysql` container, you'll never have to run `db:create` again, and you'll
+only have to run `db:migrate` if the Autolab developers release an update that
+they mention requires a migration.
 
 
 ## 12. Create an Administrator Account
@@ -410,12 +424,13 @@ You are now an administrator of your very own Autolab deployment!
 
 ## Updating
 
-From time to time, Autolab releases updates. When release updates, you should be
-able to follow these steps to redeploy an updated version of the app:
+From time to time, the Autolab team releases updates. When release updates
+become available, you should be able to follow these steps to redeploy an
+updated version of the app:
 
 ```bash
 # stop the containers, remove them, and delete associated volumes
-# (this doesn't delete the data in your host volumes)
+# (this doesn't delete the data in your host volumes, like db-data/)
 $ docker-compose stop && docker-compose rm -v
 
 # get the updated source
@@ -443,6 +458,9 @@ $ docker-compose run --rm -e RAILS_ENV=production web rake db:migrate
 # Start up the containers again
 $ docker-compose up -d
 ```
+
+You'll notice that this process can be completely automated if you want it to
+be.
 
 
 ## TODO
@@ -495,6 +513,8 @@ Rails app functionality shouldn't be the issue. If it is, we'd really love to
 know about it so that we can help fix it.
 
 
+[nc]: https://www.namecheap.com/
+[gandi]: https://www.gandi.net/
 
 [digital-ocean]: https://www.digitalocean.com/
 [do-refer]: https://www.digitalocean.com/?refcode=79a9a15d963c

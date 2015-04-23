@@ -148,7 +148,8 @@ below in the section called [Updating](#Updating).
 Next up we have to configure authentication. There are a couple of steps to
 this.
 
-First, simply copy the templated config file into place:
+First, simply copy the templated config file into place. I'll be giving all the
+relevant filenames __relative to the autolab-prod (i.e. parent) repo__:
 
 ```console
 $ cp Autolab/config/initializers/devise.rb{.template,}

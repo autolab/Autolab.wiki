@@ -140,7 +140,7 @@ creating twice the amount of work for us. To make things go smoother, we've
 opted not to use submodules here.
 
 More information on how to update your app as releases are made can be found
-below in the section called [Updating](#Updating).
+below in the section called [Updating](#updating).
 
 
 ## 5. Configure Devise Authentication

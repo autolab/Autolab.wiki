@@ -198,7 +198,8 @@ The first step is to copy the template into place:
 $ cp Autolab/config/environments/production{.template,}.rb
 ```
 
-This is a pretty long step, so we've broken it up into a couple sub-steps.
+This is a pretty long step, so we've broken it up into a couple sub-steps. All
+changes will be done in `Autolab/config/environments/production.rb`.
 
 ### 6.1. Configure Email with Mandrill
 
@@ -213,9 +214,10 @@ can only provide limited assistance otherwise.
 
 - Go to the [settings page][mandrill-settings] and create a new API key
 
-- Uncomment the `config.action_mailer.smtp_settings` block (shown below). Update
-  your username to your Mandrill username and your password to one of your API
-  keys that you've created.
+- In `Autolab/config/environments/production.rb`, uncomment the
+  `config.action_mailer.smtp_settings` block (shown below). Update your username
+  to your Mandrill username and your password to one of your API keys that
+  you've created.
 
   ```ruby
   # Use a custom smtp server, like Mandrill
@@ -301,7 +303,7 @@ To disable HTTPS, comment out the `Rack::SslEnforcer` line in your
 
 ## 7. Configure Nginx
 
-You will need to edit `server_name` in `Autolab/nginx.conf` (snippet shown
+You will need to edit `server_name` in `Autolab/docker/nginx.conf` (snippet shown
 below) to set the appropriate host name.  This should be the host name where
 users will access your site.
 
@@ -366,15 +368,24 @@ __Notes__:
   may want to read about [Docker caching][docker-caching] to find out about how
   how you can minimize your build times.
 
-- Every time there are changes to the Gemfile (i.e., any time an Autolab
-  developer adds a project dependency), build times will be slow because Docker
-  has to run a `bundle install`, which is really slow.
+- If it hangs after printing "`Fetching source index from
+  https://rubygems.org/`", just give it time. It's running `bundle install`,
+  which is really slow. Luckily, we don't have to run this very often.
+  - Every time there are changes to the Gemfile (i.e., any time an Autolab
+    developer adds a project dependency), build times will be slow because Docker
+    has to run a `bundle install`, which is really slow.
+  - If this step gives you a warning not to run `bundle install` as root, just
+    ignore it. It doesn't apply because we're using Docker containers.
 
 - If the build fails with error `ENOMEM`, it's probably because the amount of
   memory available on your system is too low for the build to complete. This is
   fine: Autolab normally takes a small amount of memory, but Docker builds (and
   `bundle install`s) are memory intensive. To get around this, try [adding a
   swapfile to your system][swapfile].
+
+- If you get hit by a really big wall of text, it's probably just the log from
+  precompiling the static assets. (The filenames should look like a lot of CSS
+  and JS files.)
 
 
 ## 11. Create the Database
@@ -414,7 +425,7 @@ you are not registered for any courses.
 
 Once you have successfully created an account, you can use the
 `admin:promote_user` rake task to promote yourself to the admin level (inserting
-your email where appropriate):
+your email where appropriate; make sure to __keep the square brackets__):
 
 ```console
 $ docker-compose run --rm -e RAILS_ENV="production" web rake 'admin:promote_user[YOUR_EMAIL@EXAMPLE.COM]'

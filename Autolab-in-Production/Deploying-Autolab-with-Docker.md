@@ -303,9 +303,15 @@ To disable HTTPS, comment out the `Rack::SslEnforcer` line in your
 
 ## 7. Configure Nginx
 
-You will need to edit `server_name` in `Autolab/docker/nginx.conf` (snippet shown
-below) to set the appropriate host name.  This should be the host name where
-users will access your site.
+First, copy the stock Nginx configuration into place:
+
+```console
+$ cp Autolab/docker/nginx{.template,}.conf
+```
+
+Next, you will need to edit `server_name` in `Autolab/docker/nginx.conf`
+(snippet shown below) to set the appropriate host name.  This should be the host
+name where users will access your site.
 
 ```nginx
 ...

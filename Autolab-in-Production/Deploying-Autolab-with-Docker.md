@@ -8,6 +8,39 @@ setup instructions for deploying in production, see
 contributing to Autolab, it's easier to just set up a development environment.
 See [[Installing Autolab on Ubuntu]] for these instructions.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Table of Contents
+
+- [0. Overview](#0-overview)
+- [1. Provision a Server](#1-provision-a-server)
+- [2. Prep the Development Environment](#2-prep-the-development-environment)
+- [3. Install Docker & Docker Compose](#3-install-docker-&-docker-compose)
+- [4. Get the Autolab source](#4-get-the-autolab-source)
+- [5. Configure Devise Authentication](#5-configure-devise-authentication)
+- [6. Configure Nginx](#6-configure-nginx)
+- [7. Configure the Production Rails Environment](#7-configure-the-production-rails-environment)
+  - [7.1. Configure Email with Mandrill](#71-configure-email-with-mandrill)
+  - [7.2. Configure Exception Notifications](#72-configure-exception-notifications)
+- [8. HTTPS](#8-https)
+  - [8.1 Enable HTTPS](#81-enable-https)
+  - [8.2 Disable HTTPS](#82-disable-https)
+- [9. Configure the Tango Backend](#9-configure-the-tango-backend)
+- [10. Make Required Volume Directories](#10-make-required-volume-directories)
+- [11. Build and Run the Containers](#11-build-and-run-the-containers)
+- [12. Create the Database](#12-create-the-database)
+- [13. Create an Administrator Account](#13-create-an-administrator-account)
+- [Updating](#updating)
+- [Tips](#tips)
+  - [Keep everything updated](#keep-everything-updated)
+  - [Consider backing up your config files](#consider-backing-up-your-config-files)
+- [TODO](#todo)
+  - [Dockerize Tango](#dockerize-tango)
+  - [Devise Omniauth providers](#devise-omniauth-providers)
+- [Onwards](#onwards)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 
 ## 0. Overview
 

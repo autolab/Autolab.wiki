@@ -187,7 +187,29 @@ address when sending out new user and password reset instructions.
 Google logins. This needs to be documented).
 
 
-## 6. Configure the Production Rails Environment
+## 6. Configure Nginx
+
+First, copy the stock Nginx configuration into place:
+
+```console
+$ cp Autolab/docker/nginx{.template,}.conf
+```
+
+Next, you will need to edit `server_name` in `Autolab/docker/nginx.conf`
+(snippet shown below) to set the appropriate host name.  This should be the host
+name where users will access your site.
+
+```nginx
+...
+  server_name example.com;
+...
+```
+
+There are some other settings in this file (currently commented out) relating to
+SSL that we'll get to a bit later.
+
+
+## 7. Configure the Production Rails Environment
 
 Next up we need to configure the production Rails environment; i.e., the
 settings Rails uses when we have `RAILS_ENV=production`.
@@ -201,7 +223,7 @@ $ cp Autolab/config/environments/production{.template,}.rb
 This is a pretty long step, so we've broken it up into a couple sub-steps. All
 changes will be done in `Autolab/config/environments/production.rb`.
 
-### 6.1. Configure Email with Mandrill
+### 7.1. Configure Email with Mandrill
 
 Next up, let's configure email. The Rails app uses email for various features,
 include sending out user confirmation emails and instructor-to-student bulk
@@ -253,7 +275,7 @@ can only provide limited assistance otherwise.
   will differ depending on which DNS provider you are using.
 
 
-### 6.2. Configure Exception Notifications
+### 7.2. Configure Exception Notifications
 
 To be emailed every time an error occurs in the Rails app, fill in all the
 appropriate information for the `ExceptionNotification` middleware block, shown
@@ -277,15 +299,75 @@ below.
 - `exception_recipients` should be the email where you'd like to receive
   exception notifications.
 
-### 6.3. Disable HTTPS
+## 8. HTTPS
 
-Unfortunately, the Dockerized Autolab deployment instructions do not support
-serving content over HTTPS at this time. This is not strictly speaking an
-incompatibility, but rather something for which a solution hasn't been found
-yet. Feel free to investigate this further on your own, or check back later for
-updated instructions.
+You can run Autolab with or without HTTPS encryption. __We strongly recommend
+you run it with HTTPS__.
 
-To disable HTTPS, comment out the `Rack::SslEnforcer` line in your
+### 8.1 Enable HTTPS
+
+To set up HTTPS, you'll need to get an SSL certificate. There are many ways you
+can get one. Here are a few options:
+
+- Go through your school
+  - Many universities have a program whereby they'll grant SSL certificates to
+    students for free. Some of these programs require you to be using a
+    school-related domain name, but some don't. You should be able to find out
+    more information from your school's IT department.
+  - If possible, we recommend this option.
+- Use [StartSSL][startssl]
+  - The online service StartSSL offers free single domain SSL certificates. The
+    catch is that
+    - they're only free for a single subdomain (wildcard certs cost money)
+    - their website isn't exactly the most intuitive
+  - [This tutorial][startssl-tutorial] offers a pretty comprehensive walkthrough
+    of how to get a free StartSSL certificate
+  - If you can't get a cert from your school, we recommend this option.
+- Use a paid service
+  - There are plenty of services online that offer paid SSL certificates.
+- Wait for [Let's Encrypt][letsencrypt], coming mid-2015
+  - This is a project that aims to offer free, no-stress SSL certificates for
+    the entire Web.
+
+Take the time now to get yourself a certificate and a key file. The next few
+steps will show you what to do with them to configure Nginx to use them
+properly.
+
+In `Autolab/docker/nginx.conf`, uncomment the three lines referenced below:
+
+```nginx
+...
+# Uncomment these settings to use SSL (you may wish to change the filenames
+# appropriately)
+#listen 443 ssl;
+#ssl_certificate /etc/nginx/ssl/unified.crt;
+#ssl_certificate_key /etc/nginx/ssl/my-private-decrypted.key;
+...
+```
+
+At this point, you can rename `unified.crt` and `my-private-decrypted.key` to
+whatever you want (in the `nginx.conf` file above), corresponding to the
+certificate and key file that you should have created earlier.
+
+Next up, we need to put the SSL certificate and key file in a place that our
+Docker build will know about them. In the same level as the `docker-compose.yml`
+file, run:
+
+```console
+$ mkdir -p ssl
+```
+
+Finally, put your certificate and key file in this folder, making sure to match
+up the names with the names you provided in your `nginx.conf`.
+
+
+### 8.2 Disable HTTPS
+
+__Disabling HTTPS is strongly discouraged__. It is documented here only for very
+special cases. You should exhaust every effort to enable SSL before following
+these instructions.
+
+To disable HTTPS, just comment out the `Rack::SslEnforcer` line in your
 `production.rb` file (some context given to help you locate it):
 
 ```ruby
@@ -298,29 +380,8 @@ To disable HTTPS, comment out the `Rack::SslEnforcer` line in your
 ...
 ```
 
-(TODO: add support for HTTPS)
 
-
-## 7. Configure Nginx
-
-First, copy the stock Nginx configuration into place:
-
-```console
-$ cp Autolab/docker/nginx{.template,}.conf
-```
-
-Next, you will need to edit `server_name` in `Autolab/docker/nginx.conf`
-(snippet shown below) to set the appropriate host name.  This should be the host
-name where users will access your site.
-
-```nginx
-...
-  server_name example.com;
-...
-```
-
-
-## 8. Configure the Tango Backend
+## 9. Configure the Tango Backend
 
 Currently you have to configure [[Tango|Tango and Autolab]] separately from the
 Dockerized Rails app. (TODO: Add support for Dockerized Tango)
@@ -334,7 +395,7 @@ $ cp Autolab/config/autogradeConfig.rb{.template,}
 Then, follow the installation instructions at the [Tango Wiki][tango-wiki].
 
 
-## 9. Make Required Volume Directories
+## 10. Make Required Volume Directories
 
 The Autolab app requires a couple data volumes to be created: one to hold course
 submissions and other configuration files, and another to persist the database
@@ -354,7 +415,7 @@ redundancy, or `Autolab/courses` is a symlink to a networked location where
 instructors can access their students' submissions from the command line.
 
 
-## 10. Build and Run the Containers
+## 11. Build and Run the Containers
 
 Finally, we've reached the point where we can build and run the containers! If
 everything's gone according to plan, you should be able to run
@@ -394,7 +455,7 @@ __Notes__:
   and JS files.)
 
 
-## 11. Create the Database
+## 12. Create the Database
 
 We'll need to run a one-off command to create the MySQL databases:
 
@@ -418,7 +479,7 @@ only have to run `db:migrate` if the Autolab developers release an update that
 they mention requires a migration.
 
 
-## 12. Create an Administrator Account
+## 13. Create an Administrator Account
 
 By now, you should be able to view the app in your web browser. Navigate to the
 deployed app and sign up for a new account. It should ask for your name, email,
@@ -546,6 +607,10 @@ know about it so that we can help fix it.
 [mandrill]: https://mandrill.com/
 [mandrill-settings]: https://mandrillapp.com/settings
 [mandrill-domains]: https://mandrillapp.com/settings/sending-domains
+
+[startssl]: https://www.startssl.com/
+[startssl-tutorial]: https://konklone.com/post/switch-to-https-now-for-free
+[letsencrypt]: https://letsencrypt.org
 
 [tango-wiki]: https://github.com/autolab/Tango/wiki
 [docker-caching]: http://docs.docker.com/articles/dockerfile_best-practices/#build-cache

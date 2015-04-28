@@ -555,11 +555,6 @@ These TODOs will be turned into issues as soon as this pull request lands.
 All the instructions to set up Tango on the same host as the local deployment
 should be just as scripted as the Autolab frontend setup like this was.
 
-### Add support for SSL
-
-Right now things like passwords are being sent in plain text. This is the 21st
-century; we need to be using SSL.
-
 ### Devise Omniauth providers
 
 Documentation for Devise Omniauth providers is lacking. We should document how
@@ -572,12 +567,6 @@ reference Devise.
 We should also figure out a way to remove "Sign in with you CMU account" from
 the sign in page. This is relevant for the CMU installation of Autolab, but not
 for anyone else.
-
-### Create a .dockerignore file
-
-We should create a `.dockerignore` file that ignores the files unnecessary to
-the Docker builds.
-
 
 ## Onwards
 

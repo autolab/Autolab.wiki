@@ -542,6 +542,50 @@ You'll notice that this process can be completely automated if you want it to
 be.
 
 
+## Tips
+
+These are some additional tips to help make sure that you have an awesome
+experience using Autolab:
+
+### Keep everything updated
+
+By updating often you'll ensure that you have a smooth Autolab experience
+because you'll be able to do multiple small updates rather than unweildly,
+all-encompassing updates.
+
+### Consider backing up your config files
+
+All the config files we touched in this process are ignored by version control,
+so that people don't accidentally commit their config files to the upstream
+Autolab source repo.
+
+To have your personal config files all backed up and versioned, you should move
+them to a separate folder, say `~/autolab-configs`, make this folder into a Git
+repository, and create symlinks to config files in this folder where Autolab
+expects there to be config files. For example, you could have a directory
+structure that looks like
+
+```plain
+~
+├── autolab-configs
+│   ├── config
+│   │   └── database.yml
+│   └── docker
+│       └── nginx.conf
+└── autolab-prod
+    └── Autolab
+        ├── ...
+        ├── config
+        │   ├── ...
+        │   └── database.yml -> ~/autolab-configs/config/database.yml
+        ├── ...
+        ├── docker
+        │   ├── ...
+        │   └── nginx.conf -> ~/autolab-configs/docker/nginx.conf
+        └── ...
+```
+
+
 ## TODO
 
 As you might have noticed, this guide is not entirely complete. This is a list

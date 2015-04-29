@@ -375,8 +375,18 @@ In `Autolab/docker/nginx.conf`, uncomment the three lines referenced below:
 #listen 443 ssl;
 #ssl_certificate /etc/nginx/ssl/unified.crt;
 #ssl_certificate_key /etc/nginx/ssl/my-private-decrypted.key;
+
+# EFF recommended SSL settings
+#ssl_prefer_server_ciphers on;
+#ssl_ciphers ECDH+AESGCM:ECDH+AES256:ECDH+AES128:ECDH+3DES:RSA+AES:RSA+3DES:!ADH:!AECDH:!MD5:!DSS;
+#ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+#add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
 ...
 ```
+
+__Note__: You may want to remove `includeSubDomains` if you experience issues
+when trying to visit sites on a sister subdomain to the one you've configured
+Autolab to work with.
 
 At this point, you can rename `unified.crt` and `my-private-decrypted.key` to
 whatever you want (in the `nginx.conf` file above), corresponding to the

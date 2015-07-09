@@ -65,10 +65,13 @@ $ which rake
 ~/.rbenv/shims/rake
 ```
 
-### 4. Install MySQL
+### 4. [OPTIONAL] Install MySQL
 
-Autolab requires MySQL. Ubuntu 12.04 and up ship with it installed by default.
-To check, see if this grep command returns something:
+Autolab requires either MySQL or SQLite. If you want to just use SQLite (for
+example, in development), feel free to skip this step.
+
+Ubuntu 12.04 and up ship with it installed by default. To check, see if this
+grep command returns something:
 
 ```console
 $ dpkg --get-selections | grep mysql
@@ -98,7 +101,7 @@ Note that the `bundle install` command will probably fail if you messed up the
 MySQL installation.
 
 
-### 6. Configure Rails for the database
+### 6. Configure the database for Rails
 
 Next up, we need to let Rails know about the database so that it can manage the
 rest for us.
@@ -106,6 +109,13 @@ rest for us.
 ```console
 $ cp config/database.yml.template config/database.yml
 ```
+
+#### SQLite
+
+Comment out the `MySQL Configuration` block and uncomment the `SQLite
+Configuration` block. You're all set.
+
+#### MySQL
 
 Make sure you fill in
 
@@ -119,7 +129,7 @@ Make sure you fill in
     socket for Ubuntu, though, so you shouldn't have to change anything.
 
 
-### 7. Configure Devise for safe Authentication ###
+### 7. Configure Devise for safe Authentication
 
 Next up, we need to create the initializer for Devise auth system with a unique key.
 
@@ -127,7 +137,12 @@ Next up, we need to create the initializer for Devise auth system with a unique 
 $ cp config/initializers/devise.rb.template config/initializers/devise.rb
 ```
 
-Make sure you fill in `<YOUR_WEBSITE>` and insert a new `secret_key`.
+Make sure you fill in `<YOUR_WEBSITE>` and insert a new `secret_key`. You can
+get a random token with
+
+```console
+$ bundle exec rake secret
+```
 
 ### 8. Create and initialize the database tables
 

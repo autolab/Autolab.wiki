@@ -86,7 +86,8 @@ different.
 Once you have a box that you can SSH into, you'll want to do a few simple
 maintenance tasks to lock it down and prevent spammers from harassing you. These
 tasks only take 5 minutes, and are all documented in Bryan Kennedy's [My First 5
-Minutes on a Server][5-min].
+Minutes on a Server][5-min]. There's only one hiccup with these instructions,
+and the [solution is detailed here][5-min-leak].
 
 Now would be a good idea to set up some DNS records that you can use to SSH into
 your server.
@@ -674,6 +675,7 @@ know about it so that we can help fix it.
 [digital-ocean]: https://www.digitalocean.com/
 [do-refer]: https://www.digitalocean.com/?refcode=79a9a15d963c
 [5-min]: http://plusbryan.com/my-first-5-minutes-on-a-server-or-essential-security-for-linux-servers
+[5-min-leak]: http://blog.jez.io/2015/08/03/leaking-free-disk-space/
 
 [docker]: https://docs.docker.com/installation/ubuntulinux/
 [docker-group]: https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group

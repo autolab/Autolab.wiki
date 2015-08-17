@@ -261,10 +261,13 @@ changes will be done in `Autolab/config/environments/production.rb`.
 
 Next up, let's configure email. The Rails app uses email for various features,
 include sending out user confirmation emails and instructor-to-student bulk
-emails. We recommend that you use [Mandrill][mandrill]. They have a very lenient
-free tier (12,000 emails/month) and a solid service including analytics. You are
-free to use any mail provider (including rolling your own mail server), but we
-can only provide limited assistance otherwise.
+emails. ~~We recommend that you use [Mandrill][mandrill]. They have a very
+lenient free tier (12,000 emails/month) and a solid service including
+analytics~~. __Update__: Mandrill appears to have changed their volume provided
+by their free tier. Some alternative services have larger free tiers (for
+example [Mailgun][mailgun]. Feel free to use any mail provider (including
+rolling your own mail server); the configuration should be similar to what's
+described below for Mandrill.
 
 - Create an account at <https://mandrill.com/signup/>
 
@@ -683,6 +686,7 @@ know about it so that we can help fix it.
 [docker-compose]: https://docs.docker.com/compose/install/
 
 [mandrill]: https://mandrill.com/
+[mailgun]: http://www.mailgun.com/
 [mandrill-settings]: https://mandrillapp.com/settings
 [mandrill-domains]: https://mandrillapp.com/settings/sending-domains
 

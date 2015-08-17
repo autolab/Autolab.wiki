@@ -265,7 +265,7 @@ emails. ~~We recommend that you use [Mandrill][mandrill]. They have a very
 lenient free tier (12,000 emails/month) and a solid service including
 analytics~~. __Update__: Mandrill appears to have changed their volume provided
 by their free tier. Some alternative services have larger free tiers (for
-example [Mailgun][mailgun]. Feel free to use any mail provider (including
+example [Mailgun][mailgun]). Feel free to use any mail provider (including
 rolling your own mail server); the configuration should be similar to what's
 described below for Mandrill.
 

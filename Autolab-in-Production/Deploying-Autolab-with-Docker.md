@@ -476,6 +476,13 @@ you can go to `your-host.example.com` in your browser to see Autolab running.
 
 __Notes__:
 
+- If the process fails with an error like `Cannot start container: Cannot link
+  to a non running container`, see [issue #559][559] for a workaround.
+
+- If you're unfamiliar with or new to Docker and Docker Compose, I'd recommend
+  that you [skim over some best practices][docker-tips] for what to expect when
+  dealing with Docker.
+
 - The first time you run `docker-compose up -d` it will take a long time. Docker
   is downloading and building all the images required to serve the app. This
   will only happen once, at which point build times will get much faster. You
@@ -500,7 +507,6 @@ __Notes__:
 - If you get hit by a really big wall of text, it's probably just the log from
   precompiling the static assets. (The filenames should look like a lot of CSS
   and JS files.)
-
 
 ## 12. Create the Database
 
@@ -695,6 +701,8 @@ know about it so that we can help fix it.
 [letsencrypt]: https://letsencrypt.org
 
 [tango-wiki]: https://github.com/autolab/Tango/wiki
+[559]: https://github.com/autolab/Autolab/559
 [docker-caching]: http://docs.docker.com/articles/dockerfile_best-practices/#build-cache
+[docker-tips]: http://blog.jez.io/2015/07/12/docker-tips-and-cheatsheet/
 
 [swapfile]: https://meta.discourse.org/t/create-a-swapfile-for-your-linux-server/13880

@@ -50,9 +50,7 @@ credit. In our experience, everyone wins.
   - Testing and MOSS specialist
 - [Yashas Kumar](https://github.com/yrkumar)
   - Tango developer
-- [Jake Zimmerman](https://github.com/jez)
-  - Autolab developer
-- [Sinan Cepel](https://github.com/sinancepel)
+- [Aatish Nayak](https://github.com/nayak16)
   - Tango developer
 - [Dave O'Halleron](https://github.com/droh)
   - Faculty lead

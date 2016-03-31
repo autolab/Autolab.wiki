@@ -3,11 +3,12 @@ it's a bit sparse right now, but it will definitely grow!
 
 #Installation
 ####Where do I find the MySQL username and password?
-The default username is "root".
-If this is your first time installing MySQL, you may need to set the root password.
-	
+If this is your first time logging into MySQL, your username is 'root'. You may also need to set the root password:
+
 Start the server:
 ```sudo /usr/local/mysql/support-files/mysql.server start```
 
 Set the password:
 ```mysqladmin -u root password "[New_Password]"```
+
+If you lost your root password, refer to the [MySQL wiki] (http://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)

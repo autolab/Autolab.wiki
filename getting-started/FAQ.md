@@ -12,3 +12,8 @@ Set the password:
 ```mysqladmin -u root password "[New_Password]"```
 
 If you lost your root password, refer to the [MySQL wiki] (http://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
+
+####Can't connect to local MySQL server through socket
+Make sure you've started the MySQL server and double-check the socket in `config/database.yml`
+
+The default socket location is `/tmp/mysql.sock`.

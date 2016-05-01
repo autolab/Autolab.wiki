@@ -38,20 +38,20 @@ credit. In our experience, everyone wins.
 
 ## Meet the Team!
 
-- [Ilter Canberk](https://github.com/icanberk/)
-  - Project lead
-- [Mihir Pandya](https://github.com/mihirpandya)
-  - Tango lead
-- [Daniel Bucci](https://github.com/dlbucci)
-  - Rails specialist
-- [An Wu](https://github.com/andrewwuan)
-  - Deployments specialist
-- [Jimmy Zong](https://github.com/ymzong)
-  - Testing and MOSS specialist
-- [Yashas Kumar](https://github.com/yrkumar)
-  - Tango developer
 - [Aatish Nayak](https://github.com/nayak16)
-  - Tango developer
+  - Project Lead
+- [Ilter Canberk](https://github.com/icanberk/)
+  - Head Developer
+- [Jimmy Zong](https://github.com/ymzong)
+  - Front-end lead
+- [Yashas Kumar](https://github.com/yrkumar)
+  - Back-End Developer
+- [Billy Zhu](https://github.com/zyx-billy)
+  - Front-End Developer
+- [Rameez Remsudeen](https://github.com/remzr7)
+  - Front-End Developer
+- [Devansh Kukreja](https://github.com/devanshk)
+  - Front-End Developer Intern
 - [Dave O'Halleron](https://github.com/droh)
   - Faculty lead
 

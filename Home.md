@@ -66,5 +66,5 @@ credit. In our experience, everyone wins.
 Check the sidebar at the right to get started learning about Autolab. Some of
 the links aren't filled in yet. We're working on bolstering our documentation,
 so hang in there! If you need help in the mean time, we're always checking
-GitHub for issues, and we read mail at autolab-dev at andrew dot cmu dot edu.
+GitHub for issues, and we read mail at autolab-dev@andrew.cmu.edu
 

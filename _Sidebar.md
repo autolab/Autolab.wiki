@@ -15,11 +15,11 @@
 
 - [[Creating a course]]
 - [[Managing the roster]]
-- [[Building an Assessment]]
 
 
 #### Assessments and Labs
 
+- [[Building an Assessment]]
 - Autograding principles
 - Creating a new lab
 - Installing an existing lab

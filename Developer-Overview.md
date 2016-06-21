@@ -11,7 +11,6 @@ end autograding hosts</i>. Each host runs Linux and is part of the
 <kbd>milkshark</kbd>,
 <kbd>reefshark</kbd>,
 <kbd>sandshark</kbd>,
-
 <kbd>sawshark</kbd>, and 
 <kbd>tigershark</kbd>.
 </p>

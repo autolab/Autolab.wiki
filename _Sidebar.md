@@ -28,7 +28,7 @@
 
 #### Features for Instructors
 
-- Coming soon!
+- [[Instructor Overview]]
 
 
 #### Autolab in Production

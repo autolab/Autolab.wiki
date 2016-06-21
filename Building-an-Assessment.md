@@ -1,4 +1,4 @@
-##Assessments
+##Assessment Overview
 Assessments in Autolab are defined as a single submission set. Labs, Exams, Quizzes, and Homeworks are all Assessments.
 
 Each Assessment has an Assessment Configuration File, Handout files, Writeup Files, a Handin 
@@ -40,6 +40,7 @@ be pre-defined in the configuration file for easy installation semester after
 semester.</li>
 </ul>
 
+##Creating a New Assessment
 Creating a new assessment is done using the Assessment Builder page on
 Autolab (<a href="/detailed/assessment/assessmentBuilder.html">'Admin' -&gt; 
 'Install Assessments' -&gt; 'Assessment Builder'</a>).

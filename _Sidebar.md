@@ -13,7 +13,7 @@
 
 #### Course Management
 
-- Creating a course
+- [[Creating a course]]
 - Managing the roster
 - About assessments
 - Installing assessments

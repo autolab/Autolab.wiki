@@ -1,6 +1,10 @@
-<p>Assessments in Autolab are defined as a single submission set, and are built
-around an Assessment Configuration File, Handout files, Writeup Files, a Handin 
-File, and Problems. The behavior of an assessment is defined by a configuration
+<p>Assessments in Autolab are defined as a single submission set. Labs, Exams, Quizzes, and Homeworks are all Assessments.
+
+
+They're built around an Assessment Configuration File, Handout files, Writeup Files, a Handin 
+File, and Problems.
+
+The behavior of an assessment is defined by a configuration
 file which is named after the assessment. A Homework assignment might be called
 'homework1' and would have a directory structure like this:
 

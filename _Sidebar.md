@@ -14,7 +14,7 @@
 #### Course Management
 
 - [[Creating a course]]
-- Managing the roster
+- [[Managing the roster]]
 - About assessments
 - Installing assessments
 - Managing assessments

@@ -42,7 +42,4 @@ semester.</li>
 
 Creating a new assessment is done using the Assessment Builder page on
 Autolab (<a href="/detailed/assessment/assessmentBuilder.html">'Admin' -&gt; 
-'Install Assessments' -&gt; 'Assessment Builder'</a>). To add more advanced 
-features to assessments, or to override default behvior, see the 
-
-<a href="/author.html">Guide for Lab Authors</a>.
+'Install Assessments' -&gt; 'Assessment Builder'</a>).

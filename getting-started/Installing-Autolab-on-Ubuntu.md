@@ -16,7 +16,7 @@ guide you through the process or clarify our documentation, so feel free to
 contact us!
 
 These installation instructions are for Ubuntu. If you're on Mac OS X, check out
-[[Installing Autolab on Mac OS X]https://github.com/autolab/Autolab]. If you're on Windows, we suggest installing
+[[https://github.com/autolab/Autolab](Installing Autolab on Mac OS X)]. If you're on Windows, we suggest installing
 Ubuntu--there are no plans to support Windows.
 
 

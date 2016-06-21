@@ -19,7 +19,7 @@
 
 #### Assessments and Labs
 
-- [[Creating a New Assessment]]
+- [[Building Assessments]]
 - Autograding principles
 - Testing and debugging
 

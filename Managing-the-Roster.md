@@ -5,7 +5,7 @@ accounts</kbd></a>, then clicking on the "Create new user" or the "Bulk add user
 link. Bulk adding users allows you to upload a .csv file of students and takes
 the same format that is exported by the CMU Hub.</p>
 
-##Batch Update the Roster
+##Update the Roster
 <p>During a course, uploading rosters via the 'Upload Roster' feature allows 
 you to automatically add/drop/edit students. Any student that appeared in the 
 original roster but does not appear in an updated roster will be marked as 

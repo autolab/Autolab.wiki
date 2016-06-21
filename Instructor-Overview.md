@@ -1,14 +1,14 @@
 Autolab has three major components that Instructors will interact with: Users,
 Assessments, and Grades.  
 
-<h3>Users</h3>
+##Users
 <p>Users are either Instructors, Course Assistants, or Students. Course 
 Assistants have privileges to assign grades on assignments but not to edit any
 configuration data. Instructors have full permissions over their course.<p> 
 <p>When you request a course on Autolab, we will create an account for yourself
 with Instructor privileges.</p>
 
-<h3>Assessments</h3>
+##Assessments
 <p>An assessment is broadly defined as a submission set; it is anything that 
 you would make a single submission for. This could be a lab assignment, a 
 typed homework, or an in-class exam.</p>
@@ -40,8 +40,7 @@ penalized, you can assign an <a href="/detailed/extension/">Extension</a> via
 the <a href="/detailed/extension/manage.html">Administrate this Assessment 
 -&gt; Manage Assessment Extensions</a> link.</p>
 
-<h3>Grading</h3>
-
+##Grading
 <p>Grades are assigned per problem per submission, and only the most recent
 submission's grades will affect a student's gradebook. Submissions can be
 classified as one of three types: "Normal", "No Grade" or "Excused". A "No

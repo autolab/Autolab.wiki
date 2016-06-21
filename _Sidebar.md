@@ -19,10 +19,8 @@
 
 #### Assessments and Labs
 
-- [[Building an Assessment]]
+- [[Creating a New Assessment]]
 - Autograding principles
-- Creating a new lab
-- Installing an existing lab
 - Testing and debugging
 
 

@@ -1,7 +1,7 @@
+##Assessments
 Assessments in Autolab are defined as a single submission set. Labs, Exams, Quizzes, and Homeworks are all Assessments.
 
-
-They're built around an Assessment Configuration File, Handout files, Writeup Files, a Handin 
+Each Assessment has an Assessment Configuration File, Handout files, Writeup Files, a Handin 
 File, and Problems.
 
 The behavior of an assessment is defined by a configuration

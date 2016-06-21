@@ -15,7 +15,7 @@ homework1
 |-- homework1-handout.tar.gz
 |-- handin
 |   |-- student1_handin.pdf
-|   `-- student2_handin.pdf
+|   |-- student2_handin.pdf
 </pre>
 
 <ul>

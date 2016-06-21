@@ -6,7 +6,7 @@
 #### Getting Started
 
 - [[Installing Autolab on Ubuntu]]
-- Installing Autolab on Mac OS X
+- [https://github.com/autolab/Autolab](Installing Autolab on Mac OS X)
 - [[Tango and Autolab]]
 - [[FAQ]]
 

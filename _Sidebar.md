@@ -43,3 +43,4 @@
 
 - [[Developer Overview]]
 - [[Writing & Managing Tests for Autolab]]
+- [[Privileges and Access Control]]

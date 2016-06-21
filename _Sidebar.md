@@ -15,10 +15,7 @@
 
 - [[Creating a course]]
 - [[Managing the roster]]
-- About assessments
-- Installing assessments
-- Managing assessments
-- Managing the gradebook
+- [[Building an Assessment]]
 
 
 #### Assessments and Labs

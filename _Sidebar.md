@@ -30,7 +30,6 @@
 #### Features for Instructors
 
 - [[Instructor Overview]]
-- [[Guide for Students]]
 
 
 #### Autolab in Production

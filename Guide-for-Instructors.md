@@ -1,32 +1,28 @@
-<h2><a name="overview">Overview</a></h2>
+<h2>Overview</h2>
 
 Autolab has three major components that Instructors will interact with: Users,
 Assessments, and Grades.  
 
-<h3><a href="/detailed/account/">Users</a></h3>
+<h3>Users</h3>
 <p>Users are either Instructors, Course Assistants, or Students. Course 
 Assistants have privileges to assign grades on assignments but not to edit any
 configuration data. Instructors have full permissions over their course.<p> 
 <p>When you request a course on Autolab, we will create an account for yourself
 with Instructor privileges.</p>
 
-<h3><a href="/detailed/assessment/">Assessments</a></h3>
+<h3>Assessments</h3>
 <p>An assessment is broadly defined as a submission set; it is anything that 
 you would make a single submission for. This could be a lab assignment, a 
 typed homework, or an in-class exam.</p>
 
 <p>Assessments can either be pre-made by a lab developer or made via the web 
-interface. (See the <a href="/author.html">Guide for Lab Authors</a> for more 
+interface. (See the [[Guide for Lab Authors]] for more 
 information on the advanced features of Assessments). You install Assessments 
-via <a href="/detailed/assessment/installAssessment.html">Admin -&gt; Install 
-Assessment</a>. Once an assessment is installed it will appear on your course's
+via Admin -&gt; Install Assessment. Once an assessment is installed it will appear on your course's
 homepage.</p>
 
 <p>Once an Assessment is live, students will start submitting handin files. You
-can view student handins and grades via the Gradesheet view, located at
-<a href="/detailed/assessment/gradesheet.html">Administrate Assessment -&gt; 
-Grade Student Submissions</a>. On this page you can view a list of the students
-who have submitted, and filter based on AndrewID, Lecture, or Section. 
+can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section. 
 Additionally, you can select to have late day usage and scores for some or all 
 problems shown directly on the gradesheet. Clicking on a student record will 
 load detailed information on that student and provide a link to download their 
@@ -37,9 +33,8 @@ from an archive. Until scores are explicitly released, they are visible only to
 instructors, not students.</p> 
 
 <p>For students who might need extra time on an assignment and should not be
-penalized, you can assign an <a href="/detailed/extension/">Extension</a> via 
-the <a href="/detailed/extension/manage.html">Administrate this Assessment 
--&gt; Manage Assessment Extensions</a> link.</p>
+penalized, you can assign an Extension via 
+the Administrate this Assessment -&gt; Manage Assessment Extensions link.</p>
 
 <h3>Grading</h3>
 
@@ -85,7 +80,7 @@ system keeps track of the number of grace days that have been used by each
 student to date. If students run out of grace days and handin late, then there 
 is a fixed late penalty (possibly zero) that can be set by the instructor.</p>
 
-<h2><a name="course">Creating a new course</a></h2>
+<h2>Creating a course</h2>
 
 Here are the steps to create a new course in Autolab:
 <ul>
@@ -104,8 +99,7 @@ commands to give Autolab access:
 </pre>
 
 <li>Step 3. Copy the Autolab config file
-template <a href="course.rb"> <kbd>course.rb</kbd></a> to
-your <kbd>autolab</kbd> directory. This is a Ruby module containing
+template to your <kbd>autolab</kbd> directory. This is a Ruby module containing
 functions that you will write to control the way that course and
 assignment averages are computed on the gradebook. There are detailed
 comments in the <kbd>course.rb</kbd> file that describe how to write
@@ -118,20 +112,18 @@ and send you a confirmation email.
 </ul>
 
 <p>
-You can then log into your new course
-at <a href='https://autolab.cs.cmu.edu'>
-https://autolab.cs.cmu.edu</a> . You will first be asked to complete
+You can then log into your new course. You will first be asked to complete
 your account details.  Then you will be taken to your course's home
 page (which for now is blank). You can fill in your course's details
 by clicking on
-<a href="/detailed/course/edit.html"><kbd>Admin->Edit course information</a>.
+<kbd>Admin->Edit course information
 </p>
 
 <h2> Adding Users </h2>
 
 <p>Once your course is configured, you'll want to start adding users. This can
-be done by going to <a href="/detailed/admin/users.html"><kbd>Admin->Manage 
-accounts</kbd></a>, then clicking on the "Create new user" or the "Bulk add users"
+be done by going to <kbd>Admin->Manage 
+accounts</kbd>, then clicking on the "Create new user" or the "Bulk add users"
 link. Bulk adding users allows you to upload a .csv file of students and takes
 the same format that is exported by the CMU Hub.</p>
 
@@ -141,7 +133,7 @@ original roster but does not appear in an updated roster will be marked as
 'dropped'. Dropping a student prevents them from showing up in any gradebook and
 prevents them from downloading/submitting assessments.</p>
 
-<h2><a name="buildAssessment">Building an Assessment</a></h2>
+<h2>Building an Assessment</h2>
 
 <p>Assessments in Autolab are defined as a single submission set, and are built
 around an Assessment Configuration File, Handout files, Writeup Files, a Handin 
@@ -182,19 +174,18 @@ semester.</li>
 </ul>
 
 <p>Creating a new assessment is done using the Assessment Builder page on
-Autolab (<a href="/detailed/assessment/assessmentBuilder.html">'Admin' -&gt; 
-'Install Assessments' -&gt; 'Assessment Builder'</a>). To add more advanced 
+Autolab ('Admin' -&gt; 'Install Assessments' -&gt; 'Assessment Builder'). To add more advanced 
 features to assessments, or to override default behvior, see the 
-<a href="/author.html">Guide for Lab Authors</a>.</p>
+[[Guide for Lab Authors]].</p>
 
-<h2><a name="installAssessment">Installing an Assessment</a></h2>
+<h2>Installing an Assessment</h2>
 
 <p>Once an assessment is created, it can be installed by copying the assessment
 directory into your course's <font face='monospace' >autolab</font> directory.
 This will cause the assessment to show up on the Install Assessment page
 ('Admin' -&gt; 'Install Assessments'). Click on an Assessment to load the
 configuration file and setup the configuration parameters. View the 
-documentation on <a href="/detailed/assessment/">Assessments</a> for more 
+documentation on Assessments for more 
 information on the specific fields for an instance of an assessment.</p>
 
 <p>Once an Assessment is installed, most data can be edited from the web
@@ -202,19 +193,12 @@ interface. Changes to functionality controlled by the configuration file should
 be done in the configuration file, then loaded by clicking on 'Administrate this
 Assessment' -&gt; 'Reload Assessment Configuration'.</p>
 
-<h2><a name="manageAssessment">Managing Assessments</a></h2>
-
-TODO [droh]: Talk about grading student submissions, managing extensions, 
-late handins, and other annoying corner cases. 
-
-<h2><a name="grading">Grading</a></h2>
+<h2>Grading</h2>
 <p>Once a student has submitted against an assessment, instrutors can assign
 student's grades in several different ways. The gradesheet view 
-(<a href="/detailed/assessment/gradesheet.html">'Administrate this Assessment' 
--&gt; 'Grade Student Submissions'</a>) is the easiest and best method for 
+('Administrate this Assessment' -&gt; 'Grade Student Submissions') is the easiest and best method for 
 common grading. The Bulk Upload Grades page 
-(<a href="/detailed/submission/bulkImport.html">'Administrate this Assessment' 
--&gt; 'Grade Student Submissions' -&gt; Bulk Upload Grades</a>) allows you to 
+('Administrate this Assessment' -&gt; 'Grade Student Submissions' -&gt; Bulk Upload Grades) allows you to 
 upload a CSV file with grades, and is best when you are generating grades in an 
 external application (Spreadsheet, Database,..).</p>
 
@@ -245,16 +229,13 @@ full days.</li>
 </ul>
 </p>
 <p>By default, a student's grade on an assessment is the sum of their scores on
-each problem. This behavior can be overwritten in an 
-<a href="/detailed/assessment/installAssessment.html">Assessment Configuration
-File</a> to do anything you'd like. For example, you could weigh certain 
+each problem. This behavior can be overwritten in an Assessment Configuration
+Fileto do anything you'd like. For example, you could weigh certain 
 problems differently, or curve scores up/down by a percentage.</p>
 
 <p>Category Averages by default average the assessments in a category and 
 Course Averages by default average the categories. Both of these functions are 
-controlled by the Course Configuration file [LINK TO HOW TO DO THIS] and can be 
+controlled by the Course Configuration file and can be 
 overwritten to do have any behavior you'd like. For example, you could weigh 
 different categories differently, or count certain assessments as extra credit. 
 </p>
-
-<h2><a name="other">Other capabilities</a></h2>

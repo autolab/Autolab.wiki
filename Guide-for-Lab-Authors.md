@@ -172,7 +172,7 @@ after it has already come back, go to the "Grade Student Submissions" link under
 the assignment administration page; click on the student record to load their
 gradesheet, click 'Edit' next to the Autograded grade, then click 'Regrade' in
 the 'Graded By' row.
-<img src='/images/autolabRegrade.png' />
+[[images/autolabRegrade.png]]
 </p>
 
 <h2>Debugging your Autolab</h2>

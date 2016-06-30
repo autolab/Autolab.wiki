@@ -171,7 +171,7 @@ machines in the cluster under <font face="monospace">/mnt/nfs/</font>.
 </ul>
 
 <h2><a name=newFEDev >Becoming a new Front End Developer</a></h2>
-<img align=center src='/images/repositoryStructure.png' />
+[[images/repositoryStructure.png]]
 <p>Development for the front end is done through individual development servers
 for each developer. Each developer pulls code down from the master repository
 into their development repository, commits changes, then will push back up to

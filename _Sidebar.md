@@ -10,6 +10,11 @@
 - [[Tango and Autolab]]
 - [[FAQ]]
 
+### Guides
+- [[Guide for Students]]
+- [[Guide for Instructors]]
+- [[Guide for Developers]]
+- [[Guide for Lab Authors]]
 
 #### Course Management
 
@@ -20,13 +25,12 @@
 #### Assessments and Labs
 
 - [[Building Assessments]]
-- Autograding principles
-- Testing and debugging
 
 
 #### Features for Instructors
 
 - [[Instructor Overview]]
+- [[Guide for Students]]
 
 
 #### Autolab in Production
@@ -40,6 +44,7 @@
 #### Developing Autolab
 
 - [[Developer Overview]]
+- [[Guide for Lab Authors]]
 - [[Roles]]
 - [[Writing & Managing Tests for Autolab]]
 - [[Privileges and Access Control]]

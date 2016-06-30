@@ -135,17 +135,14 @@ scores to problems.  You don't have to use all of the fields in the autoresult
 string.  
 </ul>
 </p>
-<p>Complete documentation on the Autograding module is available <a
-href="/detailed/modules/autograding.html">here</a> </p>
 
-<a name="unofficial"><h2>Handling Unofficial Submissions</h2></a>
+<h2>Handling Unofficial Submissions</h2>
 <p>A powerful feature of Autolab is handling unofficial submissions from labs.
 A test-harness that you give students simply needs to send an Autoresult string 
 to Autolab's unofficial submission server (talk to an autolab
 developer to get your course specific URL) and that progress will be stored in
-Autolab, and can be displayed in a real-time Scoreboard using our <a
-href="http://greatwhite.ics.cs.cmu.edu/detailed/modules/scoreboard.html" >Scoreboard
-module</a>.</p>
+Autolab, and can be displayed in a real-time Scoreboard using our Scoreboard
+module.</p>
 
 <p>Once the student's Autograding driver is configured to automatically submit
 Autoresult strings, make sure you check "Allow Unofficial Submissions" in the

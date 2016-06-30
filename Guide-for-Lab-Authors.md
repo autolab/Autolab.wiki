@@ -178,4 +178,4 @@ the 'Graded By' row.
 <h2>Debugging your Autolab</h2>
 <p>In the very likely case that your Autolab does not work the first time, here
 are the steps you'll want to take to debug it: </p>
-<img src='/images/authorDebug.png' />
+[[images/authorDebug.png]]

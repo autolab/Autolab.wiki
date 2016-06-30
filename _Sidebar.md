@@ -11,7 +11,7 @@
 - [[FAQ]]
 
 ### Full Guides
-- [[Guide for Students]]
+- Guide for Students
 - [[Guide for Instructors]]
 - [[Guide for Developers]]
 - [[Guide for Lab Authors]]

@@ -10,7 +10,7 @@
 - [[Tango and Autolab]]
 - [[FAQ]]
 
-### Guides
+### Full Guides
 - [[Guide for Students]]
 - [[Guide for Instructors]]
 - [[Guide for Developers]]

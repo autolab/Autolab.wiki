@@ -26,12 +26,6 @@
 
 - [[Building Assessments]]
 
-
-#### Features for Instructors
-
-- [[Instructor Overview]]
-
-
 #### Autolab in Production
 
 - [[Deploying Autolab on Ubuntu]]
@@ -43,7 +37,6 @@
 #### Developing Autolab
 
 - [[Developer Overview]]
-- [[Guide for Lab Authors]]
 - [[Roles]]
 - [[Writing & Managing Tests for Autolab]]
 - [[Privileges and Access Control]]

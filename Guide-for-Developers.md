@@ -1,13 +1,9 @@
 <h2><a name=overview >System Overview</a></h2>
-TODO: Block diagram of the major system components. The diagram should include the following:
 <ul>
-<li>Hardware: Frontend host, Autograding hosts, public network, private network
-<li>Storage: MySqL DB, NFS file system, AFS file system, FE local filesystem
-<li>Software: Web server, Tango, Tashi, VM images
-</ul>
-Include a brief description of each part of the picture (you might
-want to split this into separate hardware and software pictures).  The
-remainder of the document describes these different components and how
+   <li>Hardware: Frontend host, Autograding hosts, public network, private network
+   <li>Storage: MySqL DB, NFS file system, AFS file system, FE local filesystem
+   <li>Software: Web server, Tango, Tashi, VM images
+</ul>The remainder of the document describes these different components and how
 they work together.
 
 <h2><a name="roles">Roles</a></h2>

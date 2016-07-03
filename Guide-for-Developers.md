@@ -10,19 +10,19 @@ they work together.
 <ul>
 <li><b>Principal</b>: Manage the project in terms of overall vision and mission.
 The Principal is responsible for selling Autolab to clients and communicating
-the needs of potential clients to the Lead Developer.</li> 
+the needs of potential clients to the Lead Developer.</li>
 <li><b>Lead developer</b>: Manage the development team and maintain a clear
 understanding of the current and future states of the project.  The Lead
 Developer should also check over all code submitted by other developers and
-should be the only developer to push changes into production. </li> 
+should be the only developer to push changes into production. </li>
 <li><b>Developer</b>: Develop new features, find/fix bugs, optimize existing
 features.  </li>
 <li><b>System Administrator</b>: Manage the physical systems and daemon
 processes.  Including Web Server, Database Server, NFS file share, Tango, Tashi,
-and networking.</li> 
+and networking.</li>
 </ul>
 Developers need @ANDREW.CMU.EDU accounts, the Lead Developer and System
-Administrator should have @CS.CMU.EDU accounts as well. 
+Administrator should have @CS.CMU.EDU accounts as well.
 
 
 <h2><a name="acl">Privileges and Acess Control</a></h2>
@@ -37,7 +37,7 @@ $ aklog CS.CMU.EDU
 
 
 Autolab itself runs on a service principal <font
-face=monospace>academic.autolab</font> and is authenticated via a keytab. 
+face=monospace>academic.autolab</font> and is authenticated via a keytab.
 
 The following PTS groups are used to controll access for human users:
 <ul>
@@ -72,7 +72,7 @@ $ pts removeuser baddev@andrew.cmu.edu academic:developer.autolab -cell CS.CMU.E
 <b>Greatwhite Login Access and Local File Permissions.</b>
 <p>
 The Autolab frontend machine is <kbd>greatwhite.ics.cs.cmu.edu</kbd>. Access is limited to Autolab
-developers and course staff. 
+developers and course staff.
 </p>
 
 <p>
@@ -90,22 +90,22 @@ $ sudo usermod -a -G autolabDev userid
 
 <p>
 To add a new user on greatwhite, use the
-<font face=monospace>visudo</font> command to 
+<font face=monospace>visudo</font> command to
 modify the <kbd>AllowUsers</kbd> field in
 <kbd>/etc/ssh/sshd_config</kbd>.
 </p>
 
 
-  
+
 
 <h2><a name=paths >3. Paths of Important Files</a></h2>
 
 <ul>
-<li><b>Production code</b>: 
+<li><b>Production code</b>:
 	<ul>
 	<li><i>Autolab2 Website</i>: <font face="monospace">
 	/afs/cs.cmu.edu/academic/autolab/autolab2</font></li>
-	<li><i>Tango</i>: <font face="monospace"> /usr/share/tango </font></li> 
+	<li><i>Tango</i>: <font face="monospace"> /usr/share/tango </font></li>
 	<li><i>Tashi</i>: <font face="monospace"> /usr/share/tashi </font></li>
 	</ul></li>
 <li><b>Git Master repository</b> <font face="monospace">
@@ -127,7 +127,7 @@ modify the <kbd>AllowUsers</kbd> field in
 in <font face="monospace">/raid/tashi/images</font>.  </li>
 <li><b>Management tools/utilities</b>:  All scripts and paths are from
 greatwhite.  Files in <font face="monospace">/raid/</font> are available on all
-machines in the cluster under <font face="monospace">/mnt/nfs/</font>. 
+machines in the cluster under <font face="monospace">/mnt/nfs/</font>.
 	<ul>
 	<li><font face="monospace"> /usr/share/tango/tango/startTangoAFS.sh </font>:
 	This script is used to start tango using the autolab service principle so it
@@ -249,7 +249,7 @@ $ mkdir courses
 $ mkdir courses/devCourse
 </pre>
 
-<p>You will also need to create other directories which are course-dependent. 
+<p>You will also need to create other directories which are course-dependent.
 <ul>
 <li><b>gradebooks</b> will store the course gradebooks</li>
 <li><b>assessmentConfig</b> will store the configuration files for courses.</li>
@@ -270,7 +270,7 @@ linux> script/server -p [port]
 
 <p>
 Notice that the server <i>must</i> must be started from the main autolab
-directory because the autolab pages uses pathnames that are relative to the 
+directory because the autolab pages uses pathnames that are relative to the
 main directory. In particular,
 <pre>
 linux> cd script
@@ -294,7 +294,7 @@ lifecycle to make all of your changes. </p>
 <li><font face=monospace>cd</font> into your development directory. </li>
 <li>Pull down changes that other developers have pushed up to master, and update
 your database if necessary (<i>You'll only need to update your database if you
-see any files come in that are db/migrate/*</i>). 
+see any files come in that are db/migrate/*</i>).
 <pre>
 $ git pull
 $ rake db:migrate
@@ -313,18 +313,18 @@ if you prefer.  The command to start your development server is
 <font face=monospace >script/server -p 3001</font> (3001 is the port number)</li>
 
 <li> Now, you can access your current development site by going to
-http://autolab.cs.cmu.edu:3001 and it should ask you for a username. 
+http://autolab.cs.cmu.edu:3001 and it should ask you for a username.
 
 <li>Make a change to the source code</li>
 
-<li>Debug and test your change to the source code. 
+<li>Debug and test your change to the source code.
 
 <li>A handy <kbd>printf</kbd> equivalent for degugging is the <kbd>log()</kbd> method:
 <pre>
   COURSE_LOGGER.log("Hello from method foo. user=#{@user.andrewID}")
 </pre>
-This will append a line to <kbd>log/<i>course_name</i>.log</kbd> (e.g., <kbd>log/15213-f11.log</kbd>), which you 
-can view in real-time by running 
+This will append a line to <kbd>log/<i>course_name</i>.log</kbd> (e.g., <kbd>log/15213-f11.log</kbd>), which you
+can view in real-time by running
 <pre>
   unix> tail -f <kbd>log/<i>course_name</i>.log</kbd>
 </pre>
@@ -424,7 +424,7 @@ holding things up. </p>
 service that runs and manages autograding jobs for Autolab.  Requests for autograding jobs, student
 Virtual Machines, or queries about the state of the cluster come into Tango and
 are processed there.  Tango maintains a list of the current jobs on the cluster
-and understands how to talk to Tashi, which manages the virtual machines running on the 
+and understands how to talk to Tashi, which manages the virtual machines running on the
 backend cluster.  </li>
 
 <li><b>Tashi:</b> is an Apache virtualization cluster management system, written in Python,
@@ -484,7 +484,7 @@ tickets every &lt;24 hours, this script is customized to include the following
 commands:
 <pre>
 krbWrapper="export KINIT_PROG='/usr/bin/aklog CS.CMU.EDU'; /usr/local/bin/k5start -t -U -f /root/aa.keytab -l 24h -K 30 --"
-#NO_DETACH makes it so that apache stays in the PAG. 
+#NO_DETACH makes it so that apache stays in the PAG.
 OPTIONS="${OPTIONS} -D NO_DETACH "
 </pre>
 <li><i>/etc/httpd/conf/httpd.conf</i> The primary httpd configuration file. You
@@ -541,7 +541,7 @@ of the physical host.  These are definted in the DHCP configuration file. </p>
 <font face=monospace>omapi</font>.  This tool is notoriously undocumented, so
 here is a sample transaction to add a host, again you should never do this, but
 it might be useful for debugging purposes. The DHCP key is the same as the DNS
-key and is stored in <font face=monospace> /var/named/Kgreatwhite.+157+65165.key </font> 
+key and is stored in <font face=monospace> /var/named/Kgreatwhite.+157+65165.key </font>
 </p>
 <pre>
 $ <b>omshell </b>
@@ -583,12 +583,12 @@ ip-address = c0:a8:01:c8
 hardware-address = 00:07:e9:4b:4f:b4
 hardware-type = 00:00:00:01
 group = "tigersharkVms"
-> 
+>
 </pre>
 <li><b>iptables</b>: Firewall Control for each individual Virtual Machine is
 controlled via iptables scripts on each of the physical machines. Firewalls are
 controlled by tashi, however the initial base ruleset must be setup correctly.
-The only default rule is to enable NAT'ing on the primary interface: 
+The only default rule is to enable NAT'ing on the primary interface:
 <pre>
 $ iptables -t nat -A POSTROUTING --out-interface eth0 -j MASQUERADE
 </pre>
@@ -621,7 +621,7 @@ controlled by the file <font
 face=monospace>/proc/sys/net/ipv4/ip_forward</font>, and can be enabled
 with:</p>
 <pre>
-$ echo 1 > /proc/sys/net/ipv4/ip_forward 
+$ echo 1 > /proc/sys/net/ipv4/ip_forward
 </pre>
 </ul>
 
@@ -719,7 +719,7 @@ and then verified when the response comes back.
 <li>The request is then sent over a Thrift RPC connection to the Tango Server.
 The Tango server will add the job request to its internal list, translate the
 job request into a virtual machine request that Tashi can understand, and
-finally send the createVM request to Tashi over an RPyC connection. 
+finally send the createVM request to Tashi over an RPyC connection.
 <li>Tashi will recieve the createVM request, add it to it's scheduler queue,
 which will attempt to assign the virtual machine a physical host in the cluster.
 <li>The Tashi cluster manager server will send a createVM RPyC call to the Tashi
@@ -738,7 +738,7 @@ suspend image file. And since we enable a featured called 'snapshots' (read the
 man page for qemu for more details), all Virtual Machines can also share their
 virtual hard drive.  Because there is no copying necessary, and the entire state
 of a running machine is encapsulated in two files, we can boot the machine to a
-running state almost instantly. 
+running state almost instantly.
 <li> As soon as the VM comes live, tashi delivers a command to the qemu-prompt
 (which is controlled via a <font face=monospace> pts </font> terminal that tashi
 reads/writes to) to add a pci device (the <font face=monospace>pci_add</font>
@@ -746,7 +746,7 @@ command) which you can think of as a small usb flash drive with the specificed
 Input Files on it.  
 <li>The Virtual Machine has a script running that recognizes as soon as this USB
 drive is plugged in and will mount it, cd into that directory, then type 'make
-&amp;&gt; output'. This output file is captured and sent back to Autolab. 
+&amp;&gt; output'. This output file is captured and sent back to Autolab.
 As a side note: before we mount the device, we make every effort possible to
 sync the software clock with the hardware clock. This is because the virtual
 machine was suspended back in 2010 and having it wake up to find files made a
@@ -762,11 +762,11 @@ largest element of overhead in the process.
 VM shutdown and go find the USB-key with the student's files on it and read the
 output file out, copy it to the destination directory it was told about when the
 request first came in, and then perform a GET on the URL that it was told to
-when the request first came in. 
+when the request first came in.
 <li>This will hit the unofficial.fish.ics.cs.cmu.edu/autogradeDone.rb script
 with the dave key that was generated earlier.  The AutogradeDone script will
 then find the output file for the student, parse it, copy the grades and the
-feedback into the gradebook, then delete the output file. 
+feedback into the gradebook, then delete the output file.
 </ol>
 </ul>
 
@@ -778,7 +778,7 @@ for an Autolab administrator to create a new course for an instructor:
 <li>Instructor creates an AFS course directory called <kbd>autolab</kbd> (e.g., <kbd>/afs/cs/academic/class/15213-f11/private/autolab</kbd>) with the following permissions:
 <pre>
 linux> fs sa . academic.autolab rlidwk
-linux> fs sa . academic:admin.autolab rlidwk 
+linux> fs sa . academic:admin.autolab rlidwk
 </pre>
 
 <li> Link to the instructor's course directory:
@@ -822,7 +822,7 @@ line.  If there is honestly no grade, You can go to the super secret URL
 <pre>
 /#{@course.name}/#{@assessment.name}/regrade/#{@submission.id} .  
 </pre>
-The Submission ID can be gotten by mouse-hovering over one of the download links. 
+The Submission ID can be gotten by mouse-hovering over one of the download links.
 	<ul>
 	<li><i>If it comes back with an error:</i> That means that either the connection
 	between Autolab and Tango is dead, or Tango is refusing the job. Log into
@@ -888,7 +888,7 @@ INFO:MachineList:Removed Machine 2894 from machineList</pre>
 
 	<p>	If there are a plethora of jobs in the "Running" state, and you sit there
 	for 5 minutes, and none of them go away, they could be clogging the system.
-	Run 
+	Run
 	<pre><font face=monospace>tashi-client.py destroyVm --instance [instanceName]</font></pre>
 	to clean those up. Tango might not be too happy about that, so go back and
 	check on her. </p>
@@ -898,14 +898,14 @@ INFO:MachineList:Removed Machine 2894 from machineList</pre>
 	machine is on (it will say in the cluster manager log), log into that
 	machine, and check out <font face=monospace>/var/log/nodemanager.log</font>.
 	This log file will have the exact command that was executed.  Something
-	like: 
+	like:
 	<pre style="color:white;background:#000000">
-QEMU command: /usr/local/kvm/bin/qemu-system-x86_64  -clock dynticks 
+QEMU command: /usr/local/kvm/bin/qemu-system-x86_64  -clock dynticks
 -drive 	file=/mnt/nfs/tashi/images/labGrader.img,if=ide,index=0,
 snapshot=on,media=disk 	-net nic,macaddr=52:54:00:ec:bd:9f,model=e1000,
 vlan=1 -net tap,ifname=tashi2895.0,vlan=1,script=/etc/qemu-ifup.1,
-downscript=/etc/qemu-ifdown.1 -m 128 -smp 1 -serial none 
--vnc none -monitor pty 
+downscript=/etc/qemu-ifdown.1 -m 128 -smp 1 -serial none
+-vnc none -monitor pty
 -incoming exec: dd if=/mnt/nfs/tashi/suspend/labGrader.img.suspend</pre>
 	Copy that command into a text editor.  Remove the -incoming to the end (that
 	flag handles the suspend magic and won't run propery from the command line.
@@ -928,7 +928,7 @@ autolab.cs.cmu.edu/15213-s11/datalab/regrade/12345?debug=true
 This will cause the VM to load, then stop right before it runs the autograding makefile.
 
 
-From a root-terminal on greatwhite, run 
+From a root-terminal on greatwhite, run
 	<pre>tashi-client.py vmmSpecificCall --instance [instanceName] --arg startVNC</pre>
 	This will give you the hostname and port that the VNC server was started on.
 	Load your favorite VNC client and connect.  This will drop you into the

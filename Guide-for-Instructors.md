@@ -1,39 +1,41 @@
-<h2>Overview</h2>
+
+
+##Overview
 
 Autolab has three major components that Instructors will interact with: Users,
 Assessments, and Grades.  
 
 <h3>Users</h3>
-<p>Users are either Instructors, Course Assistants, or Students. Course 
+<p>Users are either Instructors, Course Assistants, or Students. Course
 Assistants have privileges to assign grades on assignments but not to edit any
-configuration data. Instructors have full permissions over their course.<p> 
+configuration data. Instructors have full permissions over their course.<p>
 <p>When you request a course on Autolab, we will create an account for yourself
 with Instructor privileges.</p>
 
 <h3>Assessments</h3>
-<p>An assessment is broadly defined as a submission set; it is anything that 
-you would make a single submission for. This could be a lab assignment, a 
+<p>An assessment is broadly defined as a submission set; it is anything that
+you would make a single submission for. This could be a lab assignment, a
 typed homework, or an in-class exam.</p>
 
-<p>Assessments can either be pre-made by a lab developer or made via the web 
-interface. (See the [[Guide for Lab Authors]] for more 
-information on the advanced features of Assessments). You install Assessments 
+<p>Assessments can either be pre-made by a lab developer or made via the web
+interface. (See the [[Guide for Lab Authors]] for more
+information on the advanced features of Assessments). You install Assessments
 via Admin -&gt; Install Assessment. Once an assessment is installed it will appear on your course's
 homepage.</p>
 
 <p>Once an Assessment is live, students will start submitting handin files. You
-can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section. 
-Additionally, you can select to have late day usage and scores for some or all 
-problems shown directly on the gradesheet. Clicking on a student record will 
-load detailed information on that student and provide a link to download their 
+can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section.
+Additionally, you can select to have late day usage and scores for some or all
+problems shown directly on the gradesheet. Clicking on a student record will
+load detailed information on that student and provide a link to download their
 submission, edit their grades, provide feedback on their handin, and view
 past handins. Depending on the type of file uploaded, additional options will
 be available, such as viewing files with syntax highlighting or extracting files
 from an archive. Until scores are explicitly released, they are visible only to
-instructors, not students.</p> 
+instructors, not students.</p>
 
 <p>For students who might need extra time on an assignment and should not be
-penalized, you can assign an Extension via 
+penalized, you can assign an Extension via
 the Administrate this Assessment -&gt; Manage Assessment Extensions link.</p>
 
 <h3>Grading</h3>
@@ -47,8 +49,8 @@ gradebook as EXC and will not be used when calculating averages.</p>
 
 <p>Grades for Autolab are split up into different levels
 <ul>
-<li><b>Problem Scores:</b> These are the raw scores that 
-Instructors/CA's/Autograders input into Autolab, and are the smallest 
+<li><b>Problem Scores:</b> These are the raw scores that
+Instructors/CA's/Autograders input into Autolab, and are the smallest
 resolution possible.</li>
 
 <li><b>Assessment sub_score:</b> A subscore is like a sub total on a receipt; it
@@ -60,24 +62,24 @@ visible on the web interface. You might want to override a sub_score if, for
 example, you wanted to count problem problem 1 as worth 60% of an assignment and
 problem 2 as worth the other 40%, but both problems were worth 5 points.</li>
 
-<li><b>Assessment total_score:</b> A total_score is like a total on a receipt, 
+<li><b>Assessment total_score:</b> A total_score is like a total on a receipt,
 it represents the sub_score plus any late penalties, plus any tweaks.</li>
 
-<li><b>Category Averages:</b> A category average is the average over all 
-assessments in a specific category. By default the category average is the 
+<li><b>Category Averages:</b> A category average is the average over all
+assessments in a specific category. By default the category average is the
 arithmetic mean over all assessment total_scores, but it can be overwritten.
 </li>
 
-<li><b>Course Average:</b> A course average is the highest and final average 
-possible for a student. By default the course average is the arithmetic mean 
+<li><b>Course Average:</b> A course average is the highest and final average
+possible for a student. By default the course average is the arithmetic mean
 over all category averages, but it can be overwritten.</li>
 </ul></p>
 
 <p>Autolab provides support for a late handin policy based on "grace days". Each
-student has a budget of grace days that they can use if they handin after the 
-"due date". Each late day consumes one of the budgeted grace days. The Autolab 
+student has a budget of grace days that they can use if they handin after the
+"due date". Each late day consumes one of the budgeted grace days. The Autolab
 system keeps track of the number of grace days that have been used by each
-student to date. If students run out of grace days and handin late, then there 
+student to date. If students run out of grace days and handin late, then there
 is a fixed late penalty (possibly zero) that can be set by the instructor.</p>
 
 <h2>Creating a course</h2>
@@ -95,7 +97,7 @@ commands to give Autolab access:
 <pre>
     linux> cd /afs/cs/academic/class/15999-f12/autolab
     linux> fs sa . academic.autolab rlidwk
-    linux> fs sa . academic:admin.autolab rlidwk 
+    linux> fs sa . academic:admin.autolab rlidwk
 </pre>
 
 <li>Step 3. Copy the Autolab config file
@@ -107,7 +109,7 @@ these gradebook functions, but you can ignore it for now.
 
 <li>Step 4. Email the Autolab developers at <i>autolab-dev@andrew.cmu.edu</i>
 with the path to your <kbd>autolab</kbd> directory. We'll link the Autolab
-server to your <kbd>autolab</kbd> directory, create the course in the server, 
+server to your <kbd>autolab</kbd> directory, create the course in the server,
 and send you a confirmation email.
 </ul>
 
@@ -122,21 +124,21 @@ by clicking on
 <h2> Adding Users </h2>
 
 <p>Once your course is configured, you'll want to start adding users. This can
-be done by going to <kbd>Admin->Manage 
+be done by going to <kbd>Admin->Manage
 accounts</kbd>, then clicking on the "Create new user" or the "Bulk add users"
 link. Bulk adding users allows you to upload a .csv file of students and takes
 the same format that is exported by the CMU Hub.</p>
 
-<p>During a course, uploading rosters via the 'Upload Roster' feature allows 
-you to automatically add/drop/edit students. Any student that appeared in the 
-original roster but does not appear in an updated roster will be marked as 
+<p>During a course, uploading rosters via the 'Upload Roster' feature allows
+you to automatically add/drop/edit students. Any student that appeared in the
+original roster but does not appear in an updated roster will be marked as
 'dropped'. Dropping a student prevents them from showing up in any gradebook and
 prevents them from downloading/submitting assessments.</p>
 
 <h2>Building an Assessment</h2>
 
 <p>Assessments in Autolab are defined as a single submission set, and are built
-around an Assessment Configuration File, Handout files, Writeup Files, a Handin 
+around an Assessment Configuration File, Handout files, Writeup Files, a Handin
 File, and Problems. The behavior of an assessment is defined by a configuration
 file which is named after the assessment. A Homework assignment might be called
 'homework1' and would have a directory structure like this:
@@ -154,9 +156,9 @@ homework1
 
 <ul>
 <li><b>Assessment Configuration File</b>: The name of the configuration file
-(<i>homework1.rb</i>) must be the name of the directory and <i>.rb</i>. It 
-should follow a very specific format. This file can either be built by the 
-Assessment Builder or created by a Lab Author. This file is used to override 
+(<i>homework1.rb</i>) must be the name of the directory and <i>.rb</i>. It
+should follow a very specific format. This file can either be built by the
+Assessment Builder or created by a Lab Author. This file is used to override
 the default behavior of Autolab.</li>
 <li><b>Handout File</b>: A Handout File is what a student needs to start
 working on an assignment and typically should be downloaded exactly once by each
@@ -174,8 +176,8 @@ semester.</li>
 </ul>
 
 <p>Creating a new assessment is done using the Assessment Builder page on
-Autolab ('Admin' -&gt; 'Install Assessments' -&gt; 'Assessment Builder'). To add more advanced 
-features to assessments, or to override default behvior, see the 
+Autolab ('Admin' -&gt; 'Install Assessments' -&gt; 'Assessment Builder'). To add more advanced
+features to assessments, or to override default behvior, see the
 [[Guide for Lab Authors]].</p>
 
 <h2>Installing an Assessment</h2>
@@ -184,8 +186,8 @@ features to assessments, or to override default behvior, see the
 directory into your course's <font face='monospace' >autolab</font> directory.
 This will cause the assessment to show up on the Install Assessment page
 ('Admin' -&gt; 'Install Assessments'). Click on an Assessment to load the
-configuration file and setup the configuration parameters. View the 
-documentation on Assessments for more 
+configuration file and setup the configuration parameters. View the
+documentation on Assessments for more
 information on the specific fields for an instance of an assessment.</p>
 
 <p>Once an Assessment is installed, most data can be edited from the web
@@ -195,16 +197,16 @@ Assessment' -&gt; 'Reload Assessment Configuration'.</p>
 
 <h2>Grading</h2>
 <p>Once a student has submitted against an assessment, instrutors can assign
-student's grades in several different ways. The gradesheet view 
-('Administrate this Assessment' -&gt; 'Grade Student Submissions') is the easiest and best method for 
-common grading. The Bulk Upload Grades page 
-('Administrate this Assessment' -&gt; 'Grade Student Submissions' -&gt; Bulk Upload Grades) allows you to 
-upload a CSV file with grades, and is best when you are generating grades in an 
+student's grades in several different ways. The gradesheet view
+('Administrate this Assessment' -&gt; 'Grade Student Submissions') is the easiest and best method for
+common grading. The Bulk Upload Grades page
+('Administrate this Assessment' -&gt; 'Grade Student Submissions' -&gt; Bulk Upload Grades) allows you to
+upload a CSV file with grades, and is best when you are generating grades in an
 external application (Spreadsheet, Database,..).</p>
 
 <p>Student Grades are by default not released, and therefore not visible to
-students. You can release grades on an individual basis while grading, or 
-release all available grades by using the "Release All Graded" button on the 
+students. You can release grades on an individual basis while grading, or
+release all available grades by using the "Release All Graded" button on the
 Gradesheet View.</p>
 
 <p>Autolab supports Late Days, Grace Days, Late Penalities, Late Slack, and
@@ -223,19 +225,19 @@ per day, values below -1 are interpreted as a number of points off per day.</li>
 unknowns, Autolab supports a late slack, which is the number of seconds after a
 deadline during which the server will still count a submission as on-time.</li>
 <li><b>Extensions</b>: For students who have legitimate reasons for needing
-extra time on an assignment, you can grant extensions which will delay the 
+extra time on an assignment, you can grant extensions which will delay the
 deadline and final submission date for those student. Extensions are in units of
 full days.</li>
 </ul>
 </p>
 <p>By default, a student's grade on an assessment is the sum of their scores on
 each problem. This behavior can be overwritten in an Assessment Configuration
-Fileto do anything you'd like. For example, you could weigh certain 
+Fileto do anything you'd like. For example, you could weigh certain
 problems differently, or curve scores up/down by a percentage.</p>
 
-<p>Category Averages by default average the assessments in a category and 
-Course Averages by default average the categories. Both of these functions are 
-controlled by the Course Configuration file and can be 
-overwritten to do have any behavior you'd like. For example, you could weigh 
-different categories differently, or count certain assessments as extra credit. 
+<p>Category Averages by default average the assessments in a category and
+Course Averages by default average the categories. Both of these functions are
+controlled by the Course Configuration file and can be
+overwritten to do have any behavior you'd like. For example, you could weigh
+different categories differently, or count certain assessments as extra credit.
 </p>

@@ -1,5 +1,4 @@
 <h2>Overview</h2>
-
 Autolab has three major components that Instructors will interact with: Users,
 Assessments, and Grades.
 

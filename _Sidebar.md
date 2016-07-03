@@ -18,7 +18,7 @@
 
 #### Course Management
 
-- [[Creating a course]]
+- [[Creating a course (CMU)]]
 - [[Managing the roster]]
 
 

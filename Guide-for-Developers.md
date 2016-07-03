@@ -1,4 +1,22 @@
-<h2><a name=overview >System Overview</a></h2>
+##Table of Contents
+<a href='#system-overview'>System Overview</a><br>
+<a href='#roles'>Roles</a><br>
+<a href='#privileges-and-acess-control'>Privileges and Acess Control</a><br>
+<a href='#paths-of-important-files'>Paths of Important Files</a><br>
+<a href='#becoming-a-new-front-end-developer'>Becoming a new Front End Developer</a><br>
+<a href='#developing-for-the-autolab-front-end'>Developing for the Autolab Front End</a><br>
+<a href='#scripting-for-the-front-end'>Scripting for the Front End</a><br>
+<a href='#the-back-end'>The Back End</a><br>
+<a href='#web-services'>Web Services</a><br>
+<a href='#network-services'>Network Services</a><br>
+<a href='#database-service'>Database Service</a><br>
+<a href='#tango-service'>Tango Service</a><br>
+<a href='#tashi-service'>Tashi Service</a><br>
+<a href='#autograding-service'>Autograding Service</a><br>
+<a href='#managing-the-system'>Managing the System</a><br>
+<a href='#help-my-assignment-didnt-get-graded---how-to-debugthe-backend'>Debugging the Backend</a><br>
+
+<h2>System Overview</h2>
 <ul>
    <li>Hardware: Frontend host, Autograding hosts, public network, private network
    <li>Storage: MySqL DB, NFS file system, AFS file system, FE local filesystem
@@ -6,7 +24,7 @@
 </ul>The remainder of the document describes these different components and how
 they work together.
 
-<h2><a name="roles">Roles</a></h2>
+<h2>Roles</h2>
 <ul>
 <li><b>Principal</b>: Manage the project in terms of overall vision and mission.
 The Principal is responsible for selling Autolab to clients and communicating
@@ -25,7 +43,7 @@ Developers need @ANDREW.CMU.EDU accounts, the Lead Developer and System
 Administrator should have @CS.CMU.EDU accounts as well.
 
 
-<h2><a name="acl">Privileges and Acess Control</a></h2>
+<h2>Privileges and Acess Control</h2>
 Autolab is hosted in CMU's AFS file system within the CS.CMU.EDU realm.  Access
 is via your Kerberous account.  Because we operate out of the CS.CMU.EDU realm
 you will need CS tickets to access the Autolab files.  If your account is
@@ -98,7 +116,7 @@ modify the <kbd>AllowUsers</kbd> field in
 
 
 
-<h2><a name=paths >3. Paths of Important Files</a></h2>
+<h2>Paths of Important Files</h2>
 
 <ul>
 <li><b>Production code</b>:
@@ -166,7 +184,7 @@ machines in the cluster under <font face="monospace">/mnt/nfs/</font>.
 </li>
 </ul>
 
-<h2><a name=newFEDev >Becoming a new Front End Developer</a></h2>
+<h2>Becoming a new Front End Developer</h2>
 [[images/repositoryStructure.png]]
 <p>Development for the front end is done through individual development servers
 for each developer. Each developer pulls code down from the master repository
@@ -286,7 +304,7 @@ reload on each request, this slows things down a bit, but allows for a much
 cleaner development cycle.  Most developers prefer to leave their development
 server running in a screen session while they work. </p>
 
-<h2><a name=feDev >Developing for the Autolab Front End</a></h2>
+<h2>Developing for the Autolab Front End</h2>
 <p>Once you have setup your development environment, you'll follow the following
 lifecycle to make all of your changes. </p>
 <ol>
@@ -363,7 +381,7 @@ change can be pushed to production.
 </li>
 </ol>
 
-<h2><a name="feScripting" >Scripting for the Front End</a></h2>
+<h2>Scripting for the Front End</h2>
 <p>Occasionally it will be very useful to be able to run a custom script against
 the production database and interact with the live data, either to gain
 information or fix a problem.  Luckly there are two very simple ways to do this
@@ -415,7 +433,7 @@ style='color:#d2cd86; '>)</span><span style='color:#d2cd86; '>.</span>count<span
 </ol>
 
 
-<h2><a name=backEnd >The Back End</a></h2>
+<h2>The Back End</h2>
 <p>The Autolab Back end is quite possibly one of the more complex systems you'll
 deal with today, it consists of two primary systems with a lot of configuration
 holding things up. </p>
@@ -462,7 +480,7 @@ kept in the public repository. Mostly the following features were added:
 <p>Tashi controls the networking aspects of the cluster via DNS and DHCP
 control. </p>
 
-<h2><a name=webServices >Web Services</a></h2>
+<h2>Web Services</h2>
 Web Services for Autolab are managed by an Apache webserver hosted on
 greatwhite.ics.cs.cmu.edu.  The configuration directory is located at <font
 face=monospace>/etc/httpd/</font> and the server is controlled by the init
@@ -497,7 +515,7 @@ SSL certificates. </li>
 https://autolab.cs.cmu.edu </li>
 </ul>
 
-<h2><a name=networkServices >Network Services</a></h2>
+<h2>Network Services</h2>
 <ul>
 <li><b>DNS</b>: Controls the hostname to IP address translation for virtual
 machines.  This service is much more of a convience than actually necessary.  It
@@ -625,7 +643,7 @@ $ echo 1 > /proc/sys/net/ipv4/ip_forward
 </pre>
 </ul>
 
-<h2><a name=databaseServices >Database Service</a></h2>
+<h2>Database Service</h2>
 <p>The Autolab Database is hosted on greatwhite.ics.cs.cmu.edu all state
 associated with the frontend web interface.  We use a MySQL database.  The
 primary table name for the autolab frontend is <font face=monospace>
@@ -648,13 +666,13 @@ face=monospace>/usr/share/autolabBackups/</font>.
 <li> Starting mysqld: <pre>/etc/init.d/mysqld start</pre>
 </ul>
 
-<h2><a name=tango >Tango Service</a></h2>
+<h2>Tango Service</h2>
 Handles all interactions between the FE and BE.
 <ul>
 <li>Location of server code, tables, config file, startup/shutdown scripts
 </ul>
 
-<h2><a name=tashi >Tashi Service</a></h2>
+<h2>Tashi Service</h2>
 
 <p>The Tashi code is at <kbd>/usr/share/tashi</kbd> on
 greatwhite. Tashi provides both a client library (what Autolab uses),
@@ -703,7 +721,7 @@ into  appropriately named links within /etc/rc3.d or /etcrc5.d
 
 
 
-<h2><a name=autograding > Autograding Service</a></h2>
+<h2>Autograding Service</h2>
 Here is a end-to-end description of everything that happens during an
 autograding transaction.  
 <ol>
@@ -770,7 +788,7 @@ feedback into the gradebook, then delete the output file.
 </ol>
 </ul>
 
-<h2><a name=managing >Managing the System</a></h2>
+<h2>Managing the System</h2>
 <ul>
 <li><i>Creating a new course for an instructor:</i> Here are the steps
 for an Autolab administrator to create a new course for an instructor:
@@ -800,8 +818,8 @@ Slack, Grace Days, and Late Penalty, so any values will do here.
 <li>Restarting the system
 </ul>
 
-<h2><a name="debugging">"Help, My assignment didn't get Graded" - How to Debug
-the backend</a></h2>
+<h2>"Help, My assignment didn't get Graded" - How to Debug
+the backend</h2>
 
 <p>The most common issue we have with the backend is a student complaining that
 their assignment did not get graded.  Debugging this can be extremely tricky,

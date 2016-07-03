@@ -1,3 +1,14 @@
+##Table of Contents
+<a href='#overview'>Overview</a><br>
+<a href='#users'>&nbsp;&nbsp;&nbsp;&nbsp;Users</a><br>
+<a href='#assessments'>&nbsp;&nbsp;&nbsp;&nbsp;Assessments</a><br>
+<a href='#grading'>&nbsp;&nbsp;&nbsp;&nbsp;Grading</a><br>
+<a href='#creating a course'>Creating a course</a><br>
+<a href='#adding users'>Adding Users</a><br>
+<a href='#building an assessment'>Building an Assessment</a><br>
+<a href='#installing an assessment'>Installing an Assessment</a><br>
+<a href='#grading'>Grading</a><br>
+
 <h2>Overview</h2>
 Autolab has three major components that Instructors will interact with: Users,
 Assessments, and Grades.

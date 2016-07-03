@@ -11,10 +11,10 @@
 - [[FAQ]]
 
 ### Full Guides
-- Guide for Students
+- [[Guide for Lab Authors]]
 - [[Guide for Instructors]]
 - [[Guide for Developers]]
-- [[Guide for Lab Authors]]
+- Guide for Students
 
 #### Course Management
 

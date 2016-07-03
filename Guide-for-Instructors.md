@@ -1,9 +1,7 @@
-<a href="#users">Usrs</a>
-
-##Overview
+<h2>Overview</h2>
 
 Autolab has three major components that Instructors will interact with: Users,
-Assessments, and Grades.  
+Assessments, and Grades.
 
 <h3>Users</h3>
 <p>Users are either Instructors, Course Assistants, or Students. Course

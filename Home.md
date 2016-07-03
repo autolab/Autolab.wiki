@@ -51,7 +51,7 @@ credit. In our experience, everyone wins.
 - [Rameez Remsudeen](https://github.com/remzr7)
   - Front-End Developer
 - [Devansh Kukreja](https://github.com/devanshk)
-  - Front-End Developer Intern
+  - Front-End Developer
 - [Dave O'Halleron](https://github.com/droh)
   - Faculty lead
 

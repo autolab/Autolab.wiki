@@ -1,3 +1,14 @@
+##Table of Contents
+<a href='#what-is-an-autolab?'>What is an Autolab?</a><br>
+<a href='#before-you-start'>Before you Start</a><br>
+<a href='#writing-your-autograder'>Writing your Autograder</a><br>
+<a href='#writing-your-makefile'>Writing your Makefile</a><br>
+<a href='#building-your-assessment-configuration-file'>Building your Assessment Configuration File</a><br>
+<a href='#handling-unofficial-submissions'>Handling Unofficial Submissions</a><br>
+<a href='#installing-your-autolab-into-autolab'>Installing your Autolab into Autolab</a><br>
+<a href='#testing-your-autolab'>Testing your Autolab</a><br>
+<a href='#debugging-your-autolab'>Debugging your Autolab</a><br>
+
 <h2>What is an Autolab?</h2>
 <p>
 An <i>autolab</i> is an assignment that contains a computer program capable of

@@ -28,9 +28,20 @@ After you've written and tested the autograder, you then use the Autolab web sit
 
 <h2>Creating an Autograded Lab from Scratch</h2>
 
-* <b>Step 1: Create new lab.</b> Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called <kbd>foo</kbd>. This initial directory contains a couple of text files and a <kbd>handin</kbd>. You should never modify any of these. 
-* step 2
-* step 3
+<b>Step 1: Create new lab.</b> 
+Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called <kbd>courses/foo</kbd>. This initial directory contains a couple of text files and a <kbd>handin</kbd>. You should never modify any of these. 
+
+<b>Step 2: Configure the Lab.</b>
+Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image for Ubuntu that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
+<p>
+If you want a scoreboard, you should select "Add Scoreboard,", which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
+<p>
+You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
+
+
+For each autograded lab, Autolab expects two files:
+<ul>
+<li><kbd>autograde-Makefile</kbd> 
 
 
 

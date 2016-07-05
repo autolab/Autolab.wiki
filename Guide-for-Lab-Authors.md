@@ -1,5 +1,15 @@
-<h1>NOTE: This document is out of date is currently being updated</h1>
+This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
 
+<h2>Writing Autograders</h2>
+
+An <i>autograder</i> is a program that takes a student's work as input, and generates some quantitative assessment of that work. The student's work consists of one or source files written in an arbitrary programming language. 
+The autograder processes these files and generates arbitrary text lines on <kbd>stdout</kbd>. The last text line must be a JSON string, called an <i>autoresult</i>, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
+
+The JSON autoresult is a <kbd>scores</kbd> hash that assigns a numerical score to one or more problems, and an optional <kbd>scoreboard</kbd>
+
+
+
+<h1> 7/4/16: Please ignore everything below here. It's outdated and currently being updated.</h1>
 ##Table of Contents
 <a href='#what-is-an-autolab?'>What is an Autolab?</a><br>
 <a href='#before-you-start'>Before you Start</a><br>

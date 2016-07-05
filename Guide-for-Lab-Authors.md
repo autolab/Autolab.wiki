@@ -1,3 +1,5 @@
+<h1>NOTE: This document is out of date is currently being updated</h1>
+
 ##Table of Contents
 <a href='#what-is-an-autolab?'>What is an Autolab?</a><br>
 <a href='#before-you-start'>Before you Start</a><br>

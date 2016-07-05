@@ -4,7 +4,7 @@ This guide explains how to create autograded programming assignments (labs) for 
 
 <h2>Writing Autograders</h2>
 
-An <i>autograder</i> is a program that takes a student's work as input, and generates some quantitative assessment of that work as output. The student's work consists of one or source files written in an arbitrary programming language. 
+An <i>autograder</i> is a program that takes a student's work as input, and generates some quantitative evaluation of that work as output. The student's work consists of one or source files written in an arbitrary programming language. 
 The autograder processes these files and generates arbitrary text lines on <kbd>stdout</kbd>. The last text line on <kbd>stdout</kbd> must be a JSON string, called an <i>autoresult</i>, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
 
 The JSON autoresult is a <kbd>scores</kbd> hash that assigns a numerical score to one or more problems, and an optional <kbd>scoreboard</kbd> array that provides the scoreboard values for this submission. For example, 
@@ -27,6 +27,7 @@ One of the nice properties of Autolab autograders is that they can be written an
 After you've written and tested the autograder, you then use the Autolab web site to create the autograded lab. Autolab supports creating new labs from scratch, or reusing labs from previous semesters. We'll describe each of these in turn.
 
 <h2>Creating an Autograded Lab from Scratch</h2>
+First, create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called <kbd>foo</kbd>. This initial directory contains a couple of text files and a <kbd>handin</kbd>. You should never modify any of these. 
 
 
 

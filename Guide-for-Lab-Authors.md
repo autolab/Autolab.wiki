@@ -28,7 +28,7 @@ After you've written and tested the autograder, you then use the Autolab web sit
 
 <h2>Creating an Autograded Lab from Scratch</h2>
 
-*<b>Step 1: Create new lab.</b> Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called <kbd>foo</kbd>. This initial directory contains a couple of text files and a <kbd>handin</kbd>. You should never modify any of these. 
+* <b>Step 1: Create new lab.</b> Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called <kbd>foo</kbd>. This initial directory contains a couple of text files and a <kbd>handin</kbd>. You should never modify any of these. 
 * step 2
 * step 3
 

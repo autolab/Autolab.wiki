@@ -21,12 +21,13 @@ If you used the Autolab web page to configure a scoreboard for this lab with thr
 By convention, an autograder accepts an optional <kbd>-A</kbd> command line argument that tells it to emit the JSON autoresult. So if you run the autograder outside of the context of Autolab, you can hide the JSON autoresult by calling the autograder without the <kbd>-A</kbd> argument.
 
 <p>
-One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can developed offline at least doesn't make the process any harder. 
+One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can developed offline allows you to develop and test them in your own familiar computing environment. 
 
 <p>
 After you've written and tested the autograder, you then use the Autolab web site to create the autograded lab. Autolab supports creating new labs from scratch, or reusing labs from previous semesters. We'll describe each of these in turn.
 
 <h2>Creating an Autograded Lab from Scratch</h2>
+
 
 
 

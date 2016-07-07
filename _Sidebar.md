@@ -12,7 +12,7 @@
 
 ### Using Autolab
 - [[Guide for Lab Authors]]
-[//]: # (- [[Guide for Instructors]])
+- [[Guide for Instructors]]
 [//]: # (- [[Guide for Developers]])
 
 #### Autolab in Production

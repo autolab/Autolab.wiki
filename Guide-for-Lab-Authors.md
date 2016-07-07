@@ -63,8 +63,9 @@ If you don't have access to the lab directory, another option is to import a lab
 <h2>Example</h2>
 The <i>Malloc Lab</i> is a somewhat notorious lab from the CMU course "15-213: Introduction to Computer Systems," where students are asked to design and implement their own storage allocator. Students submit a source file whose base name is <kbd>mm.c</kbd> and which contains implementations of the <kbd>malloc</kbd> and <kbd>free</kbd> functions. The autograder, which is called <kbd>mdriver.c</kbd>, performs a trace-driven emulation of the functions in <kbd>mm.c</kbd> to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. In this section, we will look at the Malloc Lab is offered in Autolab.
 
+<h3>Lab directory structure</h3>
 <p>
-Autolab expects the <kbd>autograde-Makefile</kbd> and <kbd>autograde.tar</kbd> files in the course directory, but otherwise places no constraints on the contents and organization of the course directory. However, based on our experience, we strongly recommend using the following organization for your autograded lab directories:
+Autolab expects to find the <kbd>autograde-Makefile</kbd> and <kbd>autograde.tar</kbd> files in the lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend using the following organization:
 <pre>
 Makefile                Main lab makefile and README
 README            
@@ -83,3 +84,78 @@ writeup/                Lab writeup downloaded by students
 
 <p>
 The key idea with this directory structure is to place <b>all</b> code for the lab in the <kbd>src</kbd> directory, including the autograding code and the starter code handed out to students in handout directory (<kbd>malloclab-handout</kbd> in this example. The main makefile creates malloclab-handout by copying files from <src>. Filenames are disambiguated by appending <kbd>-handout</kbd> to files that are copied to the handout directory. For example, <kbd>src/mm.c</kbd> is the solution file, and <kbd>src/mm.c-handout</kbd> is the starter code that is given to the students in <kbd>malloclab-handout</kbd>. And <kbd>src/README></kbd> is the README for the src directory and <kbd>src/README-handout</kbd> is the README that is handed out to students in <kbd>malloclab-handout</kbd>.
+
+<h3>Handout directory</h3>
+Here are the files in the handout directory <kbd>malloclab-handout</kbd> that is given to the students:
+<pre>
+Makefile  clock.h      fcyc.c	fsecs.h   mdriver.c  mm-naive.c     mm.h
+README	  config.h     fcyc.h	ftimer.c  memlib.c   mm-textbook.c  traces/
+clock.c   contracts.h  fsecs.c	ftimer.h  memlib.h   mm.c
+</pre>
+Here is the makefile that the students run when they are working on the assignment:
+<pre>
+# Makefile for the malloc lab driver
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -O3 -g -DDRIVER -std=gnu99 -Wno-unused-function -Wno-unused-parameter
+
+OBJS = mdriver.o mm.o memlib.o fsecs.o fcyc.o clock.o ftimer.o 
+
+all: mdriver
+
+mdriver: $(OBJS)
+	$(CC) $(CFLAGS) -o mdriver $(OBJS)
+
+mdriver.o: mdriver.c fsecs.h fcyc.h clock.h memlib.h config.h mm.h
+memlib.o: memlib.c memlib.h
+mm.o: mm.c mm.h memlib.h
+fsecs.o: fsecs.c fsecs.h config.h
+fcyc.o: fcyc.c fcyc.h
+ftimer.o: ftimer.c ftimer.h config.h
+clock.o: clock.c clock.h
+
+clean:
+	rm -f *~ *.o mdriver
+</pre>
+The students implement their solution in the <kbd>mm.c</kbd> file, which is then linked into the autograding code:
+<pre>
+linux> make clean
+rm -f *~ *.o mdriver
+bash:makoshark> make
+gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mdriver.o mdriver.c
+gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mm.o mm.c
+...
+gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable -o mdriver mdriver.o mm.o memlib.o fsecs.o fcyc.o clock.o ftimer.o 
+linux>
+</pre>
+After compiling their code into the autograder (driver), students can run the autograder manually to predict their scores:
+<pre>
+linux> ./mdriver -A
+Using default tracefiles in ./traces/
+Measuring performance with a cycle counter.
+Processor clock rate ~= 2261.0 MHz
+.............................
+Results for mm malloc:
+  valid  util   ops    secs     Kops  trace
+   yes    87%  100000  0.005182 19296 ./traces/alaska.rep
+ * yes    99%    4805  0.000326 14757 ./traces/amptjp.rep
+ * yes    88%    4162  0.000232 17923 ./traces/bash.rep
+...
+ p yes     --    6495  0.000662  9809 ./traces/seglist.rep
+   yes    99%      12  0.000002  6138 ./traces/short2.rep
+18 17     92%  153836  0.009039 17019
+
+Perf index = 61 (util) & 39 (thru) = 100/100
+{"scores": {"Autograded Score": 100}, "scoreboard": [100, 100, 17019, 92]}
+</pre>
+
+<h3>Example autograding makefile</h3>
+Here is <kbd>autograde-Makefile</kbd> for the Malloc Lab:
+<pre>
+all:
+	tar -mxf autograde.tar
+	cp mm.c malloclab-handout
+	cd malloclab-handout; make; ./mdriver -Al
+
+clean:
+	rm -rf malloclab-handout
+</pre>

@@ -12,19 +12,8 @@
 
 ### Using Autolab
 - [[Guide for Lab Authors]]
-- [[Guide for Instructors]]
+[//]: # (- [[Guide for Instructors]])
 [//]: # (- [[Guide for Developers]])
-
-
-#### Course Management
-
-- [[Creating a course (CMU)]]
-- [[Managing the roster]]
-
-
-#### Assessments and Labs
-
-- [[Building Assessments]]
 
 #### Autolab in Production
 

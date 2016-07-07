@@ -1,5 +1,5 @@
 ## Table of Contents
-
+<a href='#overview'>Overview</a><br>
 <a href='#writing-autograders'>Writing Autograders</a><br>
 <a href='#installing-autograded-labs'>Installing Autograded Labs</a><br>
 <a href='#an-example-autograded-lab'>An Example Autograded Lab</a><br>

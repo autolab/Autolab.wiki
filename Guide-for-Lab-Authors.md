@@ -170,3 +170,18 @@ clean:
 </pre>
 Recall that when a student submits their <kbd>mm.c</kbd> solution file, Autolab copies <kbd>mm.c</kbd>, <kbd>autograde-Makefile</kbd>, and <kbd>autograde.tar</kbd> to the autograding instance, renames <kbd>autograde-Makefile</kbd> to <kbd>Makefile</kbd>, and remotely executes the <kbd>make</kbd> command. The makefile expands <kbd>autograde.tar</kbd> into <kbd>malloclab-handout</kbd>, copies <kbd>mm.c</kbd> into <kbd>malloclab-handout</kbd>, changes directory to <kbd>malloclab-handout</kbd>, builds the autograder, and then runs it. 
 
+<h3>Test directory</h3>
+For our labs, we like setup a test directory (called <kbd>test-autograder</kbd> in this example), that allows us to test our <kbd>autograde-Makefile</kbd> and <kbd>autograde-tar</kbd> files by simulating Autolab's behavior on the autograding instance. The <kbd>test-autograder</kbd> directory has the following form:
+<pre>
+linux> ls -l
+total 26
+lrwxr-xr-x 1 158399611 users    21 Apr 21  2015 Makefile -> ../autograde-Makefile
+-rw-rw-r-- 1 158399611 users    57 Apr 22  2015 README
+lrwxr-xr-x 1 158399611 users    16 Apr 21  2015 autograde.tar -> ../autograde.tar
+-rw-rw-r-- 1 158399611 users 23346 Dec  7  2015 mm.c
+</pre>
+To simulate Autolab's behavior on an autograding instance, type
+<pre>
+linux> cd test-autograder
+linux> make clean; make
+</pre>

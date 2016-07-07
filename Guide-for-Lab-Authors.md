@@ -41,19 +41,19 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 <ul>
 <li>Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image for Ubuntu that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
 
-<li>If you want a scoreboard, you should select "Add Scoreboard,", which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
+<li>If you want a scoreboard, you should select "Add Scoreboard," which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
 
 <li>You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
 
-<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., `mm.c` , `handin.tar` ).
+<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., mm.c, handin.tar).
 </ul>
 
 <b>Step 3: Add the required autograding files.</b>
 <p>
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>
-<li> `autograde-Makefile` : runs the autograder on a student submission.
-<li> `autograde.tar` : contains all of the files (except for the student handin file) that are needed for autograding. 
+<li> autograde-Makefile: runs the autograder on a student submission.
+<li> autograde.tar: contains all of the files (except for the student handin file) that are needed for autograding. 
 </ul>
 
 <p>

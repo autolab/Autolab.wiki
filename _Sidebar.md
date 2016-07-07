@@ -13,8 +13,8 @@
 ### Using Autolab
 - [[Guide for Lab Authors]]
 - [[Guide for Instructors]]
-<!--- [[Guide for Developers]]
-- Guide for Students
+<!-- 
+- [[Guide for Developers]]
 -->
 
 #### Course Management

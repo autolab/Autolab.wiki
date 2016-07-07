@@ -23,7 +23,7 @@ If you used the Autolab web site to configure a scoreboard for this lab with thr
 <pre>
 {"scores": {"Prob1": 10, "Prob2": 5}, "scoreboard": [10, 5, 15]}
 </pre>
-By convention, an autograder accepts an optional "-A" command line argument that tells it to emit the JSON autoresult. So if you run the autograder outside of the context of Autolab, you can hide the JSON autoresult by calling the autograder without the "-A" argument.
+By convention, an autograder accepts an optional `-A` command line argument that tells it to emit the JSON autoresult. So if you run the autograder outside of the context of Autolab, you can hide the JSON autoresult by calling the autograder without the "-A" argument.
 
 <p>
 One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can be developed offline allows you to develop and test them in your own familiar computing environment. 

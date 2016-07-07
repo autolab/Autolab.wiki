@@ -1,4 +1,4 @@
-<h1>7/6/2016: This document is outdated and needs to be updated</h2>
+<h1>7/6/2016: This document is outdated and needs to be updated</h1>
 
 ##Table of Contents
 <a href='#overview'>Overview</a><br>

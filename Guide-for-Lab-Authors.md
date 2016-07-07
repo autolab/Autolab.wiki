@@ -1,6 +1,6 @@
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
 
-<h2>Writing Autograders</h2>
+##Writing Autograders
 
 An <i>autograder</i> is a program that takes a student's work as input, and generates some quantitative evaluation of that work as output. The student's work consists of one or source files written in an arbitrary programming language. 
 The autograder processes these files and generates arbitrary text lines on <kbd>stdout</kbd>. The last text line on <kbd>stdout</kbd> must be a JSON string, called an <i>autoresult</i>, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
@@ -21,10 +21,10 @@ By convention, an autograder accepts an optional <kbd>-A</kbd> command line argu
 <p>
 One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can developed offline allows you to develop and test them in your own familiar computing environment. 
 
-<h2>Installing Autograded Labs</h2>
+##Installing Autograded Labs
 After you've written and tested the autograder, you then use the Autolab web site to create the autograded lab. Autolab supports creating new labs from scratch, or reusing labs from previous semesters. We'll describe each of these in turn.
 
-<h3>Creating an Autograded Lab from Scratch</h3>
+###Creating an Autograded Lab from Scratch
 
 <b>Step 1: Create the new lab.</b> 
 <p>

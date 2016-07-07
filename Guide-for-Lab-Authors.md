@@ -52,8 +52,8 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 <p>
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>
-<li>`autograde-Makefile`: runs the autograder on a student submission.
-<li>`autograde.tar`: contains all of the files (except for the student handin file) that are needed for autograding. 
+<li> `autograde-Makefile`: runs the autograder on a student submission.
+<li> `autograde.tar`: contains all of the files (except for the student handin file) that are needed for autograding. 
 </ul>
 
 <p>

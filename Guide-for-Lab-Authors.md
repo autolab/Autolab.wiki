@@ -2,7 +2,7 @@
 
 <a href='#writing-autograders'>Writing Autograders</a><br>
 <a href='#installing-autograded-labs'>Installing Autograded Labs</a><br>
-
+<a href='#an-example-autograded-lab'>An Example Autograded Lab</a><br>
 
 <h2>Overview</h2>
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 

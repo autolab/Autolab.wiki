@@ -83,7 +83,7 @@ writeup/                Lab writeup downloaded by students
 </pre>
 
 <p>
-The key idea with this directory structure is to place <b>all</b> code for the lab in the <kbd>src</kbd> directory, including the autograding code and any starter code handed out to students in the handout directory (<kbd>malloclab-handout</kbd> in this example). The main makefile creates <kbd>malloclab-handout</kbd> by copying files from <kbd>src</kbd>. Filenames are disambiguated by appending <kbd>-handout</kbd>. For example, <kbd>src/mm.c</kbd> is the solution file, and <kbd>src/mm.c-handout</kbd> is the starter code that is given to the students in <kbd>malloclab-handout/mm.c</kbd>. And <kbd>src/README></kbd> is the README for the src directory and <kbd>src/README-handout</kbd> is the README that is handed out to students in <kbd>malloclab-handout/README</kbd>.
+The key idea with this directory structure is to place <b>all</b> code for the lab in the <kbd>src</kbd> directory, including the autograding code and any starter code handed out to students in the handout directory (<kbd>malloclab-handout</kbd> in this example). The main makefile creates <kbd>malloclab-handout</kbd> by copying files from <kbd>src</kbd>. Filenames are disambiguated by appending <kbd>-handout</kbd>. For example, <kbd>src/mm.c</kbd> is the instructor's solution file, and <kbd>src/mm.c-handout</kbd> is the starter code that is given to the students in <kbd>malloclab-handout/mm.c</kbd>. And <kbd>src/README></kbd> is the README for the src directory and <kbd>src/README-handout</kbd> is the README that is handed out to students in <kbd>malloclab-handout/README</kbd>.
 
 <h3>Handout directory</h3>
 Here are the files in the handout directory <kbd>malloclab-handout</kbd> that is given to the students:
@@ -92,7 +92,7 @@ Makefile  clock.h      fcyc.c	fsecs.h   mdriver.c  mm-naive.c     mm.h
 README	  config.h     fcyc.h	ftimer.c  memlib.c   mm-textbook.c  traces/
 clock.c   contracts.h  fsecs.c	ftimer.h  memlib.h   mm.c
 </pre>
-Here is the makefile that the students run when they are working on the assignment:
+Students use the following makefile to build the autograder. Notice that their solution is in <kbd>mm.c</kbd>:
 <pre>
 # Makefile for the malloc lab driver
 CC = gcc
@@ -116,30 +116,38 @@ clock.o: clock.c clock.h
 clean:
 	rm -f *~ *.o mdriver
 </pre>
-The students implement their solution in the <kbd>mm.c</kbd> file, which is then linked into the autograding code:
+
+<p>
+Students use the makefile to link their solution into the autograder:
 <pre>
 linux> make clean
 rm -f *~ *.o mdriver
 bash:makoshark> make
 gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mdriver.o mdriver.c
 gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mm.o mm.c
-...
+
+[... some lines elided]
+
 gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable -o mdriver mdriver.o mm.o memlib.o fsecs.o fcyc.o clock.o ftimer.o 
 linux>
 </pre>
-After compiling their code into the autograder (driver), students can run the autograder manually to predict their scores:
+
+<p>
+Students test their solutions by manually running the autograder:
 <pre>
 linux> ./mdriver -A
 Using default tracefiles in ./traces/
 Measuring performance with a cycle counter.
 Processor clock rate ~= 2261.0 MHz
-.............................
+
 Results for mm malloc:
   valid  util   ops    secs     Kops  trace
    yes    87%  100000  0.005182 19296 ./traces/alaska.rep
  * yes    99%    4805  0.000326 14757 ./traces/amptjp.rep
  * yes    88%    4162  0.000232 17923 ./traces/bash.rep
-...
+
+[...some lines elided]
+
  p yes     --    6495  0.000662  9809 ./traces/seglist.rep
    yes    99%      12  0.000002  6138 ./traces/short2.rep
 18 17     92%  153836  0.009039 17019
@@ -148,8 +156,9 @@ Perf index = 61 (util) & 39 (thru) = 100/100
 {"scores": {"Autograded Score": 100}, "scoreboard": [100, 100, 17019, 92]}
 </pre>
 
-<h3>Example autograding makefile</h3>
-Here is <kbd>autograde-Makefile</kbd> for the Malloc Lab:
+<h3>Autograding files</h3>
+
+For this particular example, <kbd>autograde.tar</kbd> is simply a copy of the <kbd>malloclab-handout.tar</kbd> file that is handed out to students. And here is <kbd>autograde-Makefile</kbd>:
 <pre>
 all:
 	tar -mxf autograde.tar
@@ -159,3 +168,5 @@ all:
 clean:
 	rm -rf malloclab-handout
 </pre>
+Recall that when a student submits their <kbd>mm.c</kbd> solution file, Autolab copies <kbd>mm.c</kbd>, <kbd>autograde-Makefile</kbd>, and <kbd>autograde.tar</kbd> to the autograding instance, renames <kbd>autograde-Makefile</kbd> to <kbd>Makefile</kbd>, and remotely executes the <kbd>make</kbd> command. The makefile expands <kbd>autograde.tar</kbd> into <kbd>malloclab-handout</kbd>, copies <kbd>mm.c</kbd> into <kbd>malloclab-handout</kbd>, changes directory to <kbd>malloclab-handout</kbd>, builds the autograder, and then runs it. 
+

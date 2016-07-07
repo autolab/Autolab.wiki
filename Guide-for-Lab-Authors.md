@@ -60,18 +60,18 @@ The <i>Malloc Lab</i> is a somewhat notorious lab from the CMU course "15-213: I
 <p>
 Autolab expects the <kbd>autograde-Makefile</kbd> and <kbd>autograde.tar</kbd> files in the course directory, but otherwise places no constraints on the contents and organization of the course directory. However, based on our experience, we strongly recommend using the following organization for your autograded lab directories:
 <pre>
-Makefile
-README
-autograde-Makefile
-autograde.tar
-handin/
-malloclab-handout/
-malloclab-handout.tar
-malloclab.rb
-malloclab.yml
-src/
-test-autograder/
-writeup/
+Makefile                Main lab makefile and README
+README            
+autograde-Makefile      Autograding makefile
+autograde.tar           All of the files needed by the autograder
+handin/                 For student handins (created and managed by Autolab)
+malloclab-handout/      Starter code downloaded by students. Created 
+malloclab-handout.tar   by the main lab makefile from files in src/.
+malloclab.rb            Autolab config files (don't touch)
+malloclab.yml           
+src/                    All source code for the lab
+test-autograder/        Directory for testing the autograder 
+writeup/                Lab writeup downloaded by students
 </pre>
 
 

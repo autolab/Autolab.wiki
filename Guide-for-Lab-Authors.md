@@ -45,10 +45,10 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 
 <li>You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
 
-<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll also need to specify the <i>base name</i> for the student submission files (e.g., `mm.c`, `handin.tar`).
+<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., `mm.c`, `handin.tar`).
 </ul>
 
-<b>Step 3: Add the files required for autograding.</b>
+<b>Step 3: Add the required autograding files.</b>
 <p>
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>

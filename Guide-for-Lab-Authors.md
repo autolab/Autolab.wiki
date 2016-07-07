@@ -1,5 +1,3 @@
-<h1>7/4/16: This document is currently being updated.</h1>
-
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
 
 <h2>Writing Autograders</h2>

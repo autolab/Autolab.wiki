@@ -87,7 +87,88 @@ writeup/                Lab writeup downloaded by students
 </pre>
 
 <p>
-The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`. Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/mm.c` is the instructor's solution file, and `src/mm.c-handout` is the starter code that is given to the students in `malloclab-handout/mm.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `malloclab-handout/README`.
+The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`. 
+<pre>
+#                                                                                                       
+# Makefile to manage the CS:APP Malloc Lab.                                                             
+#                                                                                                       
+
+#                                                                                                       
+# INSTRUCTOR: No need to ever change anything below here                                                
+#                                                                                                       
+
+# Writeup files and tar files will use this name.                                                       
+LAB = $(notdir $(PWD))
+
+all: driver-code lab-writeup handout handout-tarfile
+
+driver-code:
+        ##########################                                                                      
+        # Build the driver program                                                                      
+        ##########################                                                                      
+        (cd src; make clean; make LAB=$(LAB))
+
+lab-writeup:
+        ########################                                                                        
+        # Format the Lab writeup                                                                        
+        ########################                                                                        
+        (cd writeup; make)
+
+handout: driver-code lab-writeup
+        #############################
+        # Build the handout directory
+        #############################
+        (rm -rf $(LAB)-handout; mkdir $(LAB)-handout)
+        cp -p src/{mdriver.c,memlib.c} $(LAB)-handout
+        cp -p src/{config.h,memlib.h,mm.h} $(LAB)-handout
+        cp -p src/{clock.c,fcyc.c,fsecs.c,ftimer.c} $(LAB)-handout
+        cp -p src/{clock.h,fcyc.h,fsecs.h,ftimer.h} $(LAB)-handout
+        cp -p src/Makefile-handout $(LAB)-handout/Makefile
+        cp -p src/README-handout $(LAB)-handout/README
+        cp -p src/mm-naive.c $(LAB)-handout/mm-naive.c
+        cp -p src/mm-textbook.c $(LAB)-handout/mm-textbook.c
+        cp -p src/mm-handout.c $(LAB)-handout/mm.c
+        cp -p src/contracts.h $(LAB)-handout
+        mkdir $(LAB)-handout/traces
+        cp -p src/traces/*.rep $(LAB)-handout/traces
+        rm $(LAB)-handout/traces/secret*.rep
+        rm $(LAB)-handout/traces/seglist*.rep
+        cp -p src/traces/seglist.rep $(LAB)-handout/traces/
+
+handout-tarfile: handout
+        ########################################                                                        
+        # Build tarfile of the handout directory                                                        
+        ########################################                                                        
+        tar cvf $(LAB)-handout.tar $(LAB)-handout
+        cp -p $(LAB)-handout.tar autograde.tar
+
+clean:
+        #####################################                                                           
+        # Clean the entire lab directory tree                                                           
+        #####################################                                                           
+        rm -f *~ *.tar
+        (cd src; make clean)
+        (cd writeup; make clean)
+        rm -rf $(LAB)-handout
+        rm -f autograde.tar
+
+#                                                                                                       
+# CAREFULL!!! This will delete all student records in the logfile and                                   
+# in the handin directory. Don't run this once the lab has started.                                     
+# Use it to clean the directory when you are starting a new version                                     
+# of the lab from scratch, or when you are debugging the lab prior                                      
+# to releasing it to the students.                                                                      
+#                                                                                                       
+cleanallfiles:
+        #############################                                                                   
+        # Reset the lab from scratch.                                                                   
+        #############################                                                                   
+        make clean
+        rm -f log.txt
+        rm -rf handin/*
+</pre>
+
+Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/mm.c` is the instructor's solution file, and `src/mm.c-handout` is the starter code that is given to the students in `malloclab-handout/mm.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `malloclab-handout/README`.
 
 <h4>Handout directory</h4>
 Here are the files in the handout directory `malloclab-handout`:

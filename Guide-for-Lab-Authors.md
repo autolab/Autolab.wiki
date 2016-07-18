@@ -87,7 +87,7 @@ writeup/                Lab writeup downloaded by students
 </pre>
 
 <p>
-The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`. 
+The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`:
 <pre>
 #                                                                                                       
 # Makefile to manage the CS:APP Malloc Lab.                                                             

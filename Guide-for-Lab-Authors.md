@@ -90,7 +90,7 @@ writeup/                Lab writeup downloaded by students
 The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`. Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/mm.c` is the instructor's solution file, and `src/mm.c-handout` is the starter code that is given to the students in `malloclab-handout/mm.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `malloclab-handout/README`.
 
 <h4>Handout directory</h4>
-Here are the files in the handout directory:
+Here are the files in the handout directory `malloclab-handout`:
 <pre>
 Makefile  clock.h      fcyc.c	fsecs.h   mdriver.c  mm-naive.c     mm.h
 README	  config.h     fcyc.h	ftimer.c  memlib.c   mm-textbook.c  traces/

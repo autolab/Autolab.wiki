@@ -61,7 +61,7 @@ Each time a student submits their work or an instructor requests a regrade, Auto
 
 <h4>Importing an Autograded Lab from a Previous Semester</h4>
 
-If you've created a lab for a course in a previous semester and have access to the lab directory (as we do at CMU via AFS), you can import the lab into your current course by (1) copying the lab directory from the previous course to the current course, (2) cleaning out the `handin` directory, and then visiting the "Install Assessment" page and selecting "Option 2: Import an existing assessment from the file system." Autolab will give you a list of all of the directories that appear to be uninstalled labs, from which you can select your particular lab. 
+If you've created a lab for a course in a previous semester and have access to the lab directory (as we do at CMU via AFS), you can import the lab into your current course by (1) copying the lab directory from the previous course to the current course, (2) cleaning out the `handin` directory, and then (3) visiting the "Install Assessment" page and selecting "Option 2: Import an existing assessment from the file system." Autolab will give you a list of all of the directories that appear to be uninstalled labs, from which you can select your particular lab. 
 <p>
 If you don't have access to the lab directory, another option is to import a lab from a tarball that was created by running "Export assessment" in an instance of a lab from a previous semester. Visit the "Install Assessment" page and select "Option 3: Import an existing assessment from tarball." This will upload the tarball, create a new lab directory by expanding the tarball, and then import the directory.
 

@@ -1,15 +1,4 @@
-This document is for instructors who are using Autolab for their courses.  
-<p>Anything CMU-specific is denoted "[CMU only]."</p>
-
-<h2>Requesting a Course on Autolab [CMU only]</h2>
-
-<b>Step 1: Request your Autolab course.</b>  Send mail to `autolab-help@andrew.cmu.edu`.  Please include course number, course name, semester, your Andrew ID, and the Andrew IDs of other instructors or TAs (optional, since you can add them later yourself). The facilities staff will create an Autolab-enabled course directory in AFS, e.g., `/afs/cs/academic/class/15213-f16/autolab`, add your course to Autolab, and send you a confirmation email.
-
-<b>Step 2: Configure your course.</b>
-Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can edit your course settings, upload your roster using the S3 CSV roster file, create accounts for your TAs, and create assessments. 
-
-<h2>Overview</h2>
-This section is an overview of the basic ideas and capabilities of Autolab.
+This document provides an overview for instructors of the basic ideas and capabilities of Autolab. 
 
 <p><b>Users.</b>
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address.</p>

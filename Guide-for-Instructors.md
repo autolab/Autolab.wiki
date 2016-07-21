@@ -1,4 +1,4 @@
-This document is for instructors who are using Autolab to offer their courses. Anything CMU-specific is denoted "[CMU only]."
+This document is for instructors who are using Autolab for their courses. Anything CMU-specific is denoted "[CMU only]." See the companion [[Guide for Lab Authors]] for details on creating autograded labs with scoreboards. 
 
 <h2>Requesting a Course on Autolab [CMU only]</h2>
 
@@ -9,27 +9,25 @@ Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you ca
 
 <h2>Overview</h2>
 Autolab has three major components that instructors interact with: <i>users</i>,
-<i>assessments</i>, and <i>grades</i>. This section provides an overview. Later sections go into more detail. 
+<i>assessments</i>, and <i>grades</i>. This section provides an overview. Later sections have more detail.
 
 <h3>Users</h3>
 Users are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Course
 assistants have privileges to assign grades on assignments but not to edit any
-configuration data. Instructors have full permissions over their course.</p>
+course configuration data. Instructors have full permissions over their course. Students can submit their work and see their scores.</p>
 
-<p>Instructors can add and remove users one at a time, or in bulk by uploading a roster in CMU S3 format. </p>
+<p>The list of users is maintained in the <i>Autolab roster</i>. Instructors can add and remove users from the Autolab roster one at a time, or in bulk by uploading a CSV file in the CMU S3 format (described on the upload page). During a bulk upload, instructors can choose to either add the students in the S3 CSV file to current Autolab roster, or to update the Autolab roster by marking students missing from the CSV roster as "dropped." Accounts are never deleted. Students marked as dropped can still see their work, but can not submit new work. 
 
 <h3>Assessments (Labs)</h3>
 <p>An <i>assessment</i> (sometimes called a <i>lab</i>) 
 is broadly defined as a submission set; it is anything that
-your students make submissions for. This could be a programming assignment, a
+your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. Labs can be <i>autograded</i> or not. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. 
 
-<p>You can create labs from scratch, or reuse them from previous semesters, using the "Install Assessment" link on the course home page. Once installed, a link to the lab appears on your course homepage.
-See the [[Guide for Lab Authors]] for more information
-information on installing labs and creating autograded labs. 
+<p>You can create labs from scratch, or reuse them from previous semesters, Once installed, a link to the lab appears on your course homepage. 
 </p>
 <p>
-Labs have a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). </p>
+A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date. Instructors can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale.  
 
 
 

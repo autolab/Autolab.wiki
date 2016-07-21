@@ -3,18 +3,18 @@
 
 - [[Home]]
 
-#### Getting Started
+### Using Autolab
+- [[Requesting a CMU Autolab Course]]
+- [[Guide for Lab Authors]]
+- [[Guide for Instructors]]
+
+#### Getting Started Installing Autolab
 
 - [[Installing Autolab on Ubuntu]]
 - [Installing Autolab on Mac OS X](https://github.com/autolab/Autolab)
 - [[Tango and Autolab]]
 - [[FAQ]]
 
-### Using Autolab
-- [[Requesting a CMU Autolab Course]]
-- [[Guide for Lab Authors]]
-- [[Guide for Instructors]]
-[//]: # (- [[Guide for Developers]])
 
 #### Autolab in Production
 

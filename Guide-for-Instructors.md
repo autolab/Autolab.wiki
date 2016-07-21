@@ -12,7 +12,7 @@ typed homework, or even an in-class exam. You can create labs from scratch, or r
 See the companion [[Guide for Lab Authors]] for info on installing labs. </p>
 <p>
 
-<p><b>Assessment categories.</b> You can assign an assessment to an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks").
+<p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks".
 
 <p>
 <b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.<p>

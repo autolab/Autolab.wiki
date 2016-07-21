@@ -11,6 +11,7 @@
 - [[FAQ]]
 
 ### Using Autolab
+- [[Requesting a CMU Autolab Course]]
 - [[Guide for Lab Authors]]
 - [[Guide for Instructors]]
 [//]: # (- [[Guide for Developers]])

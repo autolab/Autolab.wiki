@@ -1,4 +1,4 @@
-This document provides an overview for instructors of the basic ideas and capabilities of Autolab. 
+This document provides instructors with a brief overview of the basic ideas and capabilities of the Autolab system:
 
 <p><b>Users.</b>
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address.</p>

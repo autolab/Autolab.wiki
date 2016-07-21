@@ -9,7 +9,7 @@ This document is for instructors who are using Autolab for their courses.
 Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can edit your course settings, upload your roster using the S3 CSV roster file, create accounts for your TAs, and create assessments. 
 
 <h2>Overview</h2>
-This section is an overview of the basic ideas and capabilities of Autolab. Later sections will elaborate.
+This section is an overview of the basic ideas and capabilities of Autolab.
 
 <p><b>Users.</b>
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address.</p>

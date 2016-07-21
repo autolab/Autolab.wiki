@@ -1,4 +1,6 @@
-This document is for instructors who are using Autolab for their courses. Anything CMU-specific is denoted "[CMU only]." See the companion [[Guide for Lab Authors]] for details on creating autograded labs with scoreboards. 
+This document is for instructors who are using Autolab for their courses.  See the companion [[Guide for Lab Authors]] for details on creating autograded labs with scoreboards. 
+
+<p>Anything CMU-specific is denoted "[CMU only]."</p>
 
 <h2>Requesting a Course on Autolab [CMU only]</h2>
 
@@ -8,32 +10,41 @@ This document is for instructors who are using Autolab for their courses. Anythi
 Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can edit your course settings, upload your roster using the S3 CSV roster file, create accounts for your TAs, and create assessments. 
 
 <h2>Overview</h2>
-Autolab has three major components that instructors interact with: <i>users</i>,
-<i>assessments</i>, and <i>grades</i>. This section provides an overview. Later sections have more detail.
+This section is an overview of the basic ideas and capabilities of Autolab. Later sections will elaborate.
 
-<h3>Users</h3>
-Users are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Course
+<b>Users:</b>
+<i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Course
 assistants have privileges to assign grades on assignments but not to edit any
 course configuration data. Instructors have full permissions over their course. Students can submit their work and see their scores.</p>
 
-<p>The list of users is maintained in the <i>Autolab roster</i>. Instructors can add and remove users from the Autolab roster one at a time, or in bulk by uploading a CSV file in the CMU S3 format (described on the upload page). During a bulk upload, instructors can choose to either add the students in the S3 CSV file to current Autolab roster, or to update the Autolab roster by marking students missing from the CSV roster as "dropped." Accounts are never deleted. Students marked as dropped can still see their work, but can not submit new work. 
+<p>The list of users is maintained in the <i>Autolab roster</i>. You can add and remove users from the Autolab roster one at a time, or in bulk by uploading a CSV file in the CMU S3 format (described on the upload page). During a bulk upload, you can choose to either add the students in the S3 CSV file to current Autolab roster, or to update the Autolab roster by marking students missing from the CSV roster as <i>dropped</i>. Accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook. 
 
 <h3>Assessments (Labs)</h3>
 <p>An <i>assessment</i> (sometimes called a <i>lab</i>) 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
-typed homework, or even an in-class exam. Labs can be <i>autograded</i> or not. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. 
+typed homework, or even an in-class exam.</p> 
 
-<p>You can create labs from scratch, or reuse them from previous semesters, Once installed, a link to the lab appears on your course homepage. 
-</p>
+<p>Labs can be <i>autograded</i> or not. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time.</p>
+
+<p>You can create labs from scratch, or reuse them from previous semesters, Once installed, a link to the lab appears on your course homepage.</p> 
+
 <p>
-A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date. Instructors can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale.  
+A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date. 
+
+<p> Instructors can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale.<p>  
+
+<p>Autolab provides support for a late handin policy based on "grace days". Each
+student has a budget of grace days that they can use if they handin after the
+"due date". Each late day consumes one of the budgeted grace days. The Autolab
+system keeps track of the number of grace days that have been used by each
+student to date. If students run out of grace days and handin late, then there
+is a fixed late penalty (possibly zero) that can be set by the instructor.</p>
+
+<p>Once an assessment is live (past the start date), students can begin submitting handins,  where each handin is a single file. 
 
 
-
-
-<p>Once an Assessment is live, students will start submitting handin files. You
-can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section.
+You can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section.
 Additionally, you can select to have late day usage and scores for some or all
 problems shown directly on the gradesheet. Clicking on a student record will
 load detailed information on that student and provide a link to download their
@@ -84,12 +95,6 @@ possible for a student. By default the course average is the arithmetic mean
 over all category averages, but it can be overwritten.</li>
 </ul></p>
 
-<p>Autolab provides support for a late handin policy based on "grace days". Each
-student has a budget of grace days that they can use if they handin after the
-"due date". Each late day consumes one of the budgeted grace days. The Autolab
-system keeps track of the number of grace days that have been used by each
-student to date. If students run out of grace days and handin late, then there
-is a fixed late penalty (possibly zero) that can be set by the instructor.</p>
 
 
 

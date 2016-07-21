@@ -82,7 +82,7 @@ gradebook as EXC and will not be used when calculating averages.</p>
 
 <p>
 <b>Gradebook.</b> The <i>gradebook</i> comes in two forms. The <i>student gradebook</i> displays the 
-grades for a particular student, including total scores for each assessment, category averages, and the course average. The <i>instructor gradebook</i> a table that displays the grades for the most recent submission of each student, including assessment total scores, category averages and course average. 
+grades for a particular student, including total scores for each assessment, category averages, and the course average. The <i>instructor gradebook</i> is a table that displays the grades for the most recent submission of each student, including assessment total scores, category averages and course average. 
 
 <p>
 For the gradebook calculations, submissions are 

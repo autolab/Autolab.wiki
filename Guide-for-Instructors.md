@@ -9,7 +9,7 @@ This document provides an overview for instructors of the basic ideas and capabi
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
-</p>
+See the companion [[Guide for Lab Authors]] for info on installing labs. </p>
 <p>
 
 <p><b>Assessment categories.</b> You can assign an assessment to an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks").

@@ -21,7 +21,7 @@ See the companion [[Guide for Lab Authors]] for info on installing labs. </p>
 <b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date.</p>
 
 <p>
-<b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., .tar, .gzip).
+<b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., mm.c, handin.tar).
 
 <p> <b>Penalties and extensions.</b> You can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale. You can also give a student an <i>extension</i> that
 extends the due dates and end dates for that student. 

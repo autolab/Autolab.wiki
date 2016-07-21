@@ -1,35 +1,38 @@
 This document is for instructors who are using Autolab to offer their courses. Anything CMU-specific is denoted "[CMU only]."
 
-<h2>Creating a Course [CMU only]</h2>
+<h2>Requesting a Course on Autolab [CMU only]</h2>
 
-<b>Step 1: Request your Autolab course:</b>  
-Send mail to `autolab-help@andrew.cmu.edu`.  Please include: course number, course name, semester, and the Andrew IDs of the course staff (instructors and TAs). The facilities staff will create an Autolab-enabled course directory in AFS, e.g., `/afs/cs/academic/class/15213-f16`, add your course to Autolab, and send you a confirmation email.
+<b>Step 1: Request your Autolab course.</b>  Send mail to `autolab-help@andrew.cmu.edu`.  Please include course number, course name, semester, your Andrew ID, and the Andrew IDs of other instructors or TAs (optional, since you can add them later yourself). The facilities staff will create an Autolab-enabled course directory in AFS, e.g., `/afs/cs/academic/class/15213-f16/autolab`, add your course to Autolab, and send you a confirmation email.
 
 <b>Step 2: Configure your course.</b>
-Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can install assessments, 
-
+Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can edit your course settings, upload your roster using the S3 CSV roster file, create accounts for your TAs, and create assessments. 
 
 <h2>Overview</h2>
-Autolab has three major components that Instructors will interact with: Users,
-Assessments, and Grades.
+Autolab has three major components that instructors interact with: <i>users</i>,
+<i>assessments</i>, and <i>grades</i>. This section provides an overview. Later sections go into more detail. 
 
 <h3>Users</h3>
-<p>Users are either Instructors, Course Assistants, or Students. Course
-Assistants have privileges to assign grades on assignments but not to edit any
-configuration data. Instructors have full permissions over their course.<p>
-<p>When you request a course on Autolab, we will create an account for yourself
-with Instructor privileges.</p>
+Users are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Course
+assistants have privileges to assign grades on assignments but not to edit any
+configuration data. Instructors have full permissions over their course.</p>
 
-<h3>Assessments</h3>
-<p>An assessment is broadly defined as a submission set; it is anything that
-you would make a single submission for. This could be a lab assignment, a
-typed homework, or an in-class exam.</p>
+<p>Instructors can add and remove users one at a time, or in bulk by uploading a roster in CMU S3 format. </p>
 
-<p>Assessments can either be pre-made by a lab developer or made via the web
-interface. (See the [[Guide for Lab Authors]] for more
-information on the advanced features of Assessments). You install Assessments
-via Admin -&gt; Install Assessment. Once an assessment is installed it will appear on your course's
-homepage.</p>
+<h3>Assessments (Labs)</h3>
+<p>An <i>assessment</i> (sometimes called a <i>lab</i>) 
+is broadly defined as a submission set; it is anything that
+your students make submissions for. This could be a programming assignment, a
+typed homework, or even an in-class exam. Labs can be <i>autograded</i> or not. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. 
+
+<p>You can create labs from scratch, or reuse them from previous semesters, using the "Install Assessment" link on the course home page. Once installed, a link to the lab appears on your course homepage.
+See the [[Guide for Lab Authors]] for more information
+information on installing labs and creating autograded labs. 
+</p>
+<p>
+Labs have a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). </p>
+
+
+
 
 <p>Once an Assessment is live, students will start submitting handin files. You
 can view student handins and grades via the Gradesheet view, located at Administrate Assessment -&gt; Grade Student Submissions. On this page you can view a list of the students who have submitted, and filter based on AndrewID, Lecture, or Section.
@@ -90,44 +93,7 @@ system keeps track of the number of grace days that have been used by each
 student to date. If students run out of grace days and handin late, then there
 is a fixed late penalty (possibly zero) that can be set by the instructor.</p>
 
-<h2>Creating a course</h2>
 
-Here are the steps to create a new course in Autolab:
-<ul>
-<li> Step 1: Create a new private directory in your AFS course directory
-called <kbd>autolab</kbd>. For example
-<pre>
-    /afs/cs/academic/class/15999-f12/autolab
-</pre>
-
-<li>Step 2. Go to the <kbd>autolab</kbd> directory, and run the following
-commands to give Autolab access:
-<pre>
-    linux> cd /afs/cs/academic/class/15999-f12/autolab
-    linux> fs sa . academic.autolab rlidwk
-    linux> fs sa . academic:admin.autolab rlidwk
-</pre>
-
-<li>Step 3. Copy the Autolab config file
-template to your <kbd>autolab</kbd> directory. This is a Ruby module containing
-functions that you will write to control the way that course and
-assignment averages are computed on the gradebook. There are detailed
-comments in the <kbd>course.rb</kbd> file that describe how to write
-these gradebook functions, but you can ignore it for now.
-
-<li>Step 4. Email the Autolab developers at <i>autolab-dev@andrew.cmu.edu</i>
-with the path to your <kbd>autolab</kbd> directory. We'll link the Autolab
-server to your <kbd>autolab</kbd> directory, create the course in the server,
-and send you a confirmation email.
-</ul>
-
-<p>
-You can then log into your new course. You will first be asked to complete
-your account details.  Then you will be taken to your course's home
-page (which for now is blank). You can fill in your course's details
-by clicking on
-<kbd>Admin->Edit course information
-</p>
 
 <h2> Adding Users </h2>
 

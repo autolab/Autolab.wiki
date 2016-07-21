@@ -1,15 +1,13 @@
-<h1>7/6/2016: This document is outdated and needs to be updated</h1>
+This document is for instructors who are using Autolab to offer their courses. Anything CMU-specific is denoted "[CMU only]."
 
-##Table of Contents
-<a href='#overview'>Overview</a><br>
-<a href='#users'>&nbsp;&nbsp;&nbsp;&nbsp;Users</a><br>
-<a href='#assessments'>&nbsp;&nbsp;&nbsp;&nbsp;Assessments</a><br>
-<a href='#grading'>&nbsp;&nbsp;&nbsp;&nbsp;Grading</a><br>
-<a href='#creating-a-course'>Creating a course</a><br>
-<a href='#adding-users'>Adding Users</a><br>
-<a href='#building-an-assessment'>Building an Assessment</a><br>
-<a href='#installing-an-assessment'>Installing an Assessment</a><br>
-<a href='#grading'>Grading</a><br>
+<h2>Creating a Course [CMU only]</h2>
+
+<b>Step 1: Request your Autolab course:</b>  
+Send mail to `autolab-help@andrew.cmu.edu`.  Please include: course number, course name, semester, and the Andrew IDs of the course staff (instructors and TAs). The facilities staff will create an Autolab-enabled course directory in AFS, e.g., `/afs/cs/academic/class/15213-f16`, add your course to Autolab, and send you a confirmation email.
+
+<b>Step 2: Configure your course.</b>
+Configure your course by visiting `https://autolab.andrew.cmu.edu`. There you can install assessments, 
+
 
 <h2>Overview</h2>
 Autolab has three major components that Instructors will interact with: Users,

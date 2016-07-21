@@ -54,7 +54,7 @@ By default the category average is the arithmetic mean over all assessment total
 See the [[Guide for Lab Authors]] for details [TODO].</li>
 </li>
 
-<li><b>Course Average:</b> A course average is the highest and final average
+<li><i>Course Average:</i> A course average is the highest and final average
 possible for a student. By default the course average is the arithmetic mean
 over all category averages, but it can be overwritten.
 See the [[Guide for Lab Authors]] for details [TODO].</li>

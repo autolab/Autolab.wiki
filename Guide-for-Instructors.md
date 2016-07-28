@@ -1,10 +1,11 @@
 
 This document provides instructors with a brief overview of the basic ideas and capabilities of the Autolab system:
 
-<h3>Users</h3>
+## Users
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address. You can change the permissions for a particular user at any time. Note that some instructors opt to give some or all of their TAs instructor status.
 
-<b>Roster.</b> The <i>roster</i> holds the list of users. You can add and remove users one at a time, or in bulk by uploading a CSV file in the general Autolab format:
+## Roster
+the <i>roster</i> holds the list of users. You can add and remove users one at a time, or in bulk by uploading a CSV file in the general Autolab format:
 <pre>
 Semester,email,last_name,first_name,school,major,year,grading_policy,courseNumber,courseLecture,section
 </pre>
@@ -25,18 +26,21 @@ Instructors and course assistants are never marked as dropped. User accounts are
 
 Once a student is added to the roster for a course, then that course becomes visible to the student when they visit the Autolab site. A student can be enrolled in an arbitrary number of Autolab courses.
 
-<b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
+## Assessments (labs)
+An <i>assessment</i> (<i>lab</i>) 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
 See the companion [[Guide for Lab Authors]] for info on writing and installing labs. </p>
 
-<b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".
+## Assessment categories
+You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".
 
+## Autograding and scoreboards.
+Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an instructor-supplied <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
 
-<b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an instructor-supplied <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
-
-<b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.
+## Important dates
+A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.
 
 <b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., `mm.c`, `handin.tar`).
 

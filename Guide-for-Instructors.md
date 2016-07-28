@@ -16,8 +16,10 @@ For the bulk upload, you can choose to either
 <li> <b>add</b> any new students in the roster file, or to 
 <li> <b>update</b> the Autolab roster by marking students missing from roster files as <i>dropped</i>. 
 </ol>
-User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.</p> 
-
+User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.
+</p>
+ 
+<p></p>
 <p>
 <b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
 is broadly defined as a submission set; it is anything that

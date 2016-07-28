@@ -11,6 +11,10 @@ or the CMU S3 format
 <pre>
 "Semester","Course","Section","Lecture","Mini","Last Name","First Name","MI","AndrewID","Email","College","Department",...
 </pre>
+At CMU, you simply upload the roster file exported by S3, without any modifications. 
+
+<b>NOTE TO CMU INSTRUCTORS:</b> S3 lists each student twice: once in a lecture roster, which lists the lecture number (e.g., 1, 2, ...) in the section field, and once in a section roster, which lists the letter section (e.g., A, B, ..) in the section field. Be careful not to import lecture roster. Instead, export and upload each section individually. Or you can export everything from S3 with a single action, edit out the roster entries for the lecture(s), and then upload a single file to Autolab with all of the sections.
+
 For the bulk upload, you can choose to either: 
 <ol>
 <li> <b>add</b> any new students in the roster file to the Autolab roster, or to </li>

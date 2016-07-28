@@ -11,13 +11,13 @@ or the CMU S3 format
 <pre>
 "Semester","Course","Section","Lecture","Mini","Last Name","First Name","MI","AndrewID","Email","College","Department",...
 </pre>
-For the bulk upload, you can choose to either 
+For the bulk upload, you can choose to either: 
 <ol>
-<li> <b>add</b> any new students in the roster file, or to </li>
+<li> <b>add</b> any new students in the roster file to the Autolab roster, or to </li>
 <li> <b>update</b> the Autolab roster by marking students missing from roster files as <i>dropped</i>.</li> 
 </ol>
 <p>
-User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.</p>
+Instructors and course assistants are never marked as dropped. User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the instructor gradebook.</p>
 </p>
  
 <p>

@@ -139,7 +139,7 @@ def courseAverage(user)
 end
 </pre>
 
-In this course, the course average is the sum of the category averages for `Lab` and `Exam`.
+In this course, the course average is the sum of the category averages for "Lab" and "Exam".
 
 Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.
 

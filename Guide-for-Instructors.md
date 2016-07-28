@@ -18,7 +18,7 @@ See the companion [[Guide for Lab Authors]] for info on writing and installing l
 <b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.<p>
 
 <p>
-<b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date.</p>
+<b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.</p>
 
 <p>
 <b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., mm.c, handin.tar).
@@ -91,10 +91,10 @@ Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
 gradebook as EXC and will not be used when calculating averages.</p>
 
-
-
-<p>Student Grades are by default not released, and therefore not visible to
+<p>
+<b>Releaseing grades.</b>
+Manually assigned grades are by default not released, and therefore not visible to
 students. You can release grades on an individual basis while grading, or
-release all available grades by using the "Release All Graded" button on the
-Gradesheet View.</p>
+release all available grades in bulk by using the "Release all grades" option. You can also reverse this
+process using the "Withdraw all grades" option. 
 

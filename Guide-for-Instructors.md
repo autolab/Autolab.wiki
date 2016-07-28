@@ -18,6 +18,9 @@ For the bulk upload, you can choose to either:
 </ol>
 <p>
 Instructors and course assistants are never marked as dropped. User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the instructor gradebook.</p>
+
+<p>Once a student is added to the roster for a course, then that course becomes visible to the student when they visit the Autolab site. A student can be enrolled in an arbitrary number of Autolab courses. </p>
+
 </p>
  
 <p>

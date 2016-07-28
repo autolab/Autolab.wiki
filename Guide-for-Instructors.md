@@ -128,7 +128,7 @@ def ExamAverage(user)
 end
 </pre>
 
-In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 64 points and is worth 20/50 normalized points.
+In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 60 points and is worth 20/50 normalized points.
 
 <b>Overriding course averages.</b> The course average is computed by a default Ruby function called `courseAverage`, which can be overridden by the `course.rb` file in the course directory. Here is the function for our running example:
 <pre>

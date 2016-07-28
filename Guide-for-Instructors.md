@@ -30,7 +30,7 @@ your students make submissions (handins) for. This could be a programming assign
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
 See the companion [[Guide for Lab Authors]] for info on writing and installing labs. </p>
 
-<p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks".</p>
+<p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".</p>
 
 <p>
 <b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.</p>
@@ -64,16 +64,14 @@ is a fixed late penalty (possibly zero) that can be set by the instructor. </p>
 <li><i>Assessment raw score:</i> By default, the raw score is the sum of the individual problem scores, before 
 any penalties are applied. You can override the default raw score calculation. See below.</li>
 
-<li><i>Assessment total score:</i> The total score is the sub score, plus any late penalties, plus any tweaks.</li>
+<li><i>Assessment total score:</i> The total score is the raw score, plus any late penalties, plus any instructor <i>tweaks</i>.</li>
 
-<li><i>Category averages:</i> The average for a particular student over all
-assessments in a specific instructor-defined category such as "Labs, "Exams".
-By default the category average is the arithmetic mean over all assessment total scores, but it can be overwritten.
+<li><i>Category averages:</i> This is the average for a particular student over all
+assessments in a specific instructor-defined category such as "Labs, or "Exams".
+By default the category average is the arithmetic mean of all assessment total scores, but it can be overwritten.
 See below.</li>
 
-<li><i>Course Average:</i> A course average is the highest and final average
-possible for a student. By default the course average is the arithmetic mean
-over all category averages, but it can be overridden.
+<li><i>Course Average:</i> By default, the course average is average of all category averages, but can be overidden.
 See below.</li>
 </ul>
 </p>
@@ -84,6 +82,75 @@ Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
 gradebook as EXC and will not be used when calculating averages.</p>
 
+<p>
+<b>Overriding raw score calculations.</b>
+Autolab computes raw scores for a lab with a Ruby function called `raw_score`. The default is the sum of the individual problem scores. But you can change this by providing your own `raw_score` function in `<labname>.rb` file. For example, to override the `raw_score` calculation for a lab called `malloclab`, we add the following function to `malloclab/malloclab.rb`:
+<pre>
+  # In malloclab/malloclab.rb file
+  def raw_score(score)
+    perfindex = score["Autograded Score"].to_f()
+    heap = score["Heap Checker"].to_f()
+    style = score["Style"].to_f()
+    deduct = score["CorrectnessDeductions"].to_f()
+    perfpoints = perfindex
+
+    # perfindex below 50 gets autograded score of 0. 
+    if perfindex < 50.0 then
+      perfpoints = 0
+    else
+      perfpoints = perfindex
+    end
+    
+    return perfpoints + heap + style + deduct
+  end
+</pre>
+<p>This particular lab has four problems called `Autograded Score`, `Heap Checker`, `Style`, and `CorrectnessDeductions`. An `Autograded Score` less than 50 is set to zero. </p>
+
+<p>Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.</p>
+</p>
+
+<p>
+<b>Overriding category averages.</b> The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going in the final exam (worth 30 normalized points) I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category `Lab`:
+<pre>
+# In course.rb file
+def LabAverage(user)
+    pts = (user['datalab'].to_f() / 63.0) * 6.0 +
+	  (user['bomblab'].to_f() / 70.0) * 5.0 + 
+	  (user['attacklab'].to_f() / 100.0) * 4.0 +
+	  (user['cachelab'].to_f() / 60.0) * 7.0 +
+	  (user['tshlab'].to_f() / 110.0) * 8.0 +
+	  (user['malloclab'].to_f() / 120.0) * 12.0 +
+	  (user['proxylab'].to_f() / 100.0) * 8.0 
+    return pts.to_f().round(2)
+end
+</pre>
+<p>In this case, labs are worth a total of 50/100 normalized points. The assessment called `datalab` is graded out of a total of 63 points and is worth 6/50 normalized points.</p>
+
+<p> Here is the Ruby function for category `Exam`:
+<pre>
+# In course.rb file
+def ExamAverage(user) 
+    pts = ((user['midterm'].to_f()/60.0) * 20.0) +
+          ((user['final'].to_f()/80.0)* 30.0) 
+    return pts.to_f().round(2) 
+end
+</pre>
+<p>In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 64 points and is worth 20/50 normalized points. </p>
+</p>
+
+<p>
+<b>Overriding course averages.</b> The course average is computed by a default Ruby function called `courseAverage`, which can be overridden in the `course.rb` file. Here is the function for our running example:
+<pre>
+# In course.rb file
+def courseAverage(user)
+    pts = user['catLab'].to_f() + user['catExam'].to_f()
+    return pts.to_f().round(2)
+end
+</pre>
+<p>In this course, the course average is the sum of the category averages for `Lab` and `Exam`. </p>
+
+<p>Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.<p>
+</p>
 
 <p>
 <b>Handin history.</b> For each lab, students can view all of their submissions, including any source code, and the problem scores, penalties, and total scores associated with those submissions, via the <i>handin history</i> page.

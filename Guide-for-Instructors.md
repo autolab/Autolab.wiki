@@ -94,11 +94,11 @@ Autolab computes raw scores for a lab with a Ruby function called `raw_score`. T
   end
 </pre>
 
-This particular lab has four problems called `Autograded Score`, `Heap Checker`, `Style`, and `CorrectnessDeductions`. An `Autograded Score` less than 50 is set to zero. 
+This particular lab has four problems called "Autograded Score",  "Heap Checker", "Style", and "CorrectnessDeductions". An "Autograded Score" less than 50 is set to zero when the raw score is calculated. 
 
 Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.
 
-<b>Overriding category averages.</b> The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going in the final exam (worth 30 normalized points) I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category `Lab`:
+<b>Overriding category averages.</b> The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going into the final exam (worth 30 normalized points), I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category "Lab":
 <pre>
 # In course.rb file
 def LabAverage(user)
@@ -115,7 +115,7 @@ end
 
 In this case, labs are worth a total of 50/100 normalized points. The assessment called `datalab` is graded out of a total of 63 points and is worth 6/50 normalized points.
 
-Here is the Ruby function for category `Exam`:
+Here is the Ruby function for category "Exam":
 <pre>
 # In course.rb file
 def ExamAverage(user) 
@@ -127,7 +127,7 @@ end
 
 In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 64 points and is worth 20/50 normalized points.
 
-<b>Overriding course averages.</b> The course average is computed by a default Ruby function called `courseAverage`, which can be overridden in the `course.rb` file. Here is the function for our running example:
+<b>Overriding course averages.</b> The course average is computed by a default Ruby function called `courseAverage`, which can be overridden by the `course.rb` file in the course directory. Here is the function for our running example:
 <pre>
 # In course.rb file
 def courseAverage(user)

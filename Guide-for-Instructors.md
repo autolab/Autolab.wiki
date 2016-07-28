@@ -112,7 +112,7 @@ This particular lab has four problems called "Autograded Score",  "Heap Checker"
 
 Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.
 
-## Overriding category averages.
+## Overriding category and course averages
 The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going into the final exam (worth 30 normalized points), I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category "Lab":
 <pre>
 # In course.rb file
@@ -142,7 +142,6 @@ end
 
 In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 60 points and is worth 20/50 normalized points.
 
-## Overriding course averages
 The course average is computed by a default Ruby function called `courseAverage`, which can be overridden by the `course.rb` file in the course directory. Here is the function for our running example:
 <pre>
 # In course.rb file

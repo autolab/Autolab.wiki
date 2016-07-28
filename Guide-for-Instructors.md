@@ -1,4 +1,11 @@
+## Table of Contents
+<a href='#overview'>Overview</a><br>
+<a href='#users'>Users</a><br>
+<a href='#roster'>Roster</a><br>
+<a href='#labs-(assessments)'>Labs (Assessments)</a><br>
+<a href='#assessment-categories'>Assessment Categories</a><br>
 
+## Overview
 This document provides instructors with a brief overview of the basic ideas and capabilities of the Autolab system:
 
 ## Users
@@ -26,30 +33,30 @@ Instructors and course assistants are never marked as dropped. User accounts are
 
 Once a student is added to the roster for a course, then that course becomes visible to the student when they visit the Autolab site. A student can be enrolled in an arbitrary number of Autolab courses.
 
-## Assessments (labs)
-An <i>assessment</i> (<i>lab</i>) 
+## Labs (Assessments)
+A <i>lab</i> (or <i>assessment</i>) 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
 See the companion [[Guide for Lab Authors]] for info on writing and installing labs. </p>
 
-## Assessment categories
+## Assessment Categories
 You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".
 
-## Autograding and scoreboards.
+## Autograding and Scoreboards.
 Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an instructor-supplied <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
 
-## Important dates
+## Important Dates
 A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.
 
 ## Handins
 Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., `mm.c`, `handin.tar`).
 
-## Penalties and extensions.
+## Penalties and Extensions.
 You can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale. You can also give a student an <i>extension</i> that
 extends the due dates and end dates for that student.
 
-## Grace days
+## Grace Days
 Autolab provides support for a late handin policy based on <i>grace days</i>. Each
 student has a semester-long budget of grace days that are automatically applied if they handin after the due date.
 Each late day consumes one of the budgeted grace days. The Autolab system keeps track of the number of grace days that have been used by each student to date. If students run out of grace days and handin late, then there
@@ -61,7 +68,7 @@ Each lab contains at least one <i>problem</i>, defined by the instructor, with s
 ## Submissions
 Once an assessment is live (past the start date), students can begin making submissions (handins),  where each submission is a single file.
 
-## Grades.
+## Grades
 <i>Grades</i> come in a number of different forms:
 <ul>
 <li><i>Problem scores:</i> These are scalar values (possibly negative) assigned per problem per submission, either manually by a human grader after the end date, or automatically by an autograder after each submission. Problem scores can also be uploaded (imported) in bulk from a CSV file. </li>
@@ -86,7 +93,7 @@ Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
 gradebook as EXC and will not be used when calculating averages.
 
-## Overriding raw score calculations
+## Overriding Raw Score Calculations
 Autolab computes raw scores for a lab with a Ruby function called `raw_score`. The default is the sum of the individual problem scores. But you can change this by providing your own `raw_score` function in `<labname>.rb` file. For example, to override the raw_score calculation for a lab called `malloclab`, you might add the following `raw_score` function to `malloclab/malloclab.rb`:
 <pre>
   # In malloclab/malloclab.rb file
@@ -112,7 +119,7 @@ This particular lab has four problems called "Autograded Score",  "Heap Checker"
 
 Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.
 
-## Overriding category and course averages
+## Overriding Category and Course Averages
 The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going into the final exam (worth 30 normalized points), I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category "Lab":
 <pre>
 # In course.rb file
@@ -155,7 +162,7 @@ In this course, the course average is the sum of the category averages for "Lab"
 
 Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.
 
-## Handin history
+## Handin History
 For each lab, students can view all of their submissions, including any source code, and the problem scores, penalties, and total scores associated with those submissions, via the <i>handin history</i> page.
 
 ## Gradesheet
@@ -177,7 +184,7 @@ Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
 gradebook as EXC and will not be used when calculating averages.
 
-## Releasing grades
+## Releasing Grades
 Manually assigned grades are by default not released, and therefore not visible to
 students. You can release grades on an individual basis while grading, or
 release all available grades in bulk by using the "Release all grades" option. You can also reverse this

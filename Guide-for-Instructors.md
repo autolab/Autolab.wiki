@@ -15,7 +15,7 @@ See the companion [[Guide for Lab Authors]] for info on writing and installing l
 <p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks".
 
 <p>
-<b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.<p>
+<b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.<p>
 
 <p>
 <b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, and <i>end date</i>. The link to a lab becomes visible to students after the start date (it's always visible to the instructor). Students can submit until the due date without penalty. Submission is turned off after the end date.</p>

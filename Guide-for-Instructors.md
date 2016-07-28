@@ -3,7 +3,20 @@ This document provides instructors with a brief overview of the basic ideas and 
 <p><b>Users.</b>
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address. You can change the permissions for a particular user at any time. Note that some instructors opt to give some or all of their TAs instructor status.</p>
 
-<p><b>Roster.</b> The <i>roster</i> holds the list of users. You can add and remove users one at a time, or in bulk by uploading a CSV file in the CMU S3 format. For the bulk upload, you can choose to either add the students in the S3 CSV file to the current roster, or to update the Autolab roster by marking students missing from the CSV roster as <i>dropped</i>. User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.</p> 
+<p><b>Roster.</b> The <i>roster</i> holds the list of users. You can add and remove users one at a time, or in bulk by uploading a CSV file in the general Autolab format:
+<pre>
+Semester,email,last_name,first_name,school,major,year,grading_policy,courseNumber,courseLecture,section
+</pre>
+or the CMU S3 format
+<pre>
+"Semester","Course","Section","Lecture","Mini","Last Name","First Name","MI","AndrewID","Email","College","Department",...
+</pre>
+For the bulk upload, you can choose to either 
+<ol>
+<li> <b>add</b> any new students in the roster file, or to 
+<li> <b>update</b> the Autolab roster by marking students missing from roster files as <i>dropped</i>. 
+</ol>
+User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.</p> 
 
 <p><b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
 is broadly defined as a submission set; it is anything that

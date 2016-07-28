@@ -18,7 +18,8 @@ For the bulk upload, you can choose to either
 </ol>
 User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the gradebook.</p> 
 
-<p><b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
+<p>
+<b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.

@@ -73,7 +73,7 @@ when calculating averages. An "Excused" submission will show up in the
 gradebook as EXC and will not be used when calculating averages.
 
 <b>Overriding raw score calculations.</b>
-Autolab computes raw scores for a lab with a Ruby function called `raw_score`. The default is the sum of the individual problem scores. But you can change this by providing your own `raw_score` function in `<labname>.rb` file. For example, to override the `raw_score` calculation for a lab called `malloclab`, you might add the following function to `malloclab/malloclab.rb`:
+Autolab computes raw scores for a lab with a Ruby function called `raw_score`. The default is the sum of the individual problem scores. But you can change this by providing your own `raw_score` function in `<labname>.rb` file. For example, to override the raw_score calculation for a lab called `malloclab`, you might add the following `raw_score` function to `malloclab/malloclab.rb`:
 <pre>
   # In malloclab/malloclab.rb file
   def raw_score(score)

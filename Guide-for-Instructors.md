@@ -32,28 +32,22 @@ See the companion [[Guide for Lab Authors]] for info on writing and installing l
 
 <b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
 
-<p>
-<b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.</p>
+<b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.
 
-<p>
-<b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., mm.c, handin.tar).</p>
+<b>Handins.</b> Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., mm.c, handin.tar).
 
-<p> <b>Penalties and extensions.</b> You can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale. You can also give a student an <i>extension</i> that
-extends the due dates and end dates for that student. </p>
+<b>Penalties and extensions.</b> You can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale. You can also give a student an <i>extension</i> that
+extends the due dates and end dates for that student.
 
-<p>
 <b>Grace days.</b> Autolab provides support for a late handin policy based on <i>grace days</i>. Each
 student has a semester-long budget of grace days that are automatically applied if they handin after the due date.
 Each late day consumes one of the budgeted grace days. The Autolab system keeps track of the number of grace days that have been used by each student to date. If students run out of grace days and handin late, then there
-is a fixed late penalty (possibly zero) that can be set by the instructor. </p>
+is a fixed late penalty (possibly zero) that can be set by the instructor.
 
-<p>
-<b>Problems.</b> Each lab contains at least one <i>problem</i>, defined by the instructor, with some point value. Each problem has a name (e.g., "Prob1", "Style") that is unique for the lab (although different labs can have the same problem names). </p>
+<b>Problems.</b> Each lab contains at least one <i>problem</i>, defined by the instructor, with some point value. Each problem has a name (e.g., "Prob1", "Style") that is unique for the lab (although different labs can have the same problem names).
 
-<p>
-<b>Submissions.</b> Once an assessment is live (past the start date), students can begin making submissions (handins),  where each submission is a single file. </p>
+<b>Submissions.</b> Once an assessment is live (past the start date), students can begin making submissions (handins),  where each submission is a single file.
 
-<p>
 <b>Grades.</b> <i>Grades</i> come in a number of different forms:
 <ul>
 <li><i>Problem scores:</i> These are scalar values (possibly negative) assigned per problem per submission, either manually by a human grader after the end date, or automatically by an autograder after each submission. Problem scores can also be uploaded (imported) in bulk from a CSV file. </li>
@@ -71,15 +65,13 @@ See below.</li>
 <li><i>Course Average:</i> By default, the course average is average of all category averages, but can be overidden.
 See below.</li>
 </ul>
-</p>
 
 Submissions can be
 classified as one of three types: "Normal", "No Grade" or "Excused". A "No
 Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
-gradebook as EXC and will not be used when calculating averages.</p>
+gradebook as EXC and will not be used when calculating averages.
 
-<p>
 <b>Overriding raw score calculations.</b>
 Autolab computes raw scores for a lab with a Ruby function called `raw_score`. The default is the sum of the individual problem scores. But you can change this by providing your own `raw_score` function in `<labname>.rb` file. For example, to override the `raw_score` calculation for a lab called `malloclab`, we add the following function to `malloclab/malloclab.rb`:
 <pre>
@@ -101,12 +93,11 @@ Autolab computes raw scores for a lab with a Ruby function called `raw_score`. T
     return perfpoints + heap + style + deduct
   end
 </pre>
-<p>This particular lab has four problems called `Autograded Score`, `Heap Checker`, `Style`, and `CorrectnessDeductions`. An `Autograded Score` less than 50 is set to zero. </p>
 
-<p>Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.</p>
-</p>
+This particular lab has four problems called `Autograded Score`, `Heap Checker`, `Style`, and `CorrectnessDeductions`. An `Autograded Score` less than 50 is set to zero. 
 
-<p>
+Note: To make this change live, you must select the "Reload config file" option on the `malloclab` page.
+
 <b>Overriding category averages.</b> The average for a category `foo` is calculated by a default Ruby function called `fooAverage`, which you can override in the `course.rb` file. For example, in our course, we prefer to report the "average" as the total number of normalized points (out of 100) that the student has accrued so far. This helps them understand where they stand in the class, e.g., "Going in the final exam (worth 30 normalized points) I have 60 normalized points, so the only way to get an A is to get 100% on the final." Here's the Ruby function for category `Lab`:
 <pre>
 # In course.rb file
@@ -121,9 +112,10 @@ def LabAverage(user)
     return pts.to_f().round(2)
 end
 </pre>
-<p>In this case, labs are worth a total of 50/100 normalized points. The assessment called `datalab` is graded out of a total of 63 points and is worth 6/50 normalized points.</p>
 
-<p> Here is the Ruby function for category `Exam`:
+In this case, labs are worth a total of 50/100 normalized points. The assessment called `datalab` is graded out of a total of 63 points and is worth 6/50 normalized points.
+
+Here is the Ruby function for category `Exam`:
 <pre>
 # In course.rb file
 def ExamAverage(user) 
@@ -132,10 +124,9 @@ def ExamAverage(user)
     return pts.to_f().round(2) 
 end
 </pre>
-<p>In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 64 points and is worth 20/50 normalized points. </p>
-</p>
 
-<p>
+In this case, exams are worth 50/100 normalized points. The assessment called `midterm` is graded out of total of 64 points and is worth 20/50 normalized points.
+
 <b>Overriding course averages.</b> The course average is computed by a default Ruby function called `courseAverage`, which can be overridden in the `course.rb` file. Here is the function for our running example:
 <pre>
 # In course.rb file
@@ -144,15 +135,13 @@ def courseAverage(user)
     return pts.to_f().round(2)
 end
 </pre>
-<p>In this course, the course average is the sum of the category averages for `Lab` and `Exam`. </p>
 
-<p>Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.<p>
-</p>
+In this course, the course average is the sum of the category averages for `Lab` and `Exam`.
 
-<p>
+Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.
+
 <b>Handin history.</b> For each lab, students can view all of their submissions, including any source code, and the problem scores, penalties, and total scores associated with those submissions, via the <i>handin history</i> page.
 
-<p>
 <b>Gradesheet.</b> The <i>gradesheet</i> (not to be confused with the <i>gradebook</i>) is the workhorse grading tool. Each assessment has a separate gradesheet with the following features:
 <ul>
 <li>Provides an interface for manually entering problem scores (and problem feedback) for the most recent submmission from each student. </li>
@@ -161,22 +150,20 @@ end
 <li>Provides a link to each student's handin history.</li>
 </ul>
 
-<p>
 <b>Gradebook.</b> The <i>gradebook</i> comes in two forms. The <i>student gradebook</i> displays the 
 grades for a particular student, including total scores for each assessment, category averages, and the course average. The <i>instructor gradebook</i> is a table that displays the grades for the most recent submission of each student, including assessment total scores, category averages and course average. 
 
-<p>
+
 For the gradebook calculations, submissions are 
 classified as one of three types: "Normal", "No Grade" or "Excused". A "No
 Grade" submission will show up in the gradebook as NG and a zero will be used
 when calculating averages. An "Excused" submission will show up in the
-gradebook as EXC and will not be used when calculating averages.</p>
+gradebook as EXC and will not be used when calculating averages.
 
-<p>
 <b>Releasing grades.</b>
 Manually assigned grades are by default not released, and therefore not visible to
 students. You can release grades on an individual basis while grading, or
 release all available grades in bulk by using the "Release all grades" option. You can also reverse this
 process using the "Withdraw all grades" option. 
-</p>
+
 

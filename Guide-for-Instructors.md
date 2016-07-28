@@ -4,6 +4,21 @@
 <a href='#roster'>Roster</a><br>
 <a href='#labs-(assessments)'>Labs (Assessments)</a><br>
 <a href='#assessment-categories'>Assessment Categories</a><br>
+<a href='#autograders-and-scoreboards'>Autograders and Scoreboards</a><br>
+<a href='#important-dates'>Important Dates</a><br>
+<a href='#handins'>Handins</a><br>
+<a href='#penalties-and-extensions'>Penalties and Extensions</a><br>
+<a href='#grace-days'>Grace Days</a><br>
+<a href='#problems'>Problems</a><br>
+<a href='#submissions'>Submissions</a><br>
+<a href='#grades'>Grades</a><br>
+<a href='#overriding-raw-score-calculations'>Overriding Raw Score Calculations</a><br>
+<a href='#overriding-category-and-course-averages'>Overriding Category and Course Averages</a><br>
+<a href='#handin-history'>Handin History</a><br>
+<a href='#gradesheet'>Gradesheet</a><br>
+<a href='#gradebook'>Gradebook</a><br>
+<a href='#releasing-grades'>Releasing Grades</a><br>
+
 
 ## Overview
 This document provides instructors with a brief overview of the basic ideas and capabilities of the Autolab system:
@@ -43,7 +58,7 @@ See the companion [[Guide for Lab Authors]] for info on writing and installing l
 ## Assessment Categories
 You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".
 
-## Autograding and Scoreboards.
+## Autograders and Scoreboards.
 Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an instructor-supplied <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
 
 ## Important Dates
@@ -52,7 +67,7 @@ A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading d
 ## Handins
 Once an assessment is live (past the start date), students can begin submitting handins, where each handin is a single file, which can be either a text file or an archive file (e.g., `mm.c`, `handin.tar`).
 
-## Penalties and Extensions.
+## Penalties and Extensions
 You can set penalties for late handins, set hard limits on the number of handins, or set soft limits that penalize excessive handins on a sliding scale. You can also give a student an <i>extension</i> that
 extends the due dates and end dates for that student.
 

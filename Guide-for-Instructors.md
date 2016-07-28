@@ -167,6 +167,6 @@ gradebook as EXC and will not be used when calculating averages.
 Manually assigned grades are by default not released, and therefore not visible to
 students. You can release grades on an individual basis while grading, or
 release all available grades in bulk by using the "Release all grades" option. You can also reverse this
-process using the "Withdraw all grades" option. 
+process using the "Withdraw all grades" option. (The word "withdraw" is perhaps unfortunate. No grades are ever deleted. They are simply withdrawn from the student's view.)
 
 

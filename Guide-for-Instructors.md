@@ -175,7 +175,7 @@ end
 
 In this course, the course average is the sum of the category averages for "Lab" and "Exam".
 
-Note: To make these changes live, you must select `Reload course config file` on the "Manage course" page.
+Note: To make these changes live, you must select "Reload course config file" on the "Manage course" page.
 
 ## Handin History
 For each lab, students can view all of their submissions, including any source code, and the problem scores, penalties, and total scores associated with those submissions, via the <i>handin history</i> page.

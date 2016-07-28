@@ -2,7 +2,7 @@
 <a href='#overview'>Overview</a><br>
 <a href='#users'>Users</a><br>
 <a href='#roster'>Roster</a><br>
-<a href='#labs-(assessments)'>Labs (Assessments)</a><br>
+<a href='#labs-assessments'>Labs (Assessments)</a><br>
 <a href='#assessment-categories'>Assessment Categories</a><br>
 <a href='#autograders-and-scoreboards'>Autograders and Scoreboards</a><br>
 <a href='#important-dates'>Important Dates</a><br>

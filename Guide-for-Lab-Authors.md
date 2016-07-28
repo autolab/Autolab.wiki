@@ -24,7 +24,6 @@ If you used the Autolab web site to configure a scoreboard for this lab with thr
 </pre>
 By convention, an autograder accepts an optional `-A` command line argument that tells it to emit the JSON autoresult. So if you run the autograder outside of the context of Autolab, you can suppress the autoresult line by calling the autograder without the `-A` argument.
 
-<p>
 One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can be developed offline allows you to develop and test them in your own familiar computing environment. 
 
 <h2>Installing Autograded Labs</h2>
@@ -33,7 +32,7 @@ After you've written and tested the autograder, you then use the Autolab web sit
 <h4>Creating an Autograded Lab from Scratch</h4>
 
 <b>Step 1: Create the new lab.</b> 
-<p>
+
 Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called `courses/foo`. This initial directory contains a couple of config files and a `handin` directory. In general, you should never modify any of these. 
 
 <b>Step 2: Configure the lab for autograding.</b>
@@ -48,7 +47,7 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 </ul>
 
 <b>Step 3: Add the required autograding files.</b>
-<p>
+
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>
 <li> `autograde-Makefile`: runs the autograder on a student submission.
@@ -78,7 +77,7 @@ If you don't have access to the lab directory, another option is to import a lab
 <h2>Example Autograded Lab</h2>
 The <i>Malloc Lab</i> was developed for the CMU course "15-213: Introduction to Computer Systems." In this lab, students are asked to design and implement their own storage allocator. They submit a source file whose base name is `mm.c` and which contains implementations of the `malloc` and `free` functions. The autograder, which is a C program called `mdriver`, performs a trace-driven emulation of the functions in `mm.c` to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. 
 <h4>Lab directory structure</h4>
-<p>
+
 Autolab expects to find the `autograde-Makefile`and `autograde.tar` files in the lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend using the following organization:
 <pre>
 Makefile                Main lab makefile and README
@@ -96,7 +95,6 @@ test-autograder/        Directory for testing the autograder
 writeup/                Lab writeup downloaded by students
 </pre>
 
-<p>
 The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`:
 <pre>
 #                                                                                                       
@@ -212,7 +210,6 @@ clean:
 	rm -f *~ *.o mdriver
 </pre>
 
-<p>
 To compile the autograder:
 <pre>
 linux> make clean
@@ -227,7 +224,6 @@ gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-u
 linux>
 </pre>
 
-<p>
 To run the autograder:
 <pre>
 linux> ./mdriver -A

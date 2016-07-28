@@ -33,7 +33,8 @@ After you've written and tested the autograder, you then use the Autolab web sit
 
 <b>Step 1: Create the new lab.</b> 
 
-Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called `courses/foo`. This initial directory contains a couple of config files and a `handin` directory. In general, you should never modify any of these. 
+Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment <i>foo</i>, this will create a <i>lab directory</i> in the Autolab file hierarchy called `c
+ourses/foo`. This initial directory contains a couple of config files and a `handin` directory. In general, you should never modify any of these. 
 
 <b>Step 2: Configure the lab for autograding.</b>
 <ul>

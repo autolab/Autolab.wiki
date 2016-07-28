@@ -9,7 +9,7 @@ This document provides instructors with a brief overview of the basic ideas and 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
-See the companion [[Guide for Lab Authors]] for info on installing labs. </p>
+See the companion [[Guide for Lab Authors]] for info on writing and installing labs. </p>
 <p>
 
 <p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Labs", "Exams", "Homeworks".

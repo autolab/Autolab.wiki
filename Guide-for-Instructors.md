@@ -1,7 +1,6 @@
 This document provides instructors with a brief overview of the basic ideas and capabilities of the Autolab system:
-
+`code`
 <p><b>Users.</b>
-`code block`
 <i>Users</i> are either <i>instructors</i>, <i>course assistants</i>, or <i>students</i>. Instructors have full permissions. Course assistants are only allowed to enter grades. Students see only their own work. Each user is uniquely identified by their email address. You can change the permissions for a particular user at any time. Note that some instructors opt to give some or all of their TAs instructor status.</p>
 
 <p><b>Roster.</b> The <i>roster</i> holds the list of users. You can add and remove users one at a time, or in bulk by uploading a CSV file in the general Autolab format:

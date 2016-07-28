@@ -16,24 +16,21 @@ For the bulk upload, you can choose to either:
 <li> <b>add</b> any new students in the roster file to the Autolab roster, or to </li>
 <li> <b>update</b> the Autolab roster by marking students missing from roster files as <i>dropped</i>.</li> 
 </ol>
-<p>
-Instructors and course assistants are never marked as dropped. User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the instructor gradebook.</p>
 
-<p>Once a student is added to the roster for a course, then that course becomes visible to the student when they visit the Autolab site. A student can be enrolled in an arbitrary number of Autolab courses. </p>
+Instructors and course assistants are never marked as dropped. User accounts are never deleted. Students marked as dropped can still see their work, but cannot submit new work and do not appear on the instructor gradebook.
 
-</p>
- 
-<p>
+Once a student is added to the roster for a course, then that course becomes visible to the student when they visit the Autolab site. A student can be enrolled in an arbitrary number of Autolab courses.
+
 <b>Assessments (labs).</b> An <i>assessment</i> (<i>lab</i>) 
 is broadly defined as a submission set; it is anything that
 your students make submissions (handins) for. This could be a programming assignment, a
 typed homework, or even an in-class exam. You can create labs from scratch, or reuse them from previous semesters.
 See the companion [[Guide for Lab Authors]] for info on writing and installing labs. </p>
 
-<p><b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".</p>
+<b>Assessment categories.</b> You can tag each assessment with an arbitrary user-defined <i>category</i>, e.g., "Lab", "Exam", "Homework".
 
-<p>
-<b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.</p>
+
+<b>Autograding and scoreboards.</b> Labs can be <i>autograded</i> or not, at your disrcretion. When a student submits to an autograded lab, Autolab runs an <i>autograder</i> program that assigns scores to one or more problems associated with the lab. Autograded labs can have an optional <i>scoreboard</i> that shows (anonymized) results in real-time. See the companion [[Guide for Lab Authors]] for details on writing autograded labs with scoreboards.
 
 <p>
 <b>Important dates.</b> A lab has a <i>start date</i>, <i>due date</i>, <i>end date</i> and <i>grading deadline</i>. The link to a lab becomes visible to students after the start date (it's always visible to instructors). Students can submit until the due date without penalty or consuming grace days. Submission is turned off after the end date. Grades are included in the gradebook's category and course averages only after the grading deadline.</p>

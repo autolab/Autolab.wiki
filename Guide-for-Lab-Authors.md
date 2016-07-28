@@ -18,7 +18,6 @@ The JSON autoresult is a "scores" hash that assigns a numerical score to one or 
 </pre>
 assigns 10 points to "Prob1" and 5 points to "Prob2" for this submission. The names of the problems must exactly match the names of the problems for this lab on the Autolab web site. Not all problems need to be autograded. For example, there might be a problem for this assessment called "Style" that you grade manually after the due date. 
 
-<p>
 If you used the Autolab web site to configure a scoreboard for this lab with three columns called "Prob1", "Prob2", and "Total", then the autoresult might be: 
 <pre>
 {"scores": {"Prob1": 10, "Prob2": 5}, "scoreboard": [10, 5, 15]}
@@ -45,18 +44,17 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 
 <li>You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
 
-<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., mm.c, handin.tar).
+<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., `mm.c`, `handin.tar`).
 </ul>
 
 <b>Step 3: Add the required autograding files.</b>
 <p>
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>
-<li> autograde-Makefile: runs the autograder on a student submission.
-<li> autograde.tar: contains all of the files (except for the student handin file) that are needed for autograding. 
+<li> `autograde-Makefile`: runs the autograder on a student submission.
+<li> `autograde.tar`: contains all of the files (except for the student handin file) that are needed for autograding. 
 </ul>
 
-<p>
 Each time a student submits their work or an instructor requests a regrade, Autolab 
 <ol>
 <li> copies the student handin file, along with the two autograding files, to an <i>autograding instance</i>, 
@@ -75,7 +73,6 @@ If you've created a lab for a course in a previous semester and have access to t
 <li> visiting the "Install Assessment" page and selecting "Option 2: Import an existing assessment from the file system." Autolab will give you a list of all of the directories that appear to be uninstalled labs, from which you can select your particular lab. 
 </ol>
 
-<p>
 If you don't have access to the lab directory, another option is to import a lab from a tarball that was created by running "Export assessment" in an instance of a lab from a previous semester. Visit the "Install Assessment" page and select "Option 3: Import an existing assessment from tarball." This will upload the tarball, create a new lab directory by expanding the tarball, and then import the directory.
 
 <h2>Example Autograded Lab</h2>

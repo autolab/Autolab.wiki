@@ -76,6 +76,9 @@ If you've created a lab for a course in a previous semester and have access to t
 If you don't have access to the lab directory, another option is to import a lab from a tarball that was created by running "Export assessment" in an instance of a lab from a previous semester. Visit the "Install Assessment" page and select "Option 3: Import an existing assessment from tarball." This will upload the tarball, create a new lab directory by expanding the tarball, and then import the directory.
 
 <h2>Example: Hello Lab</h2>
+
+Coming soon.
+
 <h2>Example: Malloc Lab</h2>
 The <i>Malloc Lab</i> was developed for the CMU course "15-213: Introduction to Computer Systems." In this lab, students are asked to design and implement their own storage allocator. They submit a source file whose base name is `mm.c` and which contains implementations of the `malloc` and `free` functions. The autograder, which is a C program called `mdriver`, performs a trace-driven emulation of the functions in `mm.c` to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. 
 <h4>Lab directory structure</h4>

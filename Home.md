@@ -2,7 +2,7 @@
 
 Welcome to the Autolab wiki!
 
-Autolab is a course management service at CMU that enables instructors to offer
+Autolab is a course management service developed at CMU that enables instructors to offer
 programming labs to their students over the Internet. The two key ideas in
 Autolab are __autograding__, that is, programs evaluating other programs, and
 __scoreboards__.
@@ -16,7 +16,7 @@ checking, partners, and bulk emails.
 ## Autograding
 
 Each time a student submits their work, the system autogrades it on a secure
-Linux virtual machine, and stores the results in a gradebook. Autograders and
+Linux instance, and stores the results in a gradebook. Autograders and
 the programs they evaluate can be written in any language and use any software
 packages. The model for a traditional programming class is that students work on
 their code, hand it in once, and then get feedback a week or two later, at which
@@ -47,17 +47,6 @@ credit. In our experience, everyone wins.
 - [Dave O'Hallaron](https://github.com/droh)
   - Faculty lead
 
-
-### Former Developers
-
-- [Tom Abraham](https://github.com/tomabuct)
-  - Lead Developer
-- [Ilter Canberk](https://github.com/icanberk/)
-  - Lead Developer
-- [Jimmy Zong](https://github.com/ymzong)
-- [Yashas Kumar](https://github.com/yrkumar)
- 
-## Where to?
 
 Check the sidebar at the right to get started learning about Autolab. Some of
 the links aren't filled in yet. We're working on bolstering our documentation,

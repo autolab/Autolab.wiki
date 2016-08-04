@@ -10,7 +10,7 @@ __scoreboards__.
 Autolab also provides other services that instructors expect in a course
 management system, including gradebooks, rosters, handins/handouts, lab
 writeups, code annotation, manual grading, late penalties, grace days, cheat
-checking, meetings, partners, and bulk emails.
+checking, partners, and bulk emails.
 
 
 ## Autograding
@@ -40,27 +40,23 @@ credit. In our experience, everyone wins.
 
 - [Aatish Nayak](https://github.com/nayak16)
   - Project Lead
-- [Ilter Canberk](https://github.com/icanberk/)
-  - Head Developer
-- [Jimmy Zong](https://github.com/ymzong)
-  - Front-end lead
-- [Yashas Kumar](https://github.com/yrkumar)
-  - Back-End Developer
-- [Billy Zhu](https://github.com/zyx-billy)
-  - Front-End Developer
 - [Rameez Remsudeen](https://github.com/remzr7)
   - Front-End Developer
 - [Devansh Kukreja](https://github.com/devanshk)
   - Front-End Developer
-- [Dave O'Halleron](https://github.com/droh)
+- [Dave O'Hallaron](https://github.com/droh)
   - Faculty lead
 
 
 ### Former Developers
 
 - [Tom Abraham](https://github.com/tomabuct)
-
-
+  - Lead Developer
+- [Ilter Canberk](https://github.com/icanberk/)
+  - Lead Developer
+- [Jimmy Zong](https://github.com/ymzong)
+- [Yashas Kumar](https://github.com/yrkumar)
+ 
 ## Where to?
 
 Check the sidebar at the right to get started learning about Autolab. Some of

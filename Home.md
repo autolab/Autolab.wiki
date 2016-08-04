@@ -1,8 +1,6 @@
 ![Autolab logo](https://raw.githubusercontent.com/autolab/Autolab/master/public/images/autolab_logo.png)
 
-Welcome to the Autolab wiki!
-
-Autolab is a course management service developed at CMU that enables instructors to offer
+[Autolab](http://www.autolabproject.com)  is a course management service developed at CMU that enables instructors to offer
 programming labs to their students over the Internet. The two key ideas in
 Autolab are __autograding__, that is, programs evaluating other programs, and
 __scoreboards__.
@@ -51,5 +49,7 @@ credit. In our experience, everyone wins.
 Check the sidebar at the right to get started learning about Autolab. Some of
 the links aren't filled in yet. We're working on bolstering our documentation,
 so hang in there! If you need help in the mean time, we're always checking
-GitHub for issues, and we read mail at autolab-dev@andrew.cmu.edu
+GitHub for issues, and we read mail at autolab-dev@andrew.cmu.edu. 
+
+You can learn more about Autolab by visiting the [Autolab project page](http://www.autolabproject.com).
 

@@ -42,6 +42,8 @@ credit. In our experience, everyone wins.
   - Front-End Developer
 - [Devansh Kukreja](https://github.com/devanshk)
   - Front-End Developer
+- [Miao Ren](https://github.com/coradoxrm)
+  - Docker deployment
 - [Dave O'Hallaron](https://github.com/droh)
   - Faculty lead
 

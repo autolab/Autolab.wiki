@@ -30,7 +30,7 @@ One of the nice properties of Autolab autograders is that they can be written an
 <h2>Installing Autograded Labs</h2>
 After you've written and tested the autograder, you then use the Autolab web site to create the autograded lab. Autolab supports creating new labs from scratch, or reusing labs from previous semesters. We'll describe each of these in turn.
 
-<h4>Creating an Autograded Lab from Scratch</h4>
+<h4>1. Creating an Autograded Lab from Scratch</h4>
 
 <b>Step 1: Create the new lab.</b> 
 

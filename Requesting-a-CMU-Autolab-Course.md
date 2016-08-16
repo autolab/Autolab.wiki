@@ -1,7 +1,7 @@
 Here's how to get started with your CMU Autolab course:
 
 <b>Step 1: Request your Autolab course.</b>  Send mail to `autolab-help@andrew.cmu.edu`.  
-Please include course number, course name, semester, your Andrew ID, and the Andrew IDs of other instructors or TAs (optional, since you can add them later yourself). If you need special software installed on your autograding images, please include that in your email as well. 
+Please include course number, course name, semester, your Andrew ID, and the Andrew IDs of other instructors or TAs (optional, since you can add them later yourself). If you need special software (different from the CMU Andrew machines) installed on your autograding images, please include that in your email as well. 
 
 <b>Step 2: Wait for email response.</b> The facilities staff will create an Autolab-enabled course directory in AFS, e.g., `/afs/cs/academic/class/15213-f16/autolab`, add your course to Autolab, and send you a confirmation email.</p>
 

@@ -38,7 +38,9 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 
 <b>Step 2: Configure the lab for autograding.</b>
 <ul>
-<li>Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image for Ubuntu that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
+<li>Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
+
+[<b>CMU Only</b>]: The default autograding image at CMU is called "rhel.img" and is a copy of the CMU Andrew machines. If you need custom software installed, please send mail to autolab-help@andrew.cmu.edu.
 
 <li>If you want a scoreboard, you should select "Add Scoreboard," which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
 

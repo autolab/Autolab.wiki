@@ -266,6 +266,8 @@ Success: ./hello runs with an exit status of 0
 {"scores": {"Correctness": 100}}
 ```
 
+Notice that the autograder expects the `hello` lab on the Autolab front-end to have defined a problem called "Correctness" with a maximum value of 100 points. If you forget to define the problems listed in the JSON autoresult, scores will still be logged, but they won't be posted to the database. 
+
 ### Required Autograding Files
 Autolab requires two *autograding files* called `autograde.tar`, which contains all of the code required by the autograder, and `autograde-Makefile`, which runs the autograder on the autograding image when each submission is graded.
 

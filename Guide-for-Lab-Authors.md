@@ -5,13 +5,13 @@
 <a href='#example-hello-lab'>Example: Hello Lab</a><br>
 <a href='#example-malloc-lab'>Example: Malloc Lab</a><br>
 
-<h2>Overview</h2>
+## Overview<
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
 
-<h2>Writing Autograders</h2>
+## Writing Autograders
 
-An <i>autograder</i> is a program that takes a student's work as input, and generates some quantitative evaluation of that work as output. The student's work consists of one or more source files written in an arbitrary programming language. 
-The autograder processes these files and generates arbitrary text lines on stdout. The last text line on stdout must be a JSON string, called an <i>autoresult</i>, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
+An _autograder_ is a program that takes a student's work as input, and generates some quantitative evaluation of that work as output. The student's work consists of one or more source files written in an arbitrary programming language. 
+The autograder processes these files and generates arbitrary text lines on stdout. The last text line on stdout must be a JSON string, called an __autoresult__, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
 
 The JSON autoresult is a "scores" hash that assigns a numerical score to one or more problems, and an optional "scoreboard" array that provides the scoreboard entries for this submission. For example, 
 <pre>

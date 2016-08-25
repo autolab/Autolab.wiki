@@ -95,7 +95,7 @@ any penalties are applied. You can override the default raw score calculation. S
 
 <li><i>Category averages:</i> This is the average for a particular student over all
 assessments in a specific instructor-defined category such as "Labs, or "Exams".
-By default the category average is the arithmetic mean of all assessment total scores, but it can be overwritten.
+By default the category average is the arithmetic mean of all assessment total scores, but it can be overwridden.
 See below.</li>
 
 <li><i>Course Average:</i> By default, the course average is average of all category averages, but can be overidden.

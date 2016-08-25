@@ -5,7 +5,7 @@
 <a href='#example-hello-lab'>Example: Hello Lab</a><br>
 <a href='#example-malloc-lab'>Example: Malloc Lab</a><br>
 
-## Overview<
+## Overview
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
 
 ## Writing Autograders

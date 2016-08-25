@@ -163,7 +163,7 @@ Filenames are disambiguated by appending `-handout`, which is stripped when they
 The [hello/src/](https://github.com/autolab/Autolab/tree/master/examples/hello/src) directory 
 contains *all* of the code files for the Hello Lab, including the files that are handed out to students:
 
-hello/src/README](https://github.com/autolab/Autolab/tree/master/examples/hello/src/README):
+[hello/src/README](https://github.com/autolab/Autolab/tree/master/examples/hello/src/README):
 ```
 # Autograder and solution files
 Makefile                Makefile and ...

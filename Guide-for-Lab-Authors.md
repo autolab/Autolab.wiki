@@ -75,7 +75,7 @@ If you don't have access to the lab directory, another option is to import a lab
 
 ## Example: Hello Lab
 
-[hello lab](tree/master/examples/hello)
+[hello lab](https://github.com/autolab/Autolab/tree/master/examples/hello)
 
 
 ## Example: Malloc Lab

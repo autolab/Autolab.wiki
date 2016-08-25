@@ -200,7 +200,7 @@ Makefile        Compiles hello.c
 driver.sh       Autolab autograder
 hello.c         Empty C file that you will edit
 ```
-[hello/hello-handout/Makefile](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/Makefile) contains that builds the student binary:
+[hello/hello-handout/Makefile](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/Makefile) contains the rules that compile the student source code:
 ```
 # Student makefile for the Hello Lab
 all: 
@@ -208,6 +208,11 @@ all:
 
 clean:
 	rm -rf *~ hello
+```
+To compile and run their code, students type:
+```
+linux> make clean; make
+linux> ./hello
 ```
 
 ### Autograder

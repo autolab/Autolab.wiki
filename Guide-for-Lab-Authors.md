@@ -35,15 +35,15 @@ After you've written and tested the autograder, you then use the Autolab web sit
 
 #### Step 1: Create the new lab.
 
-Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For assessment `foo`,  this will create a <i>lab directory</i> in the Autolab file hierarchy called `courses/<coursename>/foo`. This initial directory contains a couple of config files and a directory called `foo/handin` that will contain all of the student handin files. In general, you should never modify any of these. 
+Create a new lab by clicking the "Install Assessment" button and choosing "Option 1: Create a New Assessment from Scratch." For course `<course>` and lab `<lab>`,  this will create a <i>lab directory</i> in the Autolab file hierarchy called `courses/<course>/<lab>`. This initial directory contains a couple of config files and a directory called `<lab>/handin` that will contain all of the student handin files. In general, you should never modify any of these. 
 
-**[CMU Only]**: For course `bar` and lab `foo`, the lab directory is called `/afs/cs/academic/class/bar/autolab/foo`. For example: `/afs/cs/academic/class/15213-f16/autolab/foo`. All lab-related files must go in this directory.
+**[CMU Only]**: At CMU, the lab directory is called `/afs/cs/academic/class/<course>/autolab/<lab>`. For example: `/afs/cs/academic/class/15213-f16/autolab/foo`. All lab-related files must go in this `autolab` directory to avoid permissions issues.
 
 #### Step 2: Configure the lab for autograding.
 
-* Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. The default image is a standard Ubuntu image called `autograding_image`. If your class needs different software, then you or your facilities staff will need to update the default image or create a new one. 
+* Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. The default image distributed with Autolab is an Ubuntu image called `autograding_image`. If your class needs different software, then you or your facilities staff will need to update the default image or create a new one. 
 
-     **[CMU Only]**: The default autograding image at CMU is called `rhel.img` and is a copy of the CMU Andrew machines. If you need custom software installed, please send mail to autolab-help@andrew.cmu.edu.
+     **[CMU Only]**: The default autograding image at CMU is called `rhel.img` and is a copy of the software on the CMU Andrew machines (`linux.andrew.cmu.edu`). If you need custom software installed, please send mail to autolab-help@andrew.cmu.edu.
 * If you want a scoreboard, you should select "Add Scoreboard," which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
 * You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
 * Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the *base name* for the student submission files (e.g., `mm.c`, `handin.tar`).

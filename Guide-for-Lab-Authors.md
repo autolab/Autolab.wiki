@@ -180,7 +180,7 @@ hello.c-handout         Blank hello.c file handed out to students
 ```
 ### Handout Directory
 The [hello/hello-handout/](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/) directory
-contains the files that the students will use to work on the lab:
+contains the files that the students will use to work on the lab. It contains no hard state, and is populated entirely with files from `hello/src`:
 
 [hello/hello-handout/README](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/README):
 ```

@@ -108,7 +108,9 @@ hello.rb   Config file
 hello.yml  Database properties that persist from semester to semester
 log.txt    Log of autograded submissions
 ```
-The key idea with this directory structure is to place *all* code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`hello-handout.tar` in this example). The main makefile creates `hello-handout` by copying files from `src`, and then tars it up:
+The key idea with this directory structure is to place *all* code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`hello-handout.tar` in this example). 
+
+The main makefile creates `hello-handout` by copying files from `src`, and then tars it up:
 
 [hello/Makefile](https://github.com/autolab/Autolab/tree/master/examples/hello/Makefile):
 ```

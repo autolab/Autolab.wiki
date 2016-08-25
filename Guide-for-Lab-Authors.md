@@ -160,6 +160,8 @@ cleanallfiles:
 ```
 Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/hello.c` is the instructor's solution file, and `src/hello.c-handout` is the starter code that is given to the students in `hello-handout/hello.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `hello-handout/README`.
 
+To build the lab, type `make clean; make`. You can do this as often as you like while the lab is live with no adverse effects. However, be careful to never type `make cleanallfiles` while the lab is live; this should only be done before the lab goes live; never during or after.
+
 ### Source Directory
 
 The [hello/src/](https://github.com/autolab/Autolab/tree/master/examples/hello/src) directory 

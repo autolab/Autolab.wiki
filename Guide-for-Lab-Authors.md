@@ -75,7 +75,9 @@ If you don't have access to the lab directory, another option is to import a lab
 
 ## Example: Hello Lab
 
-[hello lab](https://github.com/autolab/Autolab/tree/master/examples/hello)
+In this section we'll look at the simplest possible autograded we could imagine, called, appropriately enough, the
+[Hello Lab](https://github.com/autolab/Autolab/tree/master/examples/hello). We've also included a 
+[hello tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar) that you can download and use.
 
 
 ## Example: Malloc Lab

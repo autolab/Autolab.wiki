@@ -11,7 +11,7 @@ This guide explains how to create autograded programming assignments (labs) for 
 ## Writing Autograders
 
 An _autograder_ is a program that takes a student's work as input, and generates some quantitative evaluation of that work as output. The student's work consists of one or more source files written in an arbitrary programming language. 
-The autograder processes these files and generates arbitrary text lines on stdout. The last text line on stdout must be a JSON string, called an __autoresult__, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
+The autograder processes these files and generates arbitrary text lines on stdout. The last text line on stdout must be a JSON string, called an _autoresult_, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
 
 The JSON autoresult is a "scores" hash that assigns a numerical score to one or more problems, and an optional "scoreboard" array that provides the scoreboard entries for this submission. For example, 
 
@@ -20,9 +20,9 @@ The JSON autoresult is a "scores" hash that assigns a numerical score to one or 
 assigns 10 points to "Prob1" and 5 points to "Prob2" for this submission. The names of the problems must exactly match the names of the problems for this lab on the Autolab web site. Not all problems need to be autograded. For example, there might be a problem for this assessment called "Style" that you grade manually after the due date. 
 
 If you used the Autolab web site to configure a scoreboard for this lab with three columns called "Prob1", "Prob2", and "Total", then the autoresult might be: 
-<pre>
-{"scores": {"Prob1": 10, "Prob2": 5}, "scoreboard": [10, 5, 15]}
-</pre>
+
+    {"scores": {"Prob1": 10, "Prob2": 5}, "scoreboard": [10, 5, 15]}
+
 By convention, an autograder accepts an optional `-A` command line argument that tells it to emit the JSON autoresult. So if you run the autograder outside of the context of Autolab, you can suppress the autoresult line by calling the autograder without the `-A` argument.
 
 One of the nice properties of Autolab autograders is that they can be written and tested offline, without requiring any interaction with Autolab. Writing autograders is not easy, but the fact that they can be developed offline allows you to develop and test them in your own familiar computing environment. 

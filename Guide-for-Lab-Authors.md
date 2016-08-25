@@ -14,9 +14,9 @@ An _autograder_ is a program that takes a student's work as input, and generates
 The autograder processes these files and generates arbitrary text lines on stdout. The last text line on stdout must be a JSON string, called an __autoresult__, that assigns an autograded score to one or more problems, and optionally, generates the scoreboard entries for this submission.
 
 The JSON autoresult is a "scores" hash that assigns a numerical score to one or more problems, and an optional "scoreboard" array that provides the scoreboard entries for this submission. For example, 
-<pre>
-{"scores": {"Prob1": 10, "Prob2": 5}}
-</pre>
+
+    {"scores": {"Prob1": 10, "Prob2": 5}}
+
 assigns 10 points to "Prob1" and 5 points to "Prob2" for this submission. The names of the problems must exactly match the names of the problems for this lab on the Autolab web site. Not all problems need to be autograded. For example, there might be a problem for this assessment called "Style" that you grade manually after the due date. 
 
 If you used the Autolab web site to configure a scoreboard for this lab with three columns called "Prob1", "Prob2", and "Total", then the autoresult might be: 

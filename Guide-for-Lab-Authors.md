@@ -75,10 +75,11 @@ If you don't have access to the lab directory, another option is to import a lab
 
 ## Example: Hello Lab
 
-In this section we'll look at the simplest possible autograded we could imagine, called, appropriately enough, the
-[Hello Lab](https://github.com/autolab/Autolab/tree/master/examples/hello). We've also included a 
-[hello tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar) that you can download and use.
+In this section we'll look at the simplest possible autograded lab we could imagine, called, appropriately enough, the
+[Hello Lab](https://github.com/autolab/Autolab/tree/master/examples/hello)
+([tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar)). 
 
+In the Hello Lab, students are asked to write a version of the K&R "hello, world" program, called `hello.c`. The autograder simplest checks that the submitted `hello.c` compiles and runs with an exit status of zero. If so, submission gets 100 points. Otherwise it gets 0 points. 
 
 ## Example: Malloc Lab
 The *Malloc Lab* was developed for the CMU course "15-213: Introduction to Computer Systems." In this lab, students are asked to design and implement their own storage allocator. They submit a source file whose base name is `mm.c` and which contains implementations of the `malloc` and `free` functions. The autograder, which is a C program called `mdriver`, performs a trace-driven emulation of the functions in `mm.c` to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. 

@@ -39,20 +39,20 @@ Create a new lab by clicking the "Install Assessment" button and choosing "Optio
 **[CMU Only]**: For course `bar` and lab `foo`, the lab directory is called `/afs/cs/academic/class/bar/autolab/foo`. For example: `/afs/cs/academic/class/15213-f16/autolab/foo`. All lab-related files must go in this directory.
 
 #### Step 2: Configure the lab for autograding.
-<ul>
-<li>Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
 
-<p>
-[<b>CMU Only</b>]: The default autograding image at CMU is called "rhel.img" and is a copy of the CMU Andrew machines. If you need custom software installed, please send mail to autolab-help@andrew.cmu.edu.
++Using the "Edit Assessment" page, turn on autograding for this lab by selecting "Add Autograder." You will be asked for the name of the image to be used for autograding this lab. Depending on how Autolab was installed, this will be either a Docker image (default) or an AWS image. Autolab is distributed with a default Docker image that contains many commonly used packages. If your class needs different software, then you will need to update the default image or create a new one. 
 
-<li>If you want a scoreboard, you should select "Add Scoreboard," which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
 
-<li>You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
+    **[CMU Only]: The default autograding image at CMU is called "rhel.img" and is a copy of the CMU Andrew machines. If you need custom software installed, please send mail to autolab-help@andrew.cmu.edu.
 
-<li>Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., `mm.c`, `handin.tar`).
-</ul>
++If you want a scoreboard, you should select "Add Scoreboard," which will allow you to specify the number of columns and their names. The "Add Scoreboard" page contains a tutorial on how to do this. 
 
-<b>Step 3: Add the required autograding files.</b>
++You'll also need to define the names and point values for all the problems in this lab, including the autograded ones. 
+
++Each student submission is a single file, either a text source file or an archive file containing multiple files and directories. You'll need to specify the <i>base name</i> for the student submission files (e.g., `mm.c`, `handin.tar`).
+
+
+####Step 3: Add the required autograding files.
 
 For an autograded lab, Autolab expects the following two <i>autograding files</i> in the lab directory: 
 <ul>

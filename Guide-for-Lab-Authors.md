@@ -84,7 +84,8 @@ In this lab, students are asked to write a version of the K&R "hello, world" pro
 ### Directory structure
 Autolab expects to find the `autograde-Makefile`and `autograde.tar` files in the lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend a directory structure with the following form:
 
-```# Basic files created by the lab author
+```
+# Basic files created by the lab author
 Makefile                Builds the lab from src/
 README                  
 autograde-Makefile      Makefile that runs the autograder 

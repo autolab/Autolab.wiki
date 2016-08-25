@@ -5,7 +5,6 @@
 <a href='#writing-autograders'>Writing Autograders</a><br>
 <a href='#installing-autograded-labs'>Installing Autograded Labs</a><br>
 <a href='#example-hello-lab'>Example: Hello Lab</a><br>
-<a href='#example-malloc-lab'>Example: Malloc Lab</a><br>
 
 ## Overview
 This guide explains how to create autograded programming assignments (labs) for the Autolab system. 
@@ -157,209 +156,155 @@ cleanallfiles:
 	rm -f log.txt
 	rm -rf handin/*
 ```
+Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/hello.c` is the instructor's solution file, and `src/hello.c-handout` is the starter code that is given to the students in `hello-handout/hello.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `hello-handout/README`.
 
+### Source directory
 
-## Example: Malloc Lab
-The *Malloc Lab* was developed for the CMU course "15-213: Introduction to Computer Systems." In this lab, students are asked to design and implement their own storage allocator. They submit a source file whose base name is `mm.c` and which contains implementations of the `malloc` and `free` functions. The autograder, which is a C program called `mdriver`, performs a trace-driven emulation of the functions in `mm.c` to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. 
-<h4>Lab directory structure</h4>
+The [hello/src/](https://github.com/autolab/Autolab/tree/master/examples/hello/src) directory 
+contains *all* of the code files for the Hello Lab, including the files that are handed out to students:
 
-Autolab expects to find the `autograde-Makefile`and `autograde.tar` files in the lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend a directory structure along the following lines:
-<pre>
-Makefile                Main lab makefile and README
-README            
-autograde-Makefile      Autograding makefile
-autograde.tar           All of the files needed for autograding (except the student's submission)
-handin/                 Student handins (created and managed by Autolab)
-log.txt                 Log of autograded submissions (created by Autolab)
-malloclab-handout/      Starter code downloaded by students. Created 
-malloclab-handout.tar       by the main lab makefile from files in src/.
-malloclab.rb            Config files (created by Autolab, don't touch)
-malloclab.yml           
-src/                    Contains all source code for the lab
-test-autograder/        Directory for testing the autograder 
-writeup/                Lab writeup downloaded by students
-</pre>
+hello/src/README](https://github.com/autolab/Autolab/tree/master/examples/hello/src/README):
+```
+# Autograder and solution files
+Makefile                Makefile and ...
+README                  ... README for this directory
+driver.sh*              Autograder
+hello.c                 Solution hello.c file
 
-The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`:
-<pre>
-#                                                                                                       
-# Makefile to manage the CS:APP Malloc Lab.                                                             
-#                                                                                                       
+# Files that are handed out to students
+Makefile-handout        Makefile and ...
+README-handout          ... README handed out to students
+hello.c-handout         Blank hello.c file handed out to students
+```
+### Handout directory
+The [hello/hello-handout/](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/) directory
+contains the files that the students will use to work on the lab:
 
-#                                                                                                       
-# INSTRUCTOR: No need to ever change anything below here                                                
-#                                                                                                       
+[hello/hello-handout/README](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/README):
+```
+For this lab, you should write a tiny C program, called "hello.c",
+that prints "hello, world" to stdout and then indicates success by
+exiting with a status of zero.
 
-# Writeup files and tar files will use this name.                                                       
-LAB = $(notdir $(PWD))
+To test your work: 
+linux> make clean; make; ./hello
 
-all: driver-code lab-writeup handout handout-tarfile
+To run the same autograder that Autolab will use when you submit:
+linux> ./driver.sh
 
-driver-code:
-        ##########################                                                                      
-        # Build the driver program                                                                      
-        ##########################                                                                      
-        (cd src; make clean; make LAB=$(LAB))
-
-lab-writeup:
-        ########################                                                                        
-        # Format the Lab writeup                                                                        
-        ########################                                                                        
-        (cd writeup; make)
-
-handout: driver-code lab-writeup
-        #############################
-        # Build the handout directory
-        #############################
-        (rm -rf $(LAB)-handout; mkdir $(LAB)-handout)
-        cp -p src/{mdriver.c,memlib.c} $(LAB)-handout
-        cp -p src/{config.h,memlib.h,mm.h} $(LAB)-handout
-        cp -p src/{clock.c,fcyc.c,fsecs.c,ftimer.c} $(LAB)-handout
-        cp -p src/{clock.h,fcyc.h,fsecs.h,ftimer.h} $(LAB)-handout
-        cp -p src/Makefile-handout $(LAB)-handout/Makefile
-        cp -p src/README-handout $(LAB)-handout/README
-        cp -p src/mm-naive.c $(LAB)-handout/mm-naive.c
-        cp -p src/mm-textbook.c $(LAB)-handout/mm-textbook.c
-        cp -p src/mm-handout.c $(LAB)-handout/mm.c
-        cp -p src/contracts.h $(LAB)-handout
-        mkdir $(LAB)-handout/traces
-        cp -p src/traces/*.rep $(LAB)-handout/traces
-        rm $(LAB)-handout/traces/secret*.rep
-        rm $(LAB)-handout/traces/seglist*.rep
-        cp -p src/traces/seglist.rep $(LAB)-handout/traces/
-
-handout-tarfile: handout
-        ########################################                                                        
-        # Build tarfile of the handout directory                                                        
-        ########################################                                                        
-        tar cvf $(LAB)-handout.tar $(LAB)-handout
-        cp -p $(LAB)-handout.tar autograde.tar
+Files:
+README          This file
+Makefile        Compiles hello.c
+driver.sh       Autolab autograder
+hello.c         Empty C file that you will edit
+```
+[hello/hello-handout/Makefile](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/Makefile) contains that builds the student binary:
+```
+# Student makefile for the Hello Lab
+all: 
+	gcc hello.c -o hello
 
 clean:
-        #####################################                                                           
-        # Clean the entire lab directory tree                                                           
-        #####################################                                                           
-        rm -f *~ *.tar
-        (cd src; make clean)
-        (cd writeup; make clean)
-        rm -rf $(LAB)-handout
-        rm -f autograde.tar
+	rm -rf *~ hello
+```
 
-#                                                                                                       
-# CAREFULL!!! This will delete all student records in the logfile and                                   
-# in the handin directory. Don't run this once the lab has started.                                     
-# Use it to clean the directory when you are starting a new version                                     
-# of the lab from scratch, or when you are debugging the lab prior                                      
-# to releasing it to the students.                                                                      
-#                                                                                                       
-cleanallfiles:
-        #############################                                                                   
-        # Reset the lab from scratch.                                                                   
-        #############################                                                                   
-        make clean
-        rm -f log.txt
-        rm -rf handin/*
-</pre>
+### Hello Lab autograder
 
-Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/mm.c` is the instructor's solution file, and `src/mm.c-handout` is the starter code that is given to the students in `malloclab-handout/mm.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `malloclab-handout/README`.
+The autograder for the Hello Lab is a trivially simple bash script called `driver.sh` that compiles and runs `hello.c` and verifies that it returns with an exit status of zero:
 
-<h4>Handout directory</h4>
-Here are the files in the handout directory `malloclab-handout`:
-<pre>
-Makefile  clock.h      fcyc.c	fsecs.h   mdriver.c  mm-naive.c     mm.h
-README	  config.h     fcyc.h	ftimer.c  memlib.c   mm-textbook.c  traces/
-clock.c   contracts.h  fsecs.c	ftimer.h  memlib.h   mm.c
-</pre>
-The `Makefile` contains the rules for building the autograder:
-<pre>
-# Makefile for the malloc lab driver
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -O3 -g -DDRIVER -std=gnu99 -Wno-unused-function -Wno-unused-parameter
+[hello/src/driver.sh](https://github.com/autolab/Autolab/tree/master/examples/hello/src/driver.sh) 
+```bash
+#!/bin/bash
 
-OBJS = mdriver.o mm.o memlib.o fsecs.o fcyc.o clock.o ftimer.o 
+# driver.sh - The simplest autograder we could think of. It checks
+#   that students can write a C program that compiles, and then
+#   executes with an exit status of zero.
+#   Usage: ./driver.sh
 
-all: mdriver
+# Compile the code
+echo "Compiling hello.c"
+(make clean; make)
+status=$?
+if [ ${status} -ne 0 ]; then
+    echo "Failure: Unable to compile hello.c (return status = ${status})"
+    echo "{\"scores\": {\"Correctness\": 0}}"
+    exit
+fi
 
-mdriver: $(OBJS)
-	$(CC) $(CFLAGS) -o mdriver $(OBJS)
+# Run the code
+echo "Running ./hello"
+./hello
+status=$?
+if [ ${status} -eq 0 ]; then
+    echo "Success: ./hello runs with an exit status of 0"
+    echo "{\"scores\": {\"Correctness\": 100}}"
+else
+    echo "Failure: ./hello fails or returns nonzero exit status of ${status}"
+    echo "{\"scores\": {\"Correctness\": 0}}"
+fi
 
-mdriver.o: mdriver.c fsecs.h fcyc.h clock.h memlib.h config.h mm.h
-memlib.o: memlib.c memlib.h
-mm.o: mm.c mm.h memlib.h
-fsecs.o: fsecs.c fsecs.h config.h
-fcyc.o: fcyc.c fcyc.h
-ftimer.o: ftimer.c ftimer.h config.h
-clock.o: clock.c clock.h
+exit
+```
 
-clean:
-	rm -f *~ *.o mdriver
-</pre>
+For example:
 
-To compile the autograder:
-<pre>
-linux> make clean
-rm -f *~ *.o mdriver
-bash:makoshark> make
-gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mdriver.o mdriver.c
-gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable   -c -o mm.o mm.c
+```
+linux> ./driver.sh
+Compiling hello.c
+rm -rf *~ hello
+gcc hello.c -o hello
+Running ./hello
+Hello, world
+Success: ./hello runs with an exit status of 0
+{"scores": {"Correctness": 100}}
+```
 
-[... some lines elided]
+### Autograding files required by Autolab
+Autolab requires two *autograding files* called `autograde.tar`, which contains all of the code required by the autograder, and `autograde-Makefile`, which runs the autograder on the autograding image when each submission is graded.
 
-gcc -Wall -Wextra -Werror -O3 -g -std=gnu99 -DDRIVER -Wno-unused-function -Wno-unused-parameter -Wno-unused-but-set-variable -o mdriver mdriver.o mm.o memlib.o fsecs.o fcyc.o clock.o ftimer.o 
-linux>
-</pre>
-
-To run the autograder:
-<pre>
-linux> ./mdriver -A
-Using default tracefiles in ./traces/
-Measuring performance with a cycle counter.
-Processor clock rate ~= 2261.0 MHz
-
-Results for mm malloc:
-  valid  util   ops    secs     Kops  trace
-   yes    87%  100000  0.005182 19296 ./traces/alaska.rep
- * yes    99%    4805  0.000326 14757 ./traces/amptjp.rep
- * yes    88%    4162  0.000232 17923 ./traces/bash.rep
-
-[...some lines elided]
-
- p yes     --    6495  0.000662  9809 ./traces/seglist.rep
-   yes    99%      12  0.000002  6138 ./traces/short2.rep
-18 17     92%  153836  0.009039 17019
-
-Perf index = 61 (util) & 39 (thru) = 100/100
-{"scores": {"Autograded Score": 100}, "scoreboard": [100, 100, 17019, 92]}
-</pre>
-
-<h4>Autograding files</h4>
-
-For this particular example, `autograde.tar` is simply a copy of the `malloclab-handout.tar` file that is handed out to students. 
-
-Here is the corresponding `autograde-Makefile`:
-<pre>
+For the Hello Lab, `autograde.tar` is simply a copy of the `hello-handout.tar` file that is handed out to students. And here is the corresponding 
+[hello/autograde-makefile](https://github.com/autolab/Autolab/tree/master/examples/hello/autograde-Makefile):
+```
 all:
-	tar -mxf autograde.tar
-	cp mm.c malloclab-handout
-	cd malloclab-handout; make; ./mdriver -Al
+	tar xvf autograde.tar
+	cp hello.c hello-handout
+	(cd hello-handout; ./driver.sh)
 
 clean:
-	rm -rf malloclab-handout
-</pre>
-The makefile expands `autograde.tar` into `malloclab-handout`, copies `mm.c` into `malloclab-handout`, changes directory to `malloclab-handout`, builds the autograder, and then runs it. 
+	rm -rf *~ hello-handout
+```
+The makefile expands `autograde.tar` into `hello-handout`, copies `hello.c` (the submission file) into `hello-handout`, changes directory to `hello-handout`, builds the autograder, and then runs it. 
 
-<h4>Test directory</h4>
+### Test directory
+
 For our labs, we like to setup a test directory (called `test-autograder` in this example), that allows us to test our `autograde-Makefile` and `autograde-tar` files by simulating Autolab's behavior on the autograding instance. The `test-autograder` directory has the following form:
-<pre>
-linux> ls -l
-total 26
-lrwxr-xr-x 1 158399611 users    21 Apr 21  2015 Makefile -> ../autograde-Makefile
--rw-rw-r-- 1 158399611 users    57 Apr 22  2015 README
-lrwxr-xr-x 1 158399611 users    16 Apr 21  2015 autograde.tar -> ../autograde.tar
--rw-rw-r-- 1 158399611 users 23346 Dec  7  2015 mm.c
-</pre>
-To simulate Autolab's behavior on an autograding instance, type
-<pre>
+```
 linux> cd test-autograder
-linux> make clean; make
-</pre>
+linux> ls -l
+total 3
+lrwxr-xr-x 1 droh users  21 Aug  4 16:43 Makefile -> ../autograde-Makefile
+lrwxr-xr-x 1 droh users  16 Aug  4 16:43 autograde.tar -> ../autograde.tar
+-rw-rw-r-- 1 droh users 113 Aug  4 16:44 hello.c
+```
+To simulate Autolab's behavior on an autograding instance:
+
+```
+linux> cd test-autograder
+linux> make clean
+rm -rf *~ hello-handout
+linux> make
+tar xvf autograde.tar
+cp hello.c hello-handout
+(cd hello-handout; ./driver.sh)
+Compiling hello.c
+rm -rf *~ hello
+gcc hello.c -o hello
+Running ./hello
+Hello, world
+Success: ./hello runs with an exit status of 0
+{"scores": {"Correctness": 100}}
+```
+
+### Writeup directory
+The `hello/writeup` contains the detailed lab writeup, either html or pdf file, that students can download from the Autolab front end.
+

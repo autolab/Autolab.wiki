@@ -76,11 +76,37 @@ If you don't have access to the lab directory, another option is to import a lab
 ## Example: Hello Lab
 
 In this section we'll look at the simplest possible autograded lab we could imagine, called, appropriately enough, the
-[Hello Lab](https://github.com/autolab/Autolab/tree/master/examples/hello)
-([tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar)). 
+[Hello Lab](https://github.com/autolab/Autolab/tree/master/examples/hello) 
+(with [tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar)), which is stored in a directory called `hello` in the Autolab github repo. 
 
-In the Hello Lab, students are asked to write a version of the K&R "hello, world" program, called `hello.c`. The autograder simplest checks that the submitted `hello.c` compiles and runs with an exit status of zero. If so, submission gets 100 points. Otherwise it gets 0 points. 
+In this lab, students are asked to write a version of the K&R "hello, world" program, called `hello.c`. The autograder simply checks that the submitted `hello.c` program compiles and runs with an exit status of zero. If so, the submission gets 100 points. Otherwise it gets 0 points. 
 
+### Directory structure
+Autolab expects to find the `autograde-Makefile`and `autograde.tar` files in the lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend a directory structure with the following form:
+
+```# Basic files created by the lab author
+Makefile                Builds the lab from src/
+README                  
+autograde-Makefile      Makefile that runs the autograder 
+src/                    Contains all src files and solutions         
+test-autograder/        For testing autograder offline
+writeup/                Lab writeup that students view from Autolab    
+
+# Files created by running make
+hello-handout/          The directory that is handed out to students, created
+                        using files from src/. 
+hello-handout.tar       Archive of hello-handout directory
+autograde.tar           File that is copied to the autograding instance 
+                        (along with autograde-Makefile and student handin file)
+
+# Files created and managed by Autolab
+handin/    All students handin files
+hello.rb   Config file
+hello.yml  Database properties that persist from semester to semester
+log.txt    Log of autograded submissions
+```
+
+The key idea with this directory structure is to place <b>all</b> code for the lab in the `src` directory, including the autograding code and any starter code handed out to students in the handout directory (`malloclab-handout` in this example). The main makefile creates `malloclab-handout` by copying files from `src`:
 ## Example: Malloc Lab
 The *Malloc Lab* was developed for the CMU course "15-213: Introduction to Computer Systems." In this lab, students are asked to design and implement their own storage allocator. They submit a source file whose base name is `mm.c` and which contains implementations of the `malloc` and `free` functions. The autograder, which is a C program called `mdriver`, performs a trace-driven emulation of the functions in `mm.c` to measure the memory efficiency and throughput of the allocator. The autograder assigns a score between 0 and 100 using a linear combination of the memory efficiency and throughput. 
 <h4>Lab directory structure</h4>

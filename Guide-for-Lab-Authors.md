@@ -76,7 +76,7 @@ If you don't have access to the lab directory, another option is to import a lab
 ## Example: Hello Lab
 
 In this section we'll look at the simplest possible autograded lab we could imagine, called, appropriately enough, the
-[Hello Lab](tree/master/examples/hello) 
+[Hello Lab](master/examples/hello) 
 (with [tarball](https://github.com/autolab/Autolab/tree/master/examples/hello.tar)), which is stored in a directory called `hello` in the Autolab github repo. 
 
 In this lab, students are asked to write a version of the K&R "hello, world" program, called `hello.c`. The autograder simply checks that the submitted `hello.c` program compiles and runs with an exit status of zero. If so, the submission gets 100 points. Otherwise it gets 0 points. 

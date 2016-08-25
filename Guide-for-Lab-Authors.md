@@ -82,7 +82,7 @@ In this section we'll look at the simplest possible autograded lab we could imag
 
 In this lab, students are asked to write a version of the K&R "hello, world" program, called `hello.c`. The autograder simply checks that the submitted `hello.c` program compiles and runs with an exit status of zero. If so, the submission gets 100 points. Otherwise it gets 0 points. 
 
-### Directory structure
+### Directory Structure
 Autolab expects to find the `autograde-Makefile`and `autograde.tar` files in the `hello` lab directory, but otherwise places no constraints on the contents and organization of this directory. However, based on our experience, we strongly recommend a directory structure with the following form:
 
 [hello/README](https://github.com/autolab/Autolab/tree/master/examples/hello/README):
@@ -158,7 +158,7 @@ cleanallfiles:
 ```
 Filenames are disambiguated by appending `-handout`, which is stripped when they are copied to the handout directory. For example, `src/hello.c` is the instructor's solution file, and `src/hello.c-handout` is the starter code that is given to the students in `hello-handout/hello.c`. And `src/README` is the README for the src directory and `src/README-handout` is the README that is handed out to students in `hello-handout/README`.
 
-### Source directory
+### Source Directory
 
 The [hello/src/](https://github.com/autolab/Autolab/tree/master/examples/hello/src) directory 
 contains *all* of the code files for the Hello Lab, including the files that are handed out to students:
@@ -176,7 +176,7 @@ Makefile-handout        Makefile and ...
 README-handout          ... README handed out to students
 hello.c-handout         Blank hello.c file handed out to students
 ```
-### Handout directory
+### Handout Directory
 The [hello/hello-handout/](https://github.com/autolab/Autolab/tree/master/examples/hello/hello-handout/) directory
 contains the files that the students will use to work on the lab:
 
@@ -208,7 +208,7 @@ clean:
 	rm -rf *~ hello
 ```
 
-### Hello Lab autograder
+### Autograder
 
 The autograder for the Hello Lab is a trivially simple bash script called `driver.sh` that compiles and runs `hello.c` and verifies that it returns with an exit status of zero:
 
@@ -259,7 +259,7 @@ Success: ./hello runs with an exit status of 0
 {"scores": {"Correctness": 100}}
 ```
 
-### Autograding files required by Autolab
+### Required Autograding Files
 Autolab requires two *autograding files* called `autograde.tar`, which contains all of the code required by the autograder, and `autograde-Makefile`, which runs the autograder on the autograding image when each submission is graded.
 
 For the Hello Lab, `autograde.tar` is simply a copy of the `hello-handout.tar` file that is handed out to students. And here is the corresponding 
@@ -275,7 +275,7 @@ clean:
 ```
 The makefile expands `autograde.tar` into `hello-handout`, copies `hello.c` (the submission file) into `hello-handout`, changes directory to `hello-handout`, builds the autograder, and then runs it. 
 
-### Test directory
+### Test Directory
 
 For our labs, we like to setup a test directory (called `test-autograder` in this example), that allows us to test our `autograde-Makefile` and `autograde-tar` files by simulating Autolab's behavior on the autograding instance. The `test-autograder` directory has the following form:
 ```

@@ -181,6 +181,16 @@ autopopulated some dummy data, you should be able to log in by clicking
 "Developer Login" and entering the email address `admin@foo.bar` (this login
 only works when we set up Autolab in development mode, like we have here).
 
+In order to run a production server with the following command 
+```console
+$ bundle exec rails s -e production
+```
+you will need to create `config/autogradeConfig.rb` and populate it with your desired options. Use the following command:
+```console
+$ cp config/autogradeConfig.template.rb config/autogradeConfig.rb
+```
+You will also need this file when you install [Tango][tango]
+
 
 ### 11. That's all folks!
 

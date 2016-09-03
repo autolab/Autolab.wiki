@@ -187,7 +187,7 @@ $ bundle exec rails s -e production
 ```
 you will need to create `config/autogradeConfig.rb` and populate it with your desired options. Use the following command:
 ```console
-$ cp config/autogradeConfig.template.rb config/autogradeConfig.rb
+$ cp config/autogradeConfig.rb.template config/autogradeConfig.rb
 ```
 You will also need this file when you install [Tango][tango]
 

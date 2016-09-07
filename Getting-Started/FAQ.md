@@ -13,7 +13,7 @@ Set the password:
 
 If you lost your root password, refer to the [MySQL wiki] (http://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
 
-###Bundle Install is throwing errors for a few gems
+###Bundle Install is throwing errors
 This happens as gems get updated.These fixes are gem-specific, but two common ones are
 
 eventmachine - run `bundle config build.eventmachine --with-cppflags=-I/usr/local/opt/openssl/include`

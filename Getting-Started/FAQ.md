@@ -22,6 +22,7 @@ libv8 - run `bundle config build.libv8 --with-system-v8`
 
 then run `bundle install` again
 
+If this still does not work, try exploring [this StackOverflow link](http://stackoverflow.com/questions/23536893/therubyracer-gemextbuilderror-error-failed-to-build-gem-native-extension)
 
 ####Can't connect to local MySQL server through socket
 Make sure you've started the MySQL server and double-check the socket in `config/database.yml`

@@ -2,6 +2,10 @@ This is a general list of questions that we get often often. As you can see,
 it's a bit sparse right now, but it will definitely grow!
 
 #Installation
+###Ubuntu Script Bugs
+If you get the error ```Failed to fetch http://dl.google.com/linux/chrome/deb/dists/stable/Release  
+Unable to find expected entry 'main/binary-i386/Packages' in Release file (Wrong sources.list entry or malformed file)``` then follow the solution in [this post](http://askubuntu.com/questions/743814/unable-to-find-expected-entry-main-binary-i386-packages-chrome). 
+
 ####Where do I find the MySQL username and password?
 If this is your first time logging into MySQL, your username is 'root'. You may also need to set the root password:
 

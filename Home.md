@@ -38,20 +38,16 @@ credit. In our experience, everyone wins.
 
 - [Aatish Nayak](https://github.com/nayak16)
   - Project Lead
-- [Rameez Remsudeen](https://github.com/remzr7)
-  - Front-End Developer
 - [Devansh Kukreja](https://github.com/devanshk)
-  - Front-End Developer
-- [Miao Ren](https://github.com/coradoxrm)
-  - Docker deployment
+  - Developer
+- [Theodor Johansson](https://github.com/TheodorJ)
+  - Front-end Developer
+- [Jacob Buckheit](https://github.com/jbman223)
+  - Front-end Developer
 - [Dave O'Hallaron](https://github.com/droh)
   - Faculty lead
 
+## Documentation
 
-Check the sidebar at the right to get started learning about Autolab. Some of
-the links aren't filled in yet. We're working on bolstering our documentation,
-so hang in there! If you need help in the mean time, we're always checking
-GitHub for issues, and we read mail at autolab-dev@andrew.cmu.edu. 
-
-You can learn more about Autolab by visiting the [Autolab project page](http://www.autolabproject.com).
+We release new documentation! Check it out [here](https://autolab.github.io/docs/)
 

@@ -49,5 +49,5 @@ credit. In our experience, everyone wins.
 
 ## Documentation
 
-We release new documentation! Check it out [here](https://autolab.github.io/docs/)
+We released new documentation! Check it out [here](https://autolab.github.io/docs/)
 

@@ -19,7 +19,5 @@
 
 #### Developing Autolab
 
-- [[Developer Overview]]
-- [[Roles]]
 - [[Writing & Managing Tests for Autolab]]
 - [[Privileges and Access Control]]

@@ -1,0 +1,1 @@
+We released new documentation for installing Autolab. Check it out [here](https://autolab.github.io/docs)

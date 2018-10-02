@@ -1,1 +1,0 @@
-Welcome to Language and Statistics! (Fall 2018)

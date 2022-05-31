@@ -1,1 +1,1 @@
-We released new documentation for this page! Check it out [here](https://autolab.github.io/docs/lab)
+We released new documentation for this page! Check it out [here](https://docs.autolabproject.com/lab/)

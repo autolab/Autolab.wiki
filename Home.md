@@ -36,18 +36,16 @@ credit. In our experience, everyone wins.
 
 ## Meet the Team!
 
-- [Aatish Nayak](https://github.com/nayak16)
-  - Project Lead
-- [Devansh Kukreja](https://github.com/devanshk)
-  - Developer
-- [Theodor Johansson](https://github.com/TheodorJ)
-  - Front-end Developer
-- [Jacob Buckheit](https://github.com/jbman223)
-  - Front-end Developer
+- [Fan Pu Zeng](https://github.com/fanpu)
+- [Victor Huang](https://github.com/victorhuangwq)
+- [Michelle Liu](https://github.com/michellexliu)
+- [Joey Wildman](https://github.com/20wildmanj)
+- [Nick Clark](https://github.com/najclark)
+- [Damian Ho](https://github.com/damianhxy)
 - [Dave O'Hallaron](https://github.com/droh)
-  - Faculty lead
+- Gregory Kesden
 
 ## Documentation
 
-We released new documentation! Check it out [here](https://autolab.github.io/docs/)
+We released new documentation! Check it out [here](https://docs.autolabproject.com/)
 

@@ -42,6 +42,10 @@ credit. In our experience, everyone wins.
 - [Joey Wildman](https://github.com/20wildmanj)
 - [Nick Clark](https://github.com/najclark)
 - [Damian Ho](https://github.com/damianhxy)
+- [Evan Shi](https://github.com/evanyeyeye)
+- [Joanna Ge](https://github.com/jlge)
+- [Kester Tan](https://github.com/KesterTan)
+- [Lynn Kim](https://github.com/lykimchee)
 - [Dave O'Hallaron](https://github.com/droh)
 - Gregory Kesden
 

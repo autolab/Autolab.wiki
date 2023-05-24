@@ -36,8 +36,6 @@ credit. In our experience, everyone wins.
 
 ## Meet the Team!
 
-- [Fan Pu Zeng](https://github.com/fanpu)
-- [Victor Huang](https://github.com/victorhuangwq)
 - [Michelle Liu](https://github.com/michellexliu)
 - [Joey Wildman](https://github.com/20wildmanj)
 - [Nick Clark](https://github.com/najclark)

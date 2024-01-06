@@ -36,6 +36,9 @@ credit. In our experience, everyone wins.
 
 ## Meet the Team!
 
+- [Soma Narita](https://github.com/coder6583)
+- [Joy Song](https://github.com/jhs-panda)
+- [David Wang](https://github.com/dwang3851)
 - [Michelle Liu](https://github.com/michellexliu)
 - [Joey Wildman](https://github.com/20wildmanj)
 - [Nick Clark](https://github.com/najclark)
